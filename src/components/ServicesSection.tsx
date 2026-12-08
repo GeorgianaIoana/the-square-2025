@@ -1,8 +1,6 @@
 import {
   ChevronDown,
   ChevronUp,
-  ChevronRight,
-  Parentheses,
   Trophy,
   Star,
   Book,

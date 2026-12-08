@@ -1,7 +1,8 @@
-import React, { useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { Quote, Star } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
+import type { Swiper as SwiperType } from "swiper";
 import { motion } from "framer-motion";
 import "swiper/css";
 import { useLanguage } from "../contexts/LanguageContext";
@@ -97,7 +98,7 @@ const Avatar = ({ name }: { name: string }) => {
 
 export default function Testimonials() {
   const { t, language } = useLanguage();
-  const swiperRef = useRef<any>(null);
+  const swiperRef = useRef<SwiperType | null>(null);
   const sectionRef = useRef<HTMLDivElement>(null);
   const currentTestimonials = testimonials[language] || testimonials.ro;
 
@@ -111,9 +112,10 @@ export default function Testimonials() {
       { threshold: 0.3 }
     );
 
-    if (sectionRef.current) observer.observe(sectionRef.current);
+    const section = sectionRef.current;
+    if (section) observer.observe(section);
     return () => {
-      if (sectionRef.current) observer.unobserve(sectionRef.current);
+      if (section) observer.unobserve(section);
     };
   }, []);
 
@@ -145,7 +147,6 @@ export default function Testimonials() {
         </div>
 
         <Swiper
-          ref={swiperRef}
           spaceBetween={30}
           slidesPerView={1}
           breakpoints={{

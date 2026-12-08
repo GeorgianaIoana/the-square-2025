@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useState, type JSX } from "react";
 import { useParams, Link } from "react-router-dom";
-import { Calendar as CalendarIcon, User, ArrowLeft, BookOpen, Clock, Share2, Check, Link as LinkIcon, X } from "lucide-react";
+import { Calendar as CalendarIcon, User, ArrowLeft, Clock, Share2, Check, Link as LinkIcon, X } from "lucide-react";
 import { motion } from "framer-motion";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
@@ -346,7 +346,7 @@ export default function BlogPostPage() {
                     decoding="async"
                     onError={(e) => {
                       console.error("Image failed to load:", post.image);
-                      e.currentTarget.src = post.image;
+                      e.currentTarget.style.display = "none";
                     }}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#1a2d28] via-[#1a2d28]/50 to-transparent"></div>

@@ -5,8 +5,8 @@ import { blogPosts } from "../data/blogPosts";
  * Used both by the build-time prerender (scripts/prerender.mjs via entry-server)
  * and by the client-side useSeo hook, so crawlers and users see the same tags.
  *
- * Only publish facts that are shown on the site itself. Do not add ratings,
- * opening hours, postal code or coordinates until they are confirmed.
+ * Only publish facts that are shown on the site itself. Do not add ratings or
+ * opening hours until they are confirmed (the class schedule is not opening hours).
  */
 
 export const SITE_URL = "https://www.thesquarechessclub.com";
@@ -22,6 +22,9 @@ export interface SeoData {
   ogType: "website" | "article";
   robots: string;
   jsonLd: JsonLd[];
+  lang: "ro" | "en";
+  /** Romanian/English versions of the same page, for hreflang links. */
+  alternates?: { ro: string; en: string };
 }
 
 const INDEX_ROBOTS = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
@@ -45,10 +48,14 @@ const homeJsonLd: JsonLd[] = [
     address: {
       "@type": "PostalAddress",
       streetAddress: "Str. Corbeni 34",
+      postalCode: "020784",
       addressLocality: "București",
       addressRegion: "Sector 2",
       addressCountry: "RO",
     },
+    // Location of the club's own OpenStreetMap entry ("The Square", Strada Corbeni 34).
+    geo: { "@type": "GeoCoordinates", latitude: 44.43945, longitude: 26.11462 },
+    hasMap: "https://www.google.com/maps/search/?api=1&query=ACS+THE+SQUARE+Strada+Corbeni+34+Bucuresti",
     priceRange: "260–380 lei/lună",
     sport: "Chess",
   },
@@ -151,6 +158,27 @@ export function toIsoDate(roDate: string): string | undefined {
   return `${m[3]}-${RO_MONTHS[m[2]]}-${m[1].padStart(2, "0")}`;
 }
 
+const EN_MONTHS: Record<string, string> = {
+  january: "01", february: "02", march: "03", april: "04", may: "05", june: "06",
+  july: "07", august: "08", september: "09", october: "10", november: "11", december: "12",
+};
+
+/** "March 30, 2026" -> "2026-03-30". */
+function enToIsoDate(enDate: string): string | undefined {
+  const m = enDate.trim().toLowerCase().match(/^([a-z]+)\s+(\d{1,2}),\s*(\d{4})$/);
+  if (!m || !EN_MONTHS[m[1]]) return undefined;
+  return `${m[3]}-${EN_MONTHS[m[1]]}-${m[2].padStart(2, "0")}`;
+}
+
+/** Google wants a full datetime with timezone: "2026-02-20" -> "2026-02-20T10:00:00+02:00" (Bucharest time, DST-aware). */
+const withTime = (isoDate?: string) => {
+  if (!isoDate) return undefined;
+  const offset = new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Bucharest", timeZoneName: "longOffset" })
+    .formatToParts(new Date(`${isoDate}T10:00:00Z`))
+    .find((p) => p.type === "timeZoneName")?.value.replace("GMT", "") || "+02:00";
+  return `${isoDate}T10:00:00${offset}`;
+};
+
 const absImage = (img?: string) =>
   img ? `${SITE_URL}/${img.replace(/^\//, "")}` : DEFAULT_IMAGE;
 
@@ -161,11 +189,17 @@ export const PRERENDER_ROUTES = [
   "/",
   "/blog",
   ...BLOG_POST_IDS.map((id) => `/blog/${id}`),
+  "/en",
+  "/en/blog",
+  ...BLOG_POST_IDS.map((id) => `/en/blog/${id}`),
   "/privacy-policy",
   "/cookie-policy",
   "/terms-and-conditions",
   "/thank-you",
 ];
+
+/** true for /en and anything under /en/ */
+export const isEnglishPath = (pathname: string) => pathname === "/en" || pathname.startsWith("/en/");
 
 export const NOT_FOUND_SEO: SeoData = {
   title: "Pagina nu a fost găsită | THE SQUARE",
@@ -175,42 +209,116 @@ export const NOT_FOUND_SEO: SeoData = {
   ogType: "website",
   robots: "noindex, nofollow",
   jsonLd: [],
+  lang: "ro",
 };
 
+const homeJsonLdEn: JsonLd[] = [
+  {
+    ...homeJsonLd[0],
+    description:
+      "Chess club in Bucharest (Sector 2) offering group classes and private lessons for kids and adults, at the club and online.",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    inLanguage: "en",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "How much do chess classes at THE SQUARE cost?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Kids group classes cost 260 RON/month and adult group classes 380 RON/month; the first group session is free. Private lessons start at 120 RON for kids and 150 RON for adults. Siblings get a 20% discount.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Where are the classes held?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "At THE SQUARE club, Str. Corbeni 34, Sector 2, Bucharest. Adult group classes and private lessons are also available online via Google Meet.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Are classes available in English?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes. Coaches such as Mustafa Hamdan teach in Romanian, English and Arabic; ask when you book.",
+        },
+      },
+    ],
+  },
+];
+
+const breadcrumb = (items: { name: string; item: string }[]): JsonLd => ({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: items.map((it, idx) => ({ "@type": "ListItem", position: idx + 1, ...it })),
+});
+
 export function getSeo(pathname: string): SeoData {
-  const path = pathname.replace(/\/+$/, "") || "/";
-  const base = { image: DEFAULT_IMAGE, ogType: "website" as const, robots: INDEX_ROBOTS, jsonLd: [] };
+  const full = pathname.replace(/\/+$/, "") || "/";
+  const en = isEnglishPath(full);
+  const lang: "ro" | "en" = en ? "en" : "ro";
+  // Path without the /en prefix, so both languages share one route table.
+  const path = en ? full.slice(3) || "/" : full;
+  const roUrl = `${SITE_URL}${path === "/" ? "/" : path}`;
+  const enUrl = `${SITE_URL}/en${path === "/" ? "" : path}`;
+  const self = en ? enUrl : roUrl;
+  const base = {
+    image: DEFAULT_IMAGE,
+    ogType: "website" as const,
+    robots: INDEX_ROBOTS,
+    jsonLd: [] as JsonLd[],
+    lang,
+    canonical: self,
+    alternates: { ro: roUrl, en: enUrl },
+  };
+  const homeUrl = en ? `${SITE_URL}/en` : `${SITE_URL}/`;
+  const blogUrl = en ? `${SITE_URL}/en/blog` : `${SITE_URL}/blog`;
+  const posts = blogPosts[lang];
 
   if (path === "/") {
-    return {
-      ...base,
-      title: "THE SQUARE - Cursuri de Șah București | Club Șah Copii și Adulți",
-      description:
-        "Club de șah în București (Sector 2): grupe pentru copii (260 lei/lună) și adulți (380 lei/lună), lecții individuale cu GM Levente Vajda și antrenori titrați, la club sau online. Prima ședință gratuită.",
-      canonical: `${SITE_URL}/`,
-      jsonLd: homeJsonLd,
-    };
+    return en
+      ? {
+          ...base,
+          title: "THE SQUARE - Chess Classes in Bucharest | Chess Club for Kids & Adults",
+          description:
+            "Chess club in Bucharest (Sector 2): group classes for kids (260 RON/month) and adults (380 RON/month), private lessons with GM Levente Vajda and titled coaches, at the club or online. First session free.",
+          jsonLd: homeJsonLdEn,
+        }
+      : {
+          ...base,
+          title: "THE SQUARE - Cursuri de Șah București | Club Șah Copii și Adulți",
+          description:
+            "Club de șah în București (Sector 2): grupe pentru copii (260 lei/lună) și adulți (380 lei/lună), lecții individuale cu GM Levente Vajda și antrenori titrați, la club sau online. Prima ședință gratuită.",
+          jsonLd: homeJsonLd,
+        };
   }
 
   if (path === "/blog") {
     return {
       ...base,
-      title: "Blog Șah - Articole, Strategii și Sfaturi | THE SQUARE București",
-      description:
-        "Articole despre șah, strategii de joc și sfaturi pentru începători și avansați, scrise de antrenorii THE SQUARE București.",
-      canonical: `${SITE_URL}/blog`,
+      title: en
+        ? "Chess Blog - Articles, Strategies & Tips | THE SQUARE Bucharest"
+        : "Blog Șah - Articole, Strategii și Sfaturi | THE SQUARE București",
+      description: en
+        ? "Chess articles, game strategies and tips for beginners and advanced players, written by THE SQUARE Bucharest coaches."
+        : "Articole despre șah, strategii de joc și sfaturi pentru începători și avansați, scrise de antrenorii THE SQUARE București.",
       jsonLd: [
         {
           "@context": "https://schema.org",
           "@type": "Blog",
-          name: "Blogul THE SQUARE",
-          url: `${SITE_URL}/blog`,
+          name: en ? "THE SQUARE Blog" : "Blogul THE SQUARE",
+          url: blogUrl,
+          inLanguage: lang,
           publisher: ORG_REF,
-          blogPost: blogPosts.ro.map((p) => ({
+          blogPost: posts.map((p) => ({
             "@type": "BlogPosting",
             headline: p.title,
-            url: `${SITE_URL}/blog/${p.id}`,
-            datePublished: toIsoDate(p.date),
+            url: `${blogUrl}/${p.id}`,
+            datePublished: withTime(en ? enToIsoDate(p.date) : toIsoDate(p.date)),
             author: { "@type": "Person", name: p.author },
           })),
         },
@@ -220,15 +328,14 @@ export function getSeo(pathname: string): SeoData {
 
   const blogMatch = path.match(/^\/blog\/(\d+)$/);
   if (blogMatch) {
-    const post = blogPosts.ro.find((p) => p.id === Number(blogMatch[1]));
+    const post = posts.find((p) => p.id === Number(blogMatch[1]));
     if (!post) return NOT_FOUND_SEO;
-    const url = `${SITE_URL}/blog/${post.id}`;
+    const url = `${blogUrl}/${post.id}`;
     const description = post.excerpt.length > 160 ? `${post.excerpt.slice(0, 157).trimEnd()}...` : post.excerpt;
     return {
       ...base,
       title: `${post.title} | THE SQUARE Blog`,
       description,
-      canonical: url,
       image: absImage(post.image),
       ogType: "article",
       jsonLd: [
@@ -243,22 +350,21 @@ export function getSeo(pathname: string): SeoData {
             ...ORG_REF,
             logo: { "@type": "ImageObject", url: `${SITE_URL}/images/logo/square-logo.png` },
           },
-          datePublished: toIsoDate(post.date),
-          inLanguage: "ro",
+          datePublished: withTime(en ? enToIsoDate(post.date) : toIsoDate(post.date)),
+          inLanguage: lang,
           mainEntityOfPage: { "@type": "WebPage", "@id": url },
         },
-        {
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Acasă", item: `${SITE_URL}/` },
-            { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
-            { "@type": "ListItem", position: 3, name: post.title, item: url },
-          ],
-        },
+        breadcrumb([
+          { name: en ? "Home" : "Acasă", item: homeUrl },
+          { name: "Blog", item: blogUrl },
+          { name: post.title, item: url },
+        ]),
       ],
     };
   }
+
+  // Policy pages exist only in Romanian.
+  if (en) return NOT_FOUND_SEO;
 
   const simple: Record<string, { title: string; description: string; robots?: string }> = {
     "/privacy-policy": {
@@ -285,8 +391,8 @@ export function getSeo(pathname: string): SeoData {
       ...base,
       title: page.title,
       description: page.description,
-      canonical: `${SITE_URL}${path}`,
       robots: page.robots ?? INDEX_ROBOTS,
+      alternates: undefined,
     };
   }
 
@@ -301,14 +407,13 @@ const jsonLdString = (obj: JsonLd) => JSON.stringify(obj).replace(/</g, "\\u003c
 
 /** Head tags for the static HTML produced at build time. */
 export function renderHeadTags(seo: SeoData): string {
-  const hreflang =
-    seo.canonical === `${SITE_URL}/`
-      ? [
-          `<link rel="alternate" hreflang="ro" href="${SITE_URL}/" />`,
-          `<link rel="alternate" hreflang="en" href="${SITE_URL}/?lang=en" />`,
-          `<link rel="alternate" hreflang="x-default" href="${SITE_URL}/" />`,
-        ]
-      : [];
+  const hreflang = seo.alternates
+    ? [
+        `<link rel="alternate" hreflang="ro" href="${seo.alternates.ro}" />`,
+        `<link rel="alternate" hreflang="en" href="${seo.alternates.en}" />`,
+        `<link rel="alternate" hreflang="x-default" href="${seo.alternates.ro}" />`,
+      ]
+    : [];
   return [
     `<title>${esc(seo.title)}</title>`,
     `<meta name="description" content="${esc(seo.description)}" />`,
@@ -321,6 +426,7 @@ export function renderHeadTags(seo: SeoData): string {
     `<meta property="og:title" content="${esc(seo.title)}" />`,
     `<meta property="og:description" content="${esc(seo.description)}" />`,
     `<meta property="og:image" content="${seo.image}" />`,
+    `<meta property="og:locale" content="${seo.lang === "en" ? "en_US" : "ro_RO"}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${esc(seo.title)}" />`,
     `<meta name="twitter:description" content="${esc(seo.description)}" />`,

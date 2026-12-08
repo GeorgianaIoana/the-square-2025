@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useLanguage } from "../contexts/LanguageContext";
 
@@ -82,7 +82,7 @@ const Team = ({
       const img = new Image();
       img.src = `/${member.image}`;
     });
-  }, []);
+  }, [teamMembers]);
 
   const goPrev = () => {
     setCurrentSlide(currentSlide - 1 >= 0 ? currentSlide - 1 : 0);

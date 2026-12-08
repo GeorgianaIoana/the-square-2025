@@ -41,6 +41,17 @@ export function applySeo(seo: SeoData) {
     canonical.href = seo.canonical;
   }
 
+  document.head.querySelectorAll("link[rel=alternate][hreflang]").forEach((l) => l.remove());
+  if (seo.alternates) {
+    for (const [hreflang, href] of [["ro", seo.alternates.ro], ["en", seo.alternates.en], ["x-default", seo.alternates.ro]]) {
+      const l = document.createElement("link");
+      l.rel = "alternate";
+      l.hreflang = hreflang;
+      l.href = href;
+      document.head.appendChild(l);
+    }
+  }
+
   document.head.querySelectorAll("script[data-seo]").forEach((s) => s.remove());
   for (const obj of seo.jsonLd) {
     const s = document.createElement("script");

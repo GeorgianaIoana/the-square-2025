@@ -4,7 +4,9 @@ import "@lichess-org/chessground/assets/chessground.base.css";
 import "@lichess-org/chessground/assets/chessground.brown.css";
 import "@lichess-org/chessground/assets/chessground.cburnett.css";
 import "./custom-green-board.css";
-import { Chess } from "chess.js";
+import { Chess, type Square } from "chess.js";
+import type { Api } from "@lichess-org/chessground/api";
+import type { Key } from "@lichess-org/chessground/types";
 import { useLanguage } from "../contexts/LanguageContext";
 
 const PUZZLE_STORAGE_KEY = "the-square-daily-puzzle";
@@ -116,7 +118,7 @@ const clearStoredSuccessState = () => {
 const DailyPuzzle: React.FC = () => {
   const { t } = useLanguage();
   const chessRef = useRef<Chess | null>(null);
-  const groundRef = useRef<any>(null);
+  const groundRef = useRef<Api | null>(null);
   const solutionMovesRef = useRef<string[]>([]);
   const currentSolutionIndexRef = useRef(0);
   const initializedRef = useRef(false);
@@ -151,7 +153,7 @@ const DailyPuzzle: React.FC = () => {
       });
       groundRef.current = ground;
 
-      function computeLegalDests(chessInstance: any) {
+      function computeLegalDests(chessInstance: Chess) {
         const dests = new Map();
         const squares = [
           "a8",
@@ -220,11 +222,11 @@ const DailyPuzzle: React.FC = () => {
           "h1",
         ];
         squares.forEach((sq) => {
-          const moves = chessInstance.moves({ square: sq, verbose: true });
+          const moves = chessInstance.moves({ square: sq as Square, verbose: true });
           if (moves.length)
             dests.set(
               sq,
-              moves.map((m: any) => m.to)
+              moves.map((m) => m.to)
             );
         });
         return dests;
@@ -321,7 +323,7 @@ const DailyPuzzle: React.FC = () => {
                   expectedMove.length === 5 ? expectedMove[4] : "q";
 
                 if (attemptedMove === expectedFrom + expectedTo) {
-                  const move = chess.move({
+                  chess.move({
                     from,
                     to,
                     promotion: expectedPromotion,
@@ -369,7 +371,7 @@ const DailyPuzzle: React.FC = () => {
                   }
                 } else {
                   ground.setShapes([
-                    { brush: "red", orig: from as any, dest: to as any },
+                    { brush: "red", orig: from as Key, dest: to as Key },
                   ]);
                   setTimeout(() => ground.setShapes([]), 600);
                   updateBoardState();

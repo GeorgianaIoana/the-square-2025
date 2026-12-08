@@ -21,13 +21,14 @@ const pages = [...PRERENDER_ROUTES.map((route) => ({ route, file: route === "/" 
   { route: "/404", file: "404.html" }];
 
 for (const { route, file } of pages) {
-  const { html, head } = await render(route);
+  const { html, head, lang } = await render(route);
   if (route !== "/404" && html.length < 500) {
     throw new Error(`Prerender of ${route} produced almost no HTML (${html.length} chars)`);
   }
   const out = template
     .replace(SEO_BLOCK, `<!--seo-start-->\n    ${head}\n    <!--seo-end-->`)
-    .replace(ROOT_DIV, `<div id="root">${html}</div>`);
+    .replace(ROOT_DIV, `<div id="root">${html}</div>`)
+    .replace('<html lang="ro">', `<html lang="${lang}">`);
   const target = join(dist, file);
   mkdirSync(dirname(target), { recursive: true });
   writeFileSync(target, out, "utf8");
@@ -39,10 +40,15 @@ const SITE = "https://www.thesquarechessclub.com";
 const today = new Date().toISOString().slice(0, 10);
 const urls = PRERENDER_ROUTES.filter((r) => r !== "/thank-you").map((route) => {
   const loc = route === "/" ? `${SITE}/` : `${SITE}${route}`;
-  const alternates = route === "/"
-    ? `\n    <xhtml:link rel="alternate" hreflang="ro" href="${SITE}/"/>\n    <xhtml:link rel="alternate" hreflang="en" href="${SITE}/?lang=en"/>`
+  // Home and blog pages exist in both languages: list each pair as hreflang alternates.
+  const roPath = route.startsWith("/en") ? route.slice(3) || "/" : route;
+  const bilingual = roPath === "/" || roPath.startsWith("/blog");
+  const roUrl = roPath === "/" ? `${SITE}/` : `${SITE}${roPath}`;
+  const enUrl = `${SITE}/en${roPath === "/" ? "" : roPath}`;
+  const alternates = bilingual
+    ? `\n    <xhtml:link rel="alternate" hreflang="ro" href="${roUrl}"/>\n    <xhtml:link rel="alternate" hreflang="en" href="${enUrl}"/>`
     : "";
-  const priority = route === "/" ? "1.0" : route.startsWith("/blog") ? "0.8" : "0.3";
+  const priority = roPath === "/" ? "1.0" : roPath.startsWith("/blog") ? "0.8" : "0.3";
   return `  <url>\n    <loc>${loc}</loc>${alternates}\n    <lastmod>${today}</lastmod>\n    <priority>${priority}</priority>\n  </url>`;
 });
 writeFileSync(

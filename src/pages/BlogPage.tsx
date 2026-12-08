@@ -104,7 +104,7 @@ export default function BlogPage() {
 
             {/* Articles Grid */}
             <div className="space-y-10 sm:space-y-14 mb-16">
-              {currentBlogPosts.map((post, index) => (
+              {currentBlogPosts.map((post) => (
                 <div
                   key={post.id}
                 >

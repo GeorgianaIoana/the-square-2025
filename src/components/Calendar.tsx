@@ -280,6 +280,8 @@ const Calendar = () => {
         return "monday";
       case 2:
         return "tuesday";
+      case 3:
+        return "wednesday";
       case 4:
         return "thursday";
       case 5:

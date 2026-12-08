@@ -1,4 +1,5 @@
 import React from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useLanguage } from '../contexts/LanguageContext';
 
 const RomanianFlag = () => (
@@ -23,7 +24,21 @@ const UKFlag = () => (
 );
 
 const LanguageSwitcher: React.FC = () => {
-  const { language, setLanguage } = useLanguage();
+  const { language, setLanguage: setContextLanguage } = useLanguage();
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  // Home and blog have separate /en URLs; keep the address in step with the chosen language.
+  const setLanguage = (lang: 'ro' | 'en') => {
+    setContextLanguage(lang);
+    const path = location.pathname;
+    const onEnglish = path === '/en' || path.startsWith('/en/');
+    const roPath = onEnglish ? path.slice(3) || '/' : path;
+    const bilingual = roPath === '/' || roPath === '/blog' || roPath.startsWith('/blog/');
+    if (!bilingual) return;
+    const target = lang === 'en' ? `/en${roPath === '/' ? '' : roPath}` : roPath;
+    if (target !== path) navigate(target + location.hash, { replace: true });
+  };
 
   const toggle = () => setLanguage(language === 'ro' ? 'en' : 'ro');
 

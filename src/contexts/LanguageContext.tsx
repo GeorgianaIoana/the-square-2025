@@ -10,6 +10,8 @@ interface LanguageContextType {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
+// The provider and its hook live together on purpose.
+// eslint-disable-next-line react-refresh/only-export-components
 export const useLanguage = () => {
   const context = useContext(LanguageContext);
   if (!context) {
@@ -26,10 +28,12 @@ interface LanguageProviderProps {
 
 const isLanguage = (v: unknown): v is Language => v === 'en' || v === 'ro';
 
-/** ?lang=en|ro in the URL wins (hreflang links point there), then the saved choice, then Romanian. */
+/** An /en path wins, then ?lang=en|ro, then the saved choice, then Romanian. */
 const detectLanguage = (): Language => {
   if (typeof window === 'undefined') return 'ro';
   try {
+    const path = window.location.pathname;
+    if (path === '/en' || path.startsWith('/en/')) return 'en';
     const fromUrl = new URLSearchParams(window.location.search).get('lang');
     if (isLanguage(fromUrl)) return fromUrl;
     const saved = window.localStorage.getItem('language');

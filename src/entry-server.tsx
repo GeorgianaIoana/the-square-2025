@@ -6,7 +6,7 @@
 import { prerenderToNodeStream } from "react-dom/static";
 import App from "./App";
 import { LanguageProvider } from "./contexts/LanguageContext";
-import { getSeo, renderHeadTags, PRERENDER_ROUTES, NOT_FOUND_SEO } from "./seo/routes";
+import { getSeo, renderHeadTags, PRERENDER_ROUTES, NOT_FOUND_SEO, isEnglishPath } from "./seo/routes";
 
 export { PRERENDER_ROUTES };
 
@@ -16,13 +16,14 @@ async function streamToString(stream: NodeJS.ReadableStream): Promise<string> {
   return Buffer.concat(chunks).toString("utf8");
 }
 
-export async function render(url: string): Promise<{ html: string; head: string }> {
+export async function render(url: string): Promise<{ html: string; head: string; lang: "ro" | "en" }> {
+  const lang = isEnglishPath(url) ? "en" : "ro";
   const { prelude } = await prerenderToNodeStream(
-    <LanguageProvider initialLanguage="ro">
+    <LanguageProvider initialLanguage={lang}>
       <App ssrLocation={url} />
     </LanguageProvider>,
   );
   const html = await streamToString(prelude);
   const seo = url === "/404" ? NOT_FOUND_SEO : getSeo(url);
-  return { html, head: renderHeadTags(seo) };
+  return { html, head: renderHeadTags(seo), lang };
 }

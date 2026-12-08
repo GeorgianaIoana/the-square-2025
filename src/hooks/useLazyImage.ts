@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 
-export const useLazyImage = (src: string) => {
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export const useLazyImage = (_src: string) => {
   const [isLoaded, setIsLoaded] = useState(false);
   const [isInView, setIsInView] = useState(false);
   const imgRef = useRef<HTMLImageElement>(null);

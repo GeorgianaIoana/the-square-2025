@@ -7,8 +7,6 @@ import WhatsAppButton from "./components/WhatsAppButton";
 import LanguageSwitcher from "./components/LanguageSwitcher";
 import TypeWriter from "./components/TypeWriter";
 import { ChevronRight, ChevronLeft, ChevronDown, Calendar as CalendarIcon, Users, Image as ImageIcon, MessageSquareQuote } from "lucide-react";
-import { Swiper, SwiperSlide } from "swiper/react";
-import "swiper/css";
 import Testimonial from "./components/Testimonial";
 import { BrowserRouter, StaticRouter, Routes, Route, Link } from "react-router-dom";
 import { SeoSync } from "./seo/useSeo";
@@ -874,7 +872,8 @@ interface AppProps {
 
 function App({ ssrLocation }: AppProps = {}) {
   const { t } = useLanguage();
-  const [isScrolled, setIsScrolled] = useState(false);
+  // Header is never in the "scrolled" state (the scroll listener was removed).
+  const isScrolled = false;
   const [currentSlide, setCurrentSlide] = useState(0);
   const [currentGalleryImage, setCurrentGalleryImage] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -1005,6 +1004,10 @@ function App({ ssrLocation }: AppProps = {}) {
           <Route path="/blog" element={<BlogPage />} />
           <Route path="/blog/:id" element={<BlogPostPage />} />
           <Route path="/" element={renderMainContent()} />
+          {/* English versions of the indexable pages (prerendered for crawlers) */}
+          <Route path="/en" element={renderMainContent()} />
+          <Route path="/en/blog" element={<BlogPage />} />
+          <Route path="/en/blog/:id" element={<BlogPostPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Suspense>
