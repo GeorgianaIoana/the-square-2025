@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import type { FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { Calendar as CalendarIcon, User, ArrowRight, BookOpen, Clock, Sparkles } from "lucide-react";
@@ -18,35 +18,7 @@ export default function BlogPage() {
   const [newsletterStatus, setNewsletterStatus] = useState<string | null>(null);
   const [isSubmittingNewsletter, setIsSubmittingNewsletter] = useState(false);
 
-  // SEO Meta Tags
-  useEffect(() => {
-    const title = language === 'ro'
-      ? 'Blog Șah - Articole, Strategii și Sfaturi | THE SQUARE București'
-      : 'Chess Blog - Articles, Strategies & Tips | THE SQUARE Bucharest';
-    const description = language === 'ro'
-      ? 'Descoperă articole despre șah, strategii de joc, sfaturi pentru începători și avansați. Blog educațional de la antrenorii THE SQUARE București.'
-      : 'Discover chess articles, game strategies, tips for beginners and advanced players. Educational blog from THE SQUARE Bucharest trainers.';
-
-    document.title = title;
-
-    // Update meta tags
-    const metaDescription = document.querySelector('meta[name="description"]');
-    if (metaDescription) metaDescription.setAttribute('content', description);
-
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', title);
-
-    const ogDescription = document.querySelector('meta[property="og:description"]');
-    if (ogDescription) ogDescription.setAttribute('content', description);
-
-    const ogUrl = document.querySelector('meta[property="og:url"]');
-    if (ogUrl) ogUrl.setAttribute('content', 'https://www.thesquarechessclub.com/blog');
-
-    // Cleanup - restore default title on unmount
-    return () => {
-      document.title = 'THE SQUARE - Cursuri de Șah București | Club Șah Copii și Adulți';
-    };
-  }, [language]);
+  // <head> tags are handled by SeoSync (src/seo) and the build-time prerender.
 
   const handleNewsletterSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();

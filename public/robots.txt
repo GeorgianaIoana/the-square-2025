@@ -1,40 +1,28 @@
-# Robots.txt for THE SQUARE Chess Club
+# robots.txt - Clubul de Șah THE SQUARE
 # https://www.thesquarechessclub.com
 
 User-agent: *
 Allow: /
-
-# Sitemap
-Sitemap: https://www.thesquarechessclub.com/sitemap.xml
-
-# Disallow admin/private areas and sensitive files
 Disallow: /api/
 Disallow: /admin/
-Disallow: /*.json$
-Disallow: /*.map$
-Disallow: /node_modules/
-Disallow: /.git/
-Disallow: /.env
 
-# Allow all major crawlers
-User-agent: Googlebot
+# Asistenți AI (permis explicit, ca să fie clar că accesul e voit)
+User-agent: GPTBot
 Allow: /
 
-User-agent: Bingbot
+User-agent: OAI-SearchBot
 Allow: /
 
-User-agent: Slurp
+User-agent: ClaudeBot
 Allow: /
 
-User-agent: DuckDuckBot
+User-agent: PerplexityBot
 Allow: /
 
-User-agent: Baiduspider
+User-agent: Google-Extended
 Allow: /
 
-User-agent: YandexBot
+User-agent: Applebot-Extended
 Allow: /
 
-# Crawl-delay for polite crawling
-User-agent: *
-Crawl-delay: 1
+Sitemap: https://www.thesquarechessclub.com/sitemap.xml

@@ -20,16 +20,36 @@ export const useLanguage = () => {
 
 interface LanguageProviderProps {
   children: ReactNode;
+  /** Used for server-side prerendering, where window/localStorage don't exist. */
+  initialLanguage?: Language;
 }
 
-export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children }) => {
-  const [language, setLanguageState] = useState<Language>(() => {
-    const saved = localStorage.getItem('language');
-    return (saved === 'en' || saved === 'ro') ? saved : 'ro';
-  });
+const isLanguage = (v: unknown): v is Language => v === 'en' || v === 'ro';
+
+/** ?lang=en|ro in the URL wins (hreflang links point there), then the saved choice, then Romanian. */
+const detectLanguage = (): Language => {
+  if (typeof window === 'undefined') return 'ro';
+  try {
+    const fromUrl = new URLSearchParams(window.location.search).get('lang');
+    if (isLanguage(fromUrl)) return fromUrl;
+    const saved = window.localStorage.getItem('language');
+    if (isLanguage(saved)) return saved;
+  } catch {
+    // localStorage can throw (private mode, blocked storage)
+  }
+  return 'ro';
+};
+
+export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children, initialLanguage }) => {
+  const [language, setLanguageState] = useState<Language>(() => initialLanguage ?? detectLanguage());
 
   useEffect(() => {
-    localStorage.setItem('language', language);
+    try {
+      window.localStorage.setItem('language', language);
+    } catch {
+      // ignore storage errors
+    }
+    document.documentElement.lang = language;
   }, [language]);
 
   const setLanguage = (lang: Language) => {

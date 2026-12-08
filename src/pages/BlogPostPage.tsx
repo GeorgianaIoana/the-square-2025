@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Calendar as CalendarIcon, User, ArrowLeft, BookOpen, Clock, Share2, Check, Link as LinkIcon, X } from "lucide-react";
 import { motion } from "framer-motion";
@@ -36,71 +36,7 @@ export default function BlogPostPage() {
     whatsapp: `https://wa.me/?text=${encodeURIComponent(shareTitle + ' ' + shareUrl)}`,
   };
 
-  // SEO Meta Tags for individual article
-  useEffect(() => {
-    if (post) {
-      const title = `${post.title} | THE SQUARE Blog`;
-      const description = post.excerpt.slice(0, 160) + '...';
-
-      document.title = title;
-
-      // Update meta tags
-      const metaDescription = document.querySelector('meta[name="description"]');
-      if (metaDescription) metaDescription.setAttribute('content', description);
-
-      const ogTitle = document.querySelector('meta[property="og:title"]');
-      if (ogTitle) ogTitle.setAttribute('content', title);
-
-      const ogDescription = document.querySelector('meta[property="og:description"]');
-      if (ogDescription) ogDescription.setAttribute('content', description);
-
-      const ogUrl = document.querySelector('meta[property="og:url"]');
-      if (ogUrl) ogUrl.setAttribute('content', `https://www.thesquarechessclub.com/blog/${post.id}`);
-
-      const ogImage = document.querySelector('meta[property="og:image"]');
-      if (ogImage && post.image) ogImage.setAttribute('content', `https://www.thesquarechessclub.com/${post.image}`);
-
-      // Add article structured data
-      const existingScript = document.querySelector('script[data-article-schema]');
-      if (existingScript) existingScript.remove();
-
-      const script = document.createElement('script');
-      script.type = 'application/ld+json';
-      script.setAttribute('data-article-schema', 'true');
-      script.textContent = JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "Article",
-        "headline": post.title,
-        "description": post.excerpt,
-        "image": post.image ? `https://www.thesquarechessclub.com/${post.image}` : undefined,
-        "author": {
-          "@type": "Person",
-          "name": post.author
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "THE SQUARE Chess Club",
-          "logo": {
-            "@type": "ImageObject",
-            "url": "https://www.thesquarechessclub.com/images/logo/Logo-square.svg"
-          }
-        },
-        "datePublished": post.date,
-        "mainEntityOfPage": {
-          "@type": "WebPage",
-          "@id": `https://www.thesquarechessclub.com/blog/${post.id}`
-        }
-      });
-      document.head.appendChild(script);
-
-      // Cleanup
-      return () => {
-        document.title = 'THE SQUARE - Cursuri de Șah București | Club Șah Copii și Adulți';
-        const articleScript = document.querySelector('script[data-article-schema]');
-        if (articleScript) articleScript.remove();
-      };
-    }
-  }, [post, language]);
+  // <head> tags are handled by SeoSync (src/seo) and the build-time prerender.
 
   if (!post) {
     return (
