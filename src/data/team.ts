@@ -71,25 +71,28 @@ La clubul de șah, a fost captivat de comunitatea prietenoasă, care l-a încura
     image: "images/team/mustafa.webp",
     avatar: "/images/team/avatars/mustafa.webp",
   },
-  // Bios to be added when the club sends them (titles/achievements not invented).
+  // Title from the club; ratings from ratings.fide.com (Dec 2026). Longer bios to follow.
   {
-    name: "Daniel Marțian",
+    name: "NM Daniel Marțian",
     title: "CHESS TRAINER",
-    description: "",
+    description:
+      "Maestru Național (NM). Rating FIDE: 2242 la șah clasic, 2120 la rapid și 2201 la blitz (ratings.fide.com, decembrie 2026).",
     image: "images/team/daniel.webp",
     avatar: "/images/team/avatars/daniel.webp",
   },
   {
     name: "Cosmin Gulie",
     title: "CHESS TRAINER",
-    description: "",
+    description:
+      "Rating FIDE: 1982 la șah clasic, 2011 la rapid și 2040 la blitz (ratings.fide.com, decembrie 2026).",
     image: "images/team/cosmin.webp",
     avatar: "/images/team/avatars/cosmin.webp",
   },
   {
     name: "Răzvan Tudoroiu",
     title: "CHESS TRAINER",
-    description: "",
+    description:
+      "Rating FIDE: 2170 la șah clasic, 2028 la rapid și 1815 la blitz (ratings.fide.com, decembrie 2026).",
     image: "images/team/razvan.webp",
     avatar: "/images/team/avatars/razvan.webp",
   },

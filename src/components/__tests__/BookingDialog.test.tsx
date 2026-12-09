@@ -42,6 +42,9 @@ describe('BookingDialog', () => {
     expect(screen.getByText('Doriți să participați la grupe sau individual?')).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /Individual/ }));
+    expect(screen.getByText('Doriți cursuri pentru copii sau pentru adulți?')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Adulți' }));
     expect(screen.getByText('Aveți vreo preferință de profesor?')).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /Vlad Ghiță/ }));
@@ -58,6 +61,7 @@ describe('BookingDialog', () => {
     const body = fetchMock.mock.calls[0][1]!.body as FormData;
     expect(body.get('Participare')).toBe('Online');
     expect(body.get('Tip curs')).toBe('Individual');
+    expect(body.get('Cursuri pentru')).toBe('Adulți');
     expect(body.get('Profesor preferat')).toBe('Vlad Ghiță');
     expect(body.get('Nume')).toBe('Test Client');
     expect(body.get('email')).toBe('test@example.com');
@@ -73,6 +77,7 @@ describe('BookingDialog', () => {
     expect(screen.getByText('Cum doriți să participați la cursuri?')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Fizic' }));
     await user.click(screen.getByRole('button', { name: /Grupă/ }));
+    await user.click(screen.getByRole('button', { name: 'Copii' }));
     expect(screen.getByRole('button', { name: 'Nu am o preferință' })).toBeInTheDocument();
   });
 
@@ -83,6 +88,7 @@ describe('BookingDialog', () => {
     open();
     await user.click(screen.getByRole('button', { name: 'Fizic' }));
     await user.click(screen.getByRole('button', { name: /Grupă/ }));
+    await user.click(screen.getByRole('button', { name: 'Copii' }));
     await user.click(screen.getByRole('button', { name: 'Nu am o preferință' }));
     await user.type(screen.getByLabelText('Cum vă numiți?'), 'Ana');
     await user.type(screen.getByLabelText('Adresa de e-mail'), 'ana@example.com');

@@ -9,10 +9,13 @@ import { submitWeb3Form } from "../utils/web3forms";
 
 type Format = "fizic" | "online";
 type Kind = "grupa" | "individual";
-type Step = 0 | 1 | 2 | 3 | 4; // 0-3 questions, 4 thank-you
+type Audience = "copii" | "adulti";
+// 0 format, 1 group/individual, 2 kids/adults, 3 coach, 4 contact, 5 thank-you
+type Step = 0 | 1 | 2 | 3 | 4 | 5;
+const DONE: Step = 5;
 
 const NO_PREFERENCE = "none";
-const TOTAL_QUESTIONS = 4;
+const TOTAL_QUESTIONS = 5;
 
 /**
  * "Programează-te" form: one question per screen, answers emailed to the club via Web3Forms.
@@ -24,6 +27,7 @@ export default function BookingDialog() {
   const [step, setStep] = useState<Step>(0);
   const [format, setFormat] = useState<Format | null>(null);
   const [kind, setKind] = useState<Kind | null>(null);
+  const [audience, setAudience] = useState<Audience | null>(null);
   const [coach, setCoach] = useState<string | null>(null);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -38,6 +42,7 @@ export default function BookingDialog() {
     setStep(0);
     setFormat(null);
     setKind(null);
+    setAudience(null);
     setCoach(null);
     setName("");
     setEmail("");
@@ -55,7 +60,7 @@ export default function BookingDialog() {
   useEffect(() => {
     const onOpen = () => {
       openerRef.current = document.activeElement as HTMLElement | null;
-      setStep((s) => (s === 4 ? 0 : s));
+      setStep((s) => (s === DONE ? 0 : s));
       setOpen(true);
     };
     window.addEventListener(OPEN_BOOKING_EVENT, onOpen);
@@ -108,6 +113,7 @@ export default function BookingDialog() {
       from_name: name.trim(),
       Participare: format === "online" ? "Online" : "Fizic (la club)",
       "Tip curs": kind === "individual" ? "Individual" : "Grupă (4–6 participanți)",
+      "Cursuri pentru": audience === "copii" ? "Copii" : "Adulți",
       "Profesor preferat": coachName,
       Nume: name.trim(),
       email: email.trim(),
@@ -118,7 +124,7 @@ export default function BookingDialog() {
     });
     setSending(false);
     if (result.ok) {
-      setStep(4);
+      setStep(DONE);
     } else {
       setError(true);
     }
@@ -144,7 +150,7 @@ export default function BookingDialog() {
       >
         {/* Top bar: back, progress, close */}
         <div className="flex items-center justify-between mb-6 sm:mb-8 min-h-[40px]">
-          {step > 0 && step < 4 ? (
+          {step > 0 && step < DONE ? (
             <button
               type="button"
               onClick={back}
@@ -156,7 +162,7 @@ export default function BookingDialog() {
           ) : (
             <span />
           )}
-          {step < 4 && (
+          {step < DONE && (
             <div className="flex gap-1.5" aria-label={`${step + 1} / ${TOTAL_QUESTIONS}`}>
               {Array.from({ length: TOTAL_QUESTIONS }, (_, i) => (
                 <span
@@ -203,6 +209,19 @@ export default function BookingDialog() {
         )}
 
         {step === 2 && (
+          <Question title={t("booking.qAudience")}>
+            <div className="grid grid-cols-2 gap-3 sm:gap-4">
+              <Choice selected={audience === "copii"} onClick={() => choose(setAudience, "copii", 3)}>
+                {t("booking.kids")}
+              </Choice>
+              <Choice selected={audience === "adulti"} onClick={() => choose(setAudience, "adulti", 3)}>
+                {t("booking.adults")}
+              </Choice>
+            </div>
+          </Question>
+        )}
+
+        {step === 3 && (
           <Question title={t("booking.q3")}>
             <div className="grid grid-cols-3 sm:grid-cols-5 gap-x-2 gap-y-4">
               {teamMembersData.map((m) => (
@@ -210,7 +229,7 @@ export default function BookingDialog() {
                   key={m.avatar}
                   label={m.name}
                   selected={coach === m.avatar}
-                  onClick={() => choose(setCoach, m.avatar, 3)}
+                  onClick={() => choose(setCoach, m.avatar, 4)}
                 >
                   <img
                     src={m.avatar}
@@ -224,7 +243,7 @@ export default function BookingDialog() {
               <CoachTile
                 label={t("booking.noPreference")}
                 selected={coach === NO_PREFERENCE}
-                onClick={() => choose(setCoach, NO_PREFERENCE, 3)}
+                onClick={() => choose(setCoach, NO_PREFERENCE, 4)}
               >
                 <span className="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full bg-white/70 flex items-center justify-center">
                   <UserRound className="w-8 h-8" aria-hidden="true" />
@@ -234,7 +253,7 @@ export default function BookingDialog() {
           </Question>
         )}
 
-        {step === 3 && (
+        {step === 4 && (
           <form onSubmit={handleSubmit} noValidate={false}>
             <Question title={t("booking.q4")}>
               <div className="space-y-3 text-left">
@@ -305,7 +324,7 @@ export default function BookingDialog() {
           </form>
         )}
 
-        {step === 4 && (
+        {step === DONE && (
           <div className="text-center py-6" aria-live="polite">
             <span className="mx-auto mb-5 w-16 h-16 rounded-full bg-[#233d36] text-white flex items-center justify-center">
               <Check className="w-8 h-8" aria-hidden="true" />
