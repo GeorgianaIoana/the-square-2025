@@ -162,7 +162,7 @@ const homeJsonLd: JsonLd[] = [
         name: "Cine sunt antrenorii?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Echipa include GM Levente Vajda (campion mondial U16, șapte Olimpiade de Șah pentru România), FM Călin Gheorghiu, WNM Georgiana Stanciu, Vlad Ghiță (Instructor Național FIDE), Cristiana Stanciu, Mustafa Hamdan, NM Daniel Marțian, Cosmin Gulie și Răzvan Tudoroiu.",
+          text: "Echipa include GM Levente Vajda (campion mondial U16, șapte Olimpiade de Șah pentru România), WNM Georgiana Stanciu, Vlad Ghiță (Instructor Național FIDE), Cristiana Stanciu, Mustafa Hamdan, NM Daniel Marțian, Cosmin Gulie și Răzvan Tudoroiu.",
         },
       },
     ],

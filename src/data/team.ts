@@ -6,7 +6,13 @@ export interface TeamMember {
   image: string;
   /** Small square photo used in the booking form. */
   avatar: string;
+  /** Who and how they teach; the booking form only offers coaches matching the client's answers. */
+  audiences: Audience[];
+  formats: Format[];
 }
+
+export type Audience = "copii" | "adulti";
+export type Format = "fizic" | "online";
 
 export const teamMembersData: TeamMember[] = [
   {
@@ -17,15 +23,8 @@ export const teamMembersData: TeamMember[] = [
 Levente este un mentor care crede cu tărie în potențialul noii generații, lucrând cu o seriozitate rară pentru a îmbina rigoarea marilor competiții cu dorința sinceră de a vedea în ochii elevilor săi aceeași sclipire a succesului pe care el a trăit-o pe podiumurile lumii. Alegând să studieze cu el, copiii nu primesc doar lecții de șah, ci preiau disciplina și viziunea unui campion autentic, dedicat trup și suflet formării viitoarei elite.`,
     image: "images/gallery/Vajda.webp",
     avatar: "/images/team/avatars/vajda.webp",
-  },
-  {
-    name: "FM Călin Gheorghiu",
-    title: "CHESS TRAINER",
-    description: `Maestru FIDE încă de la vârsta de 16 ani, Călin a atins un vârf de 2384 Elo fide în clasamentul internațional și 2757 Elo pe platforma chess.com. Palmaresul său include multiple titluri de campion național, participarea la Campionatul Mondial de Juniori din India și participarea la Campionatul European din Muntenegru, reprezentând cu mândrie România.
- Încă din copilărie, Călin a fost dedicat șahului și matematicii, domenii în care a excelat datorită conștiinciozității, inteligenței și creativității sale deosebite. A absolvit Facultatea de Matematică în Scoția la Universitatea Edinburgh, apoi a urmat master-ul în domeniul programării la Iași, pregătindu-se în prezent pentru a-și susține doctoratul. În paralel cu activitatea sa din domeniul IT, Călin are peste 5 ani de experiență ca instructor de șah, timp în care a format jucători cu rezultate remarcabile. Ceea ce îl diferențiază este stilul său interactiv și captivant de predare, influențat de pasiunea lui pentru stand-up comedy. Lecțiile cu el sunt atât instructive, cât și pline de energie și umor, creând un mediu de învățare prietenos, în care progresul devine o plăcere. Călin se bucură să contribuie la fericirea oamenilor: fie că progresează rapid la șah sau că râd la glumele sale, ca apoi să se retragă în liniște și să analizeze strategic cum ar fi putut face și mai bine ceea ce știe.
-Ești la început de drum sau un jucător avansat în căutare de un antrenor serios? alături de Călin vei descoperi șahul dintr-o perspectivă nouă – serioasă în competiție, dar relaxată în abordare.`,
-    image: "images/team/calin.webp",
-    avatar: "/images/team/avatars/calin.webp",
+    audiences: ["copii"],
+    formats: ["fizic"],
   },
   {
     name: "WNM Georgiana Stanciu",
@@ -34,6 +33,8 @@ Ești la început de drum sau un jucător avansat în căutare de un antrenor se
  `,
     image: "images/team/georgiana.webp",
     avatar: "/images/team/avatars/georgiana.webp",
+    audiences: ["copii"],
+    formats: ["fizic", "online"],
   },
 
   {
@@ -45,6 +46,8 @@ Este apreciat pentru abordarea sa structurată, formularea de planuri clare și 
 În afara șahului, Vlad este pasionat de muzica clasică, tenisul de masă și descoperirea diversității culturale și gastronomice din întreaga lume – pasiuni care reflectă curiozitatea, echilibrul și profunzimea cu care abordează tot ceea ce face.`,
     image: "images/team/vlad.webp",
     avatar: "/images/team/avatars/vlad.webp",
+    audiences: ["adulti"],
+    formats: ["online"],
   },
 
   {
@@ -60,6 +63,8 @@ Dar dincolo de realizările ei competiționale și academice, Cristiana are un t
 Este pasionată de educație și dezvoltare personală, iar șahul este pentru ea un instrument excelent prin care copiii își pot dezvolta gândirea, răbdarea și încrederea în sine. Cristiana știe cum să facă lucrurile complexe din șah să pară simple și distractive, iar acest dar se reflectă în entuziasmul și progresul copiilor care învață alături de ea – într-un mediu prietenos și creativ.`,
     image: "images/team/cristiana.webp",
     avatar: "/images/team/avatars/cristiana.webp",
+    audiences: ["copii"],
+    formats: ["fizic", "online"],
   },
 
   {
@@ -70,6 +75,8 @@ La clubul de șah, a fost captivat de comunitatea prietenoasă, care l-a încura
 `,
     image: "images/team/mustafa.webp",
     avatar: "/images/team/avatars/mustafa.webp",
+    audiences: ["copii", "adulti"],
+    formats: ["online"],
   },
   // Title from the club; ratings from ratings.fide.com (Dec 2026). Longer bios to follow.
   {
@@ -79,6 +86,8 @@ La clubul de șah, a fost captivat de comunitatea prietenoasă, care l-a încura
       "Maestru Național (NM). Rating FIDE la șah clasic: 2242.",
     image: "images/team/daniel.webp",
     avatar: "/images/team/avatars/daniel.webp",
+    audiences: ["copii", "adulti"],
+    formats: ["fizic", "online"],
   },
   {
     name: "Cosmin Gulie",
@@ -87,6 +96,8 @@ La clubul de șah, a fost captivat de comunitatea prietenoasă, care l-a încura
       "Rating FIDE la șah clasic: 1982.",
     image: "images/team/cosmin.webp",
     avatar: "/images/team/avatars/cosmin.webp",
+    audiences: ["copii", "adulti"],
+    formats: ["fizic", "online"],
   },
   {
     name: "Răzvan Tudoroiu",
@@ -95,5 +106,7 @@ La clubul de șah, a fost captivat de comunitatea prietenoasă, care l-a încura
       "Rating FIDE la șah clasic: 2170.",
     image: "images/team/razvan.webp",
     avatar: "/images/team/avatars/razvan.webp",
+    audiences: ["adulti"],
+    formats: ["fizic", "online"],
   },
 ];

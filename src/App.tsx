@@ -14,6 +14,7 @@ import { SeoSync } from "./seo/useSeo";
 import { useLanguage } from "./contexts/LanguageContext";
 import { openBooking } from "./utils/booking";
 import BookingDialog from "./components/BookingDialog";
+import SnowEffect from "./components/SnowEffect";
 import { localizePath } from "./seo/paths";
 
 // Lazy load pages for better performance
@@ -1053,6 +1054,7 @@ function App({ ssrLocation }: AppProps = {}) {
     <>
       <SeoSync />
       <BookingDialog />
+      <SnowEffect />
       <Suspense fallback={<PageLoader />}>
         <Routes>
           <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
