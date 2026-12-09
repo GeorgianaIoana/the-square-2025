@@ -35,11 +35,22 @@
 
 ## Contact
 - Telefon / WhatsApp: 0742 898 793 (+40 742 898 793)
-- E-mail: contact@thesquarechessclub.com
-- Instagram: https://www.instagram.com/thesquare_chess/
-- Facebook: https://www.facebook.com/profile.php?id=61556605701740
+- [WhatsApp](https://wa.me/40742898793): mesaj direct către club
+- [E-mail](mailto:contact@thesquarechessclub.com): contact@thesquarechessclub.com
+- [Instagram](https://www.instagram.com/thesquare_chess/)
+- [Facebook](https://www.facebook.com/profile.php?id=61556605701740)
 
-## Pagini utile
-- Prima pagină (cursuri, prețuri, echipă, contact): https://www.thesquarechessclub.com/
-- Blog: https://www.thesquarechessclub.com/blog
-- English version: https://www.thesquarechessclub.com/en
+## Pagini
+- [Prima pagină](https://www.thesquarechessclub.com/): cursuri, prețuri, echipă, program, contact
+- [Blog](https://www.thesquarechessclub.com/blog): articole despre șah scrise de antrenori
+- [English version](https://www.thesquarechessclub.com/en): the same information in English
+- [Politica de confidențialitate](https://www.thesquarechessclub.com/privacy-policy)
+
+## Articole
+- [Redescoperirea șahului într-o lume digitală](https://www.thesquarechessclub.com/blog/4)
+- [Cum să înveți deschiderile corect](https://www.thesquarechessclub.com/blog/3): de Vlad Ghiță
+- [Șahul și medicina sportivă](https://www.thesquarechessclub.com/blog/2): de Dr. Irina Tecioiu
+- [Vlad a scris o carte despre ratingul în șah](https://www.thesquarechessclub.com/blog/1)
+
+## Optional
+- [Sitemap](https://www.thesquarechessclub.com/sitemap.xml)

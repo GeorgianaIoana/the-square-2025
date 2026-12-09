@@ -113,10 +113,10 @@ const Footer: React.FC = () => {
             </svg>
           </a>
           <a
-            href="https://wa.me/0742898793"
+            href="https://wa.me/40742898793"
             className="text-[#a6b6e0] hover:text-[#badad5]"
           >
-            <span className="sr-only">What'sApp</span>
+            <span className="sr-only">WhatsApp</span>
             <svg
               xmlns="http://www.w3.org/2000/svg"
               x="0px"

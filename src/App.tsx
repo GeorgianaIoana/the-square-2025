@@ -25,35 +25,35 @@ const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 
 // Static data moved outside component to prevent recreation
 const GALLERY_URLS = [
-  "/images/gallery/kids.jpg",
-  "/images/gallery/happy-people.jpg",
-  "/images/gallery/chess-camp-calin.jpg",
-  "/images/gallery/chess-camp-vlad.jpg",
-  "/images/banner/2.jpg",
-  "/images/banner/3.jpg",
+  "/images/gallery/kids.webp",
+  "/images/gallery/happy-people.webp",
+  "/images/gallery/chess-camp-calin.webp",
+  "/images/gallery/chess-camp-vlad.webp",
+  "/images/banner/2.webp",
+  "/images/banner/3.webp",
 ];
 
 // Descriptive alt text (shown to screen readers and used by image search).
 const IMAGE_ALT: Record<"ro" | "en", Record<string, string>> = {
   ro: {
-    "/images/banner/theSquare.jpg": "Jucători de șah în timpul unei partide la clubul THE SQUARE din București",
-    "/images/banner/1.jpg": "Jucătoare de șah sprijinită lângă piesele negre de pe tablă",
-    "/images/banner/2.jpg": "Tablă de șah cu piese negre în atmosfera clubului THE SQUARE",
-    "/images/banner/3.jpg": "Adulți jucând partide de șah la mesele clubului THE SQUARE",
-    "/images/gallery/kids.jpg": "Copii jucând șah la o grupă pentru copii THE SQUARE",
-    "/images/gallery/happy-people.jpg": "Cursanți adulți zâmbind la mesele de șah ale clubului",
-    "/images/gallery/chess-camp-calin.jpg": "Participanți la tabăra de șah THE SQUARE în timpul unei lecții",
-    "/images/gallery/chess-camp-vlad.jpg": "Lecție de șah cu tabla proiectată pe ecran, la tabăra THE SQUARE",
+    "/images/banner/theSquare.webp": "Jucători de șah în timpul unei partide la clubul THE SQUARE din București",
+    "/images/banner/1.webp": "Jucătoare de șah sprijinită lângă piesele negre de pe tablă",
+    "/images/banner/2.webp": "Tablă de șah cu piese negre în atmosfera clubului THE SQUARE",
+    "/images/banner/3.webp": "Adulți jucând partide de șah la mesele clubului THE SQUARE",
+    "/images/gallery/kids.webp": "Copii jucând șah la o grupă pentru copii THE SQUARE",
+    "/images/gallery/happy-people.webp": "Cursanți adulți zâmbind la mesele de șah ale clubului",
+    "/images/gallery/chess-camp-calin.webp": "Participanți la tabăra de șah THE SQUARE în timpul unei lecții",
+    "/images/gallery/chess-camp-vlad.webp": "Lecție de șah cu tabla proiectată pe ecran, la tabăra THE SQUARE",
   },
   en: {
-    "/images/banner/theSquare.jpg": "Chess players during a game at THE SQUARE club in Bucharest",
-    "/images/banner/1.jpg": "Chess player resting next to the black pieces on the board",
-    "/images/banner/2.jpg": "Chessboard with black pieces in THE SQUARE club atmosphere",
-    "/images/banner/3.jpg": "Adults playing chess at THE SQUARE club tables",
-    "/images/gallery/kids.jpg": "Kids playing chess in a THE SQUARE kids group class",
-    "/images/gallery/happy-people.jpg": "Adult students smiling at the club's chess tables",
-    "/images/gallery/chess-camp-calin.jpg": "THE SQUARE chess camp participants during a lesson",
-    "/images/gallery/chess-camp-vlad.jpg": "Chess lesson with the board projected on a screen at THE SQUARE camp",
+    "/images/banner/theSquare.webp": "Chess players during a game at THE SQUARE club in Bucharest",
+    "/images/banner/1.webp": "Chess player resting next to the black pieces on the board",
+    "/images/banner/2.webp": "Chessboard with black pieces in THE SQUARE club atmosphere",
+    "/images/banner/3.webp": "Adults playing chess at THE SQUARE club tables",
+    "/images/gallery/kids.webp": "Kids playing chess in a THE SQUARE kids group class",
+    "/images/gallery/happy-people.webp": "Adult students smiling at the club's chess tables",
+    "/images/gallery/chess-camp-calin.webp": "THE SQUARE chess camp participants during a lesson",
+    "/images/gallery/chess-camp-vlad.webp": "Chess lesson with the board projected on a screen at THE SQUARE camp",
   },
 };
 
@@ -418,6 +418,8 @@ const MainContent: React.FC<MainContentProps> = ({
                 <img
                   src={image.url}
                   alt={alt(image.url)}
+                  width={1600}
+                  height={1067}
                   className="w-full h-full object-cover brightness-50 rounded-[24px]"
                   loading={index === 0 ? "eager" : "lazy"}
                   fetchPriority={index === 0 ? "high" : "low"}
@@ -459,11 +461,12 @@ const MainContent: React.FC<MainContentProps> = ({
           </div>
         </div>
       </header>
+      <main>
 
       <section className="py-20 px-4 border-[#233d36] border-t-[1px] font-archivo overflow-hidden">
         <div className="w-full relative bg-[#001a00] overflow-hidden" id="about">
           <img
-            src="/images/banner/TheLight.png"
+            src="/images/banner/TheLight.webp"
             alt=""
             aria-hidden="true"
             className="hidden sm:block absolute opacity-50 sm:opacity-100 left-0 top-[44%] sm:top-[80px] max-w-[190px] z-[-1]"
@@ -471,7 +474,7 @@ const MainContent: React.FC<MainContentProps> = ({
             decoding="async"
           />
           <img
-            src="/images/banner/RightLight.png"
+            src="/images/banner/RightLight.webp"
             alt=""
             aria-hidden="true"
             className="hidden sm:block absolute opacity-100 sm:opacity-100 sm:right-[0px] bottom-[0%] sm:top-[140px] max-w-[190px] z-[-1]"
@@ -486,13 +489,13 @@ const MainContent: React.FC<MainContentProps> = ({
                   <span className="font-archivo text-[#a6b6e0] text-[24px] sm:text-[35px] font-medium tracking-[0.1em] leading-[125%]">
                     {t('about.title')}
                   </span>
-                  <h4 className="font-archivo text-[#a6b6e0] text-[28px] sm:text-[45px] font-medium tracking-[0.1em] mt-2 mb-6 sm:mb-10 leading-[125%] min-h-[1.5em]">
+                  <h2 className="font-archivo text-[#a6b6e0] text-[28px] sm:text-[45px] font-medium tracking-[0.1em] mt-2 mb-6 sm:mb-10 leading-[125%] min-h-[1.5em]">
                     <TypeWriter
                       texts={[t('about.subtitle')]}
                       speed={50}
                       loop={false}
                     />
-                  </h4>
+                  </h2>
                   <p className="font-archivo text-sm sm:text-base text-[#a6b6e0] font-medium tracking-[0.1em] leading-relaxed sm:leading-[160%] mt-4 sm:mt-6 mb-6 sm:mb-8">
                     {t('about.description')}
                   </p>
@@ -513,7 +516,7 @@ const MainContent: React.FC<MainContentProps> = ({
                   style={{ aspectRatio: "4 / 4.4" }}
                 >
                   <img
-                    src="/images/banner/theSquare.jpg"
+                    src="/images/banner/theSquare.webp"
                     alt="Interior THE SQUARE"
                     className="absolute inset-0 w-full h-full object-cover"
                     loading="lazy"
@@ -531,7 +534,7 @@ const MainContent: React.FC<MainContentProps> = ({
       <section className="py-10 sm:py-20 px-4 border-[#233d36] border-t-[1px] font-archivo overflow-hidden">
         <div className="w-full relative bg-[#001a00] overflow-hidden" id="about">
           <img
-            src="/images/banner/TheLight.png"
+            src="/images/banner/TheLight.webp"
             alt=""
             aria-hidden="true"
             className="hidden sm:block absolute  left-[30px] top-[80px] max-w-[190px] z-[-1]"
@@ -539,7 +542,7 @@ const MainContent: React.FC<MainContentProps> = ({
             decoding="async"
           />
           <img
-            src="/images/banner/RightLight.png"
+            src="/images/banner/RightLight.webp"
             alt=""
             aria-hidden="true"
             className="hidden sm:block absolute opacity-100 sm:opacity-100 sm:right-[0px] bottom-[0%] sm:top-[140px] max-w-[190px] z-[-1]"
@@ -551,13 +554,13 @@ const MainContent: React.FC<MainContentProps> = ({
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 px-2 sm:px-0 mt-12 sm:mt-[75px] items-center">
               <div className="order-2 lg:order-1 lg:col-span-7 w-full">
                 <div className="relative w-full max-w-[700px] mx-auto lg:mx-0 text-center lg:text-left px-2 sm:px-0">
-                  <h4 className="font-archivo text-[#a6b6e0] text-[26px] sm:text-[52px] font-medium tracking-wide leading-[125%] mb-6 sm:mb-10 min-h-[1.5em]">
+                  <h2 className="font-archivo text-[#a6b6e0] text-[26px] sm:text-[52px] font-medium tracking-wide leading-[125%] mb-6 sm:mb-10 min-h-[1.5em]">
                     <TypeWriter
                       texts={[t('about.whyChess.title')]}
                       speed={50}
                       loop={false}
                     />
-                  </h4>
+                  </h2>
                   <div className="font-archivo text-sm sm:text-base text-[#a6b6e0] font-medium tracking-[0.1em] leading-relaxed sm:leading-[160%] mt-4 sm:mt-6 mb-6 sm:mb-8 space-y-4 text-center lg:text-left">
                     <p>{t('about.whyChess.point1')}</p>
                     <p>{t('about.whyChess.point2')}</p>
@@ -580,7 +583,7 @@ const MainContent: React.FC<MainContentProps> = ({
                   style={{ aspectRatio: "4 / 4.4" }}
                 >
                   <img
-                    src="/images/banner/chess-board.jpg"
+                    src="/images/banner/chess-board.webp"
                     alt="Tabla de șah la THE SQUARE"
                     className="absolute inset-0 w-full h-full object-cover"
                     loading="lazy"
@@ -634,9 +637,9 @@ const MainContent: React.FC<MainContentProps> = ({
                   loading="lazy"
                   decoding="async"
                 />
-                <h4 className="text-[#badad5] font-archivo font-medium uppercase leading-[125%] tracking-[0.1em] text-[24px] sm:text-[32px] mt-[18.57px] sm:mt-[24px]">
+                <h3 className="text-[#badad5] font-archivo font-medium uppercase leading-[125%] tracking-[0.1em] text-[24px] sm:text-[32px] mt-[18.57px] sm:mt-[24px]">
                   {t('mission.education.title')}
-                </h4>
+                </h3>
                 <section className="mx-auto max-w-[313px] sm:max-w-[544px] text-left sm:text-center sm:mt-[36px] mt-[21px] text-[#a6b6e0] font-archivo font-medium leading-[125%] tracking-[0.1em]">
                   <p>
                     {t('mission.education.description')}
@@ -655,9 +658,9 @@ const MainContent: React.FC<MainContentProps> = ({
                   loading="lazy"
                   decoding="async"
                 />
-                <h4 className="text-[#badad5] font-archivo font-medium uppercase leading-[125%] tracking-[0.1em] text-[24px] sm:text-[32px] mt-[18.57px] sm:mt-[24px]">
+                <h3 className="text-[#badad5] font-archivo font-medium uppercase leading-[125%] tracking-[0.1em] text-[24px] sm:text-[32px] mt-[18.57px] sm:mt-[24px]">
                   {t('mission.integrity.title')}
-                </h4>
+                </h3>
                 <p className="text-[#a6b6e0] font-archivo font-medium leading-[125%] tracking-[0.1em] mx-auto max-w-[313px] sm:max-w-[500px] text-left sm:text-center sm:mt-[19px] mt-[21px]">
                   <section className="mx-auto max-w-[313px] sm:max-w-[544px] text-left sm:text-center sm:mt-[19px] mt-[21px] sm:p-4 text-[#a6b6e0] font-archivo font-medium leading-[125%] tracking-[0.1em]">
                     <p>
@@ -678,9 +681,9 @@ const MainContent: React.FC<MainContentProps> = ({
                   loading="lazy"
                   decoding="async"
                 />
-                <h4 className="text-[#badad5] font-archivo font-medium uppercase leading-[125%] tracking-[0.1em] text-[24px] sm:text-[32px] mt-[18.57px] sm:mt-[24px]">
+                <h3 className="text-[#badad5] font-archivo font-medium uppercase leading-[125%] tracking-[0.1em] text-[24px] sm:text-[32px] mt-[18.57px] sm:mt-[24px]">
                   {t('mission.community.title')}
-                </h4>
+                </h3>
                 <section className="mx-auto max-w-[313px] sm:max-w-[544px] text-left sm:text-center sm:mt-[36px] mt-[21px] text-[#a6b6e0] font-archivo font-medium leading-[125%] tracking-[0.1em]">
                   <p>
                     {t('mission.community.description')}
@@ -723,6 +726,7 @@ const MainContent: React.FC<MainContentProps> = ({
               <div className="flex justify-center gap-6 mt-4 sm:mt-0 sm:absolute sm:inset-0 sm:justify-between sm:px-6 sm:items-center">
                 <button
                   onClick={prevGalleryImage}
+                  aria-label={language === "ro" ? "Imaginea anterioară" : "Previous image"}
                   className="text-[#a6b6e0] hover:text-[#badad5] transition-colors duration-300 z-10 sm:relative sm:-left-14"
                 >
                   <ChevronLeft className="w-6 h-6 sm:w-8 sm:h-8 stroke-[1.5]" />
@@ -730,6 +734,7 @@ const MainContent: React.FC<MainContentProps> = ({
 
                 <button
                   onClick={nextGalleryImage}
+                  aria-label={language === "ro" ? "Imaginea următoare" : "Next image"}
                   className="text-[#a6b6e0] hover:text-[#badad5] transition-colors duration-300 z-10 sm:relative sm:-right-14"
                 >
                   <ChevronRight className="w-6 h-6 sm:w-8 sm:h-8 stroke-[1.5]" />
@@ -742,12 +747,17 @@ const MainContent: React.FC<MainContentProps> = ({
                 <button
                   key={index}
                   onClick={() => setCurrentGalleryImage(index)}
-                  className={`w-3 h-3 rounded-full transition-colors duration-300 ${
-                    currentGalleryImage === index
-                      ? "bg-[#233d36]"
-                      : "bg-[#a6b6e0]/50"
-                  }`}
-                />
+                  aria-label={`${language === "ro" ? "Imaginea" : "Image"} ${index + 1}`}
+                  aria-current={currentGalleryImage === index}
+                  className="w-6 h-6 flex items-center justify-center"
+                >
+                  {/* 24px touch target around a 12px dot */}
+                  <span
+                    className={`block w-3 h-3 rounded-full transition-colors duration-300 ${
+                      currentGalleryImage === index ? "bg-[#233d36]" : "bg-[#a6b6e0]/50"
+                    }`}
+                  />
+                </button>
               ))}
             </div>
           </div>
@@ -758,6 +768,7 @@ const MainContent: React.FC<MainContentProps> = ({
 
       <Contact />
 
+      </main>
       <footer className="bg-[#001a00] border-t border-[#233d36]">
         <div className="mx-auto max-w-7xl overflow-hidden px-6 pt-20 pb-4 sm:py-10 lg:px-8">
           <nav
@@ -824,10 +835,10 @@ const MainContent: React.FC<MainContentProps> = ({
               </svg>
             </a>
             <a
-              href="https://wa.me/0742898793"
+              href="https://wa.me/40742898793"
               className="text-[#a6b6e0] hover:text-[#badad5]"
             >
-              <span className="sr-only">What'sApp</span>
+              <span className="sr-only">WhatsApp</span>
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 x="0px"
@@ -917,17 +928,17 @@ function App({ ssrLocation }: AppProps = {}) {
   // Memoize banner images to prevent recreation on every render
   const bannerImages = useMemo(() => [
     {
-      url: "/images/banner/theSquare.jpg",
+      url: "/images/banner/theSquare.webp",
       title: t('banner.title1'),
       subtitle: t('banner.subtitle1'),
     },
     {
-      url: "/images/banner/1.jpg",
+      url: "/images/banner/1.webp",
       title: t('banner.title2'),
       subtitle: t('banner.subtitle2'),
     },
     {
-      url: "/images/banner/2.jpg",
+      url: "/images/banner/2.webp",
       title: t('banner.title3'),
     },
   ], [t]);

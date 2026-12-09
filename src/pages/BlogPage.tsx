@@ -71,7 +71,7 @@ export default function BlogPage() {
     <div className="min-h-screen bg-[#001a00]">
       <Header />
 
-      <div className="pt-24 sm:pt-32 pb-20 relative overflow-hidden">
+      <main className="pt-24 sm:pt-32 pb-20 relative overflow-hidden">
         {/* Background decorative elements */}
         <div className="absolute top-0 left-0 w-96 h-96 bg-[#233d36]/30 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2" />
         <div className="absolute top-1/3 right-0 w-80 h-80 bg-[#badad5]/10 rounded-full blur-3xl translate-x-1/2" />
@@ -272,7 +272,7 @@ export default function BlogPage() {
             </motion.div>
           </div>
         </div>
-      </div>
+      </main>
       <Footer />
       <WhatsAppButton />
     </div>

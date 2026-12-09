@@ -190,9 +190,9 @@ export default function ContactSection() {
               />
 
               <div className="text-center mb-6">
-                <h5 className="text-xl sm:text-2xl font-semibold text-[#233d36] font-archivo tracking-[0.1em]">
+                <h4 className="text-xl sm:text-2xl font-semibold text-[#233d36] font-archivo tracking-[0.1em]">
                   {t('contact.formTitle')}
-                </h5>
+                </h4>
               </div>
 
               <div>

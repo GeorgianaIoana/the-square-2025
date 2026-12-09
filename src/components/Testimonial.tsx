@@ -184,9 +184,9 @@ export default function Testimonials() {
                 <div className="flex items-center gap-4 mt-auto pt-6 border-t border-[#233d36]/20">
                   <Avatar name={testimonial.name} />
                   <div>
-                    <h4 className="font-bold text-[#233d36] text-lg">
+                    <h3 className="font-bold text-[#233d36] text-lg">
                       {testimonial.name}
-                    </h4>
+                    </h3>
                     <p className="text-[#233d36]/70 text-sm">
                       {testimonial.role}
                     </p>

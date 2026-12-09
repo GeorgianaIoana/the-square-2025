@@ -1,7 +1,7 @@
 
 export default function TermsAndConditions() {
   return (
-    <section className="bg-[#001a00] min-h-screen py-16 px-6">
+    <main className="bg-[#001a00] min-h-screen py-16 px-6">
       <div className="max-w-4xl mx-auto">
         <h1
           className="text-3xl font-bold text-center text-[#a6b6e0] tracking-wide mb-10"
@@ -79,6 +79,6 @@ export default function TermsAndConditions() {
           </section>
         </div>
       </div>
-    </section>
+    </main>
   );
 }

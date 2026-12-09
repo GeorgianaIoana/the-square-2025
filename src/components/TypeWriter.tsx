@@ -66,11 +66,15 @@ function TypeWriter({
 
   return (
     <span className={className}>
-      {displayText}
-      <span
-        className={`inline-block w-[3px] h-[1em] bg-current ml-1 animate-blink ${cursorClassName}`}
-        style={{ verticalAlign: "text-bottom" }}
-      />
+      {/* Full text for search engines, AI crawlers and screen readers; the animation is decorative. */}
+      <span className="sr-only">{texts[textIndex] ?? texts[0]}</span>
+      <span aria-hidden="true">
+        {displayText}
+        <span
+          className={`inline-block w-[3px] h-[1em] bg-current ml-1 animate-blink ${cursorClassName}`}
+          style={{ verticalAlign: "text-bottom" }}
+        />
+      </span>
     </span>
   );
 }

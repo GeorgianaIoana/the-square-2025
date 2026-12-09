@@ -5,7 +5,8 @@ const WhatsAppButton = () => {
       id="shop_whatsapp_number"
     >
       <a
-        href="https://wa.me/+40742898793?text=Bună!"
+        href="https://wa.me/40742898793?text=Bun%C4%83!"
+        aria-label="WhatsApp: 0742 898 793"
         target="_blank"
         rel="noopener noreferrer"
         className="inline-flex items-center justify-center bg-green-500 hover:bg-green-600 text-white rounded-full p-4 shadow-lg transition-all duration-300 cursor-pointer"
