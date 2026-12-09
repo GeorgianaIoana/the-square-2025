@@ -7,6 +7,7 @@ import Footer from "../components/Footer";
 import WhatsAppButton from "../components/WhatsAppButton";
 import { blogPosts } from "../data/blogPosts";
 import { useLanguage } from "../contexts/LanguageContext";
+import { localizePath } from "../seo/paths";
 
 export default function BlogPostPage() {
   const { t, language } = useLanguage();
@@ -46,7 +47,7 @@ export default function BlogPostPage() {
             {language === 'ro' ? 'Articolul nu a fost găsit' : 'Article not found'}
           </h1>
           <Link
-            to="/blog"
+            to={localizePath("/blog", language)}
             className="text-[#a6b6e0] hover:text-[#badad5] font-archivo"
           >
             {t('blog.backToBlogShort')}
@@ -322,7 +323,7 @@ export default function BlogPostPage() {
               transition={{ duration: 0.5 }}
             >
               <Link
-                to="/blog"
+                to={localizePath("/blog", language)}
                 className="inline-flex items-center gap-2 text-[#a6b6e0] hover:text-[#badad5] font-archivo mb-8 transition-all duration-300 group px-4 py-2 rounded-xl hover:bg-[#233d36]/50"
               >
                 <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
@@ -546,7 +547,7 @@ export default function BlogPostPage() {
                 className="mt-16 pt-10 border-t border-[#233d36]/50 flex items-center justify-between flex-wrap gap-4"
               >
                 <Link
-                  to="/blog"
+                  to={localizePath("/blog", language)}
                   className="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-[#badad5] to-[#a6b6e0] text-[#233d36] rounded-xl font-archivo font-bold transition-all duration-300 hover:shadow-2xl hover:shadow-[#badad5]/30 hover:scale-105 shadow-xl group"
                 >
                   <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />

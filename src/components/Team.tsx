@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useLanguage } from "../contexts/LanguageContext";
 
@@ -9,7 +8,7 @@ const teamMembersData = [
     description: `Mare Maestru Internațional cu un palmares de excepție, Levente Vajda este multiplu campion național și internațional, remarcându-se la cel mai înalt nivel prin titlul de Campion Mondial (U16) și prin reprezentarea României la nu mai puțin de șapte Olimpiade de Șah. Aceste distincții sunt dovada unei înțelegeri profunde a jocului, o experiență vastă pe care acum o pune cu generozitate la dispoziția tinerilor șahiști de performanță.
 
 Levente este un mentor care crede cu tărie în potențialul noii generații, lucrând cu o seriozitate rară pentru a îmbina rigoarea marilor competiții cu dorința sinceră de a vedea în ochii elevilor săi aceeași sclipire a succesului pe care el a trăit-o pe podiumurile lumii. Alegând să studieze cu el, copiii nu primesc doar lecții de șah, ci preiau disciplina și viziunea unui campion autentic, dedicat trup și suflet formării viitoarei elite.`,
-    image: "images/gallery/Vajda.png",
+    image: "images/gallery/Vajda.webp",
   },
   {
     name: "FM Călin Gheorghiu",
@@ -77,13 +76,6 @@ const Team = ({
   const { t } = useLanguage();
   const teamMembers = teamMembersData;
 
-  useEffect(() => {
-    teamMembers.forEach((member) => {
-      const img = new Image();
-      img.src = `/${member.image}`;
-    });
-  }, [teamMembers]);
-
   const goPrev = () => {
     setCurrentSlide(currentSlide - 1 >= 0 ? currentSlide - 1 : 0);
   };
@@ -119,9 +111,8 @@ const Team = ({
                     className={`absolute inset-0 w-full h-full object-cover scale-90 transition-opacity duration-700 ease-in-out ${
                       currentSlide === index ? "opacity-100 z-10" : "opacity-0 z-0"
                     }`}
-                    loading="eager"
+                    loading="lazy"
                     decoding="async"
-                    fetchPriority={index === 0 ? "high" : "auto"}
                   />
                 ))}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#001a00]/50 to-[#858585]/0 pointer-events-none z-20" />

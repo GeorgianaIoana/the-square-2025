@@ -285,14 +285,14 @@ export function getSeo(pathname: string): SeoData {
           ...base,
           title: "THE SQUARE - Chess Classes in Bucharest | Chess Club for Kids & Adults",
           description:
-            "Chess club in Bucharest (Sector 2): group classes for kids (260 RON/month) and adults (380 RON/month), private lessons with GM Levente Vajda and titled coaches, at the club or online. First session free.",
+            "Chess club in Bucharest, Sector 2: kids groups (260 RON/month), adult groups (380 RON/month) and private lessons, at the club or online. First session free.",
           jsonLd: homeJsonLdEn,
         }
       : {
           ...base,
           title: "THE SQUARE - Cursuri de Șah București | Club Șah Copii și Adulți",
           description:
-            "Club de șah în București (Sector 2): grupe pentru copii (260 lei/lună) și adulți (380 lei/lună), lecții individuale cu GM Levente Vajda și antrenori titrați, la club sau online. Prima ședință gratuită.",
+            "Club de șah în București, Sector 2: grupe pentru copii (260 lei/lună) și adulți (380 lei/lună), lecții individuale, la club sau online. Prima ședință gratuită.",
           jsonLd: homeJsonLd,
         };
   }
@@ -334,7 +334,8 @@ export function getSeo(pathname: string): SeoData {
     const description = post.excerpt.length > 160 ? `${post.excerpt.slice(0, 157).trimEnd()}...` : post.excerpt;
     return {
       ...base,
-      title: `${post.title} | THE SQUARE Blog`,
+      // Keep titles short enough not to be cut off in search results.
+      title: post.title.length > 45 ? post.title : `${post.title} | THE SQUARE Blog`,
       description,
       image: absImage(post.image),
       ogType: "article",

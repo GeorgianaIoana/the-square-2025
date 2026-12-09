@@ -8,6 +8,7 @@ import Footer from "../components/Footer";
 import WhatsAppButton from "../components/WhatsAppButton";
 import { blogPosts } from "../data/blogPosts";
 import { useLanguage } from "../contexts/LanguageContext";
+import { localizePath } from "../seo/paths";
 
 const NEWSLETTER_ACCESS_KEY = "9e26e303-368c-44fc-86ac-7e427470a472";
 
@@ -109,7 +110,7 @@ export default function BlogPage() {
                   key={post.id}
                 >
                   <Link
-                    to={`/blog/${post.id}`}
+                    to={localizePath(`/blog/${post.id}`, language)}
                     className="group relative block rounded-3xl overflow-hidden shadow-2xl hover:shadow-[#badad5]/30 transition-all duration-500 border border-[#233d36]/50 hover:border-[#badad5]/50"
                   >
                     {/* Gradient overlay on hover */}
@@ -121,7 +122,7 @@ export default function BlogPage() {
                         {post.image ? (
                           <>
                             <img
-                              src={post.image}
+                              src={`/${post.image.replace(/^\//, "")}`}
                               alt={post.title}
                               className="absolute inset-0 w-full h-full object-cover"
                               loading="eager"

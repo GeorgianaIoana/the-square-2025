@@ -51,25 +51,25 @@ Nu în ultimul rând, fiecare șah mat nu este decât un nou început, o nouă r
 
 Teoria are un rol important, însă devine utilă abia după ce înțelegi structurile, ideile și planurile specifice fiecărei poziții. Iar toate acestea se acumulează în primul rând din jocul activ și din analiză, nu din recitarea unor linii lungi în care nu vei ajunge niciodată în practică.
 
-### Uneltele potrivite pentru jucătorul modern
+## Uneltele potrivite pentru jucătorul modern
 
 Jucătorii cu care am progresat cel mai mult nu sunt cei care pot recita 20 de mutări din Siciliana Najdorf la orice oră, ci cei care au învățat să folosească tehnologia în mod inteligent. Preferă să joace, să își analizeze partidele imediat și să observe unde se simt nesiguri, în loc să repete variante rare care nu apar în realitate. Șahul este un joc practic și nu un obiect de studiu pur academic, iar eu încerc să îmi păstrez această abordare jucând constant turnee de șah clasic și confruntându-mă cu aceleași probleme ca elevii mei.
 
 Recomand în continuare baza de date Lichess Masters DB, deoarece oferă milioane de partide de nivel înalt și este gratuită. Nu folosiți baza doar pentru a vedea mutarea cea mai populară. Căutați și motivele din spatele mutărilor secundare. Întrebați-vă ce nuanță a vrut marele maestru să exploateze sau ce structură a dorit să evite. În plus, platforme precum Chessbook.com au democratizat pregătirea modernă. Ai posibilitatea să îți creezi un repertoriu personalizat, adaptat stilului tău și erorilor tipice ale jucătorilor din intervalul tău de rating. Este inutil să înveți o variantă de remiză jucată în turneele de elită dacă adversarii tăi fac o inexactitate strategică la mutarea 7 și tu nu știi cum să profiți.
 
-### Repertoriul ca extensie a personalității
+## Repertoriul ca extensie a personalității
 
 Un repertoriu de deschideri reflectă stilul și preferințele tale în șah la fel cum preferințele tale artistice sau muzicale spun ceva despre tine. Nu poți copia repertoriul unui mare maestru și să te aștepți la aceleași rezultate, pentru că nu ai aceeași structură de gândire, aceeași experiență sau același tip de încredere în anumite poziții.
 
 Pentru a găsi direcția potrivită trebuie să te înțelegi pe tine ca jucător. Întreabă-te ce fel de poziții simți natural. Preferi centrele deschise în care calculul este esențial, centrele închise unde manevrele lente domină, pozițiile cu rocade opuse unde ritmul decide totul sau finalurile tehnice unde avantajele mici contează cel mai mult? Un jucător care apreciază ordinea și planurile clare se va frustra în Gambitul Regelui, iar un jucător creativ și agresiv se va simți îngrădit în Gambitul Damei.
 
-### O nouă paradigmă de învățare
+## O nouă paradigmă de învățare
 
 Scopul acestui articol este să ofere un punct de referință pentru oricine vrea să învețe deschideri fără să acumuleze frustrare inutilă. La The Square Chess Club nu încercăm să pregătim roboți care repetă variante, ci jucători care înțeleg ideile din spatele pozițiilor. Fiecare elev are obiective diferite și stiluri diferite, iar predarea standardizată nu le poate servi tuturor. Rolul unui antrenor nu este să dea lista de mutări, ci să formeze capacitatea elevului de a înțelege structurile și planurile.
 
 Data viitoare când vrei să înveți o deschidere nouă nu începe prin a memora variante. Începe prin a juca și a vedea dacă îți place tipul de poziție la care ajungi. Este exact ca atunci când cauți aroma preferată de înghețată. Poți gusta zece până o găsești pe cea potrivită. La fel și cu deschiderile. Iar după ce ai găsit una care îți place, aplică un proces simplu de aprofundare.
 
-### Pași pentru învățarea corectă a unei deschideri
+## Pași pentru învățarea corectă a unei deschideri
 
 1. Joacă 5 partide în deschiderea aleasă, ideal șah rapid. Concentrează-te pe pozițiile în care nu ai știut ce plan să alegi.
 2. Notează momentele în care ai simțit că ai pierdut firul jocului.
@@ -78,7 +78,7 @@ Data viitoare când vrei să înveți o deschidere nouă nu începe prin a memor
 5. Abia după ce ai înțeles ideile verifică teoria în profunzime pentru a confirma și rafina detaliile.
 6. Repetă primii 5 pași.
 
-### Concluzie
+## Concluzie
 
 Un repertoriu eficient nu este o listă de variante memorate, ci rezultatul înțelegerii autentice a pozițiilor la care ajungi. Dacă aplici procesul de mai sus, orice deschidere devine mai clară, mai logică și mult mai potrivită stilului tău. Începe prin a testa, analizează ce îți place cu adevărat și abia apoi construiește teoria. Doar așa transformi deschiderea dintr-un exercițiu de memorie într-o armă care te va ajuta în partide reale.`,
     author: "Vlad Ghiță",
@@ -122,14 +122,14 @@ Statul aplecat deasupra tablei ore în șir duce la dureri de spate și gât, ca
 
 * **„Superman":** Întins pe burtă, ridică simultan brațele și picioarele. Întărește mușchii erectori spinali.
 
-![Superman Exercise](/images/blog/superman-exercise.png)
+![Superman Exercise](/images/blog/superman-exercise.webp)
 *Photo from: https://www.coachweb.com/back-exercises/1726/how-to-do-the-superman-exercise*
 
 * **Retracții scapulare:** Strângerea omoplaților la spate (ca și cum ai vrea să ții un creion între ei). Corectează umerii aduși în față.
 
 * **Plank (Scândura):** 30-60 de secunde. Un „core" (abdomen și spate) puternic îți permite să stai drept pe scaun fără a obosi muscular.
 
-![Plank Exercise](/images/blog/plank-exercise.png)
+![Plank Exercise](/images/blog/plank-exercise.webp)
 *Photo from: https://www.vitacost.com/blog/what-muscles-do-planks-work/*
 
 ## 3. Exerciții pentru Ochi (Focus Vizual)
@@ -313,25 +313,25 @@ Over the past 17 years, I've had the opportunity to speak with hundreds of chess
 
 Theory plays an important role, but it only becomes useful after you understand the structures, ideas, and plans specific to each position. And all of this accumulates primarily from active play and analysis, not from reciting long lines you'll never reach in practice.
 
-### The Right Tools for the Modern Player
+## The Right Tools for the Modern Player
 
 The players I've progressed with the most are not those who can recite 20 moves from the Sicilian Najdorf at any hour, but those who have learned to use technology intelligently. They prefer to play, analyze their games immediately, and observe where they feel uncertain, instead of repeating rare variations that don't appear in reality. Chess is a practical game, not a purely academic subject of study, and I try to maintain this approach by constantly playing classical chess tournaments and facing the same problems as my students.
 
 I continue to recommend the Lichess Masters DB database because it offers millions of high-level games and is free. Don't use the database just to see the most popular move. Also look for the reasons behind secondary moves. Ask yourself what nuance the grandmaster wanted to exploit or what structure they wanted to avoid. Additionally, platforms like Chessbook.com have democratized modern preparation. You have the ability to create a personalized repertoire, adapted to your style and the typical errors of players in your rating range. It's useless to learn a draw variation played in elite tournaments if your opponents make a strategic inaccuracy at move 7 and you don't know how to take advantage.
 
-### The Repertoire as an Extension of Personality
+## The Repertoire as an Extension of Personality
 
 An opening repertoire reflects your style and preferences in chess just as your artistic or musical preferences say something about you. You can't copy a grandmaster's repertoire and expect the same results because you don't have the same thinking structure, the same experience, or the same type of confidence in certain positions.
 
 To find the right direction, you need to understand yourself as a player. Ask yourself what kind of positions you feel naturally. Do you prefer open centers where calculation is essential, closed centers where slow maneuvers dominate, positions with opposite castling where tempo decides everything, or technical endgames where small advantages matter most? A player who appreciates order and clear plans will be frustrated in the King's Gambit, and a creative, aggressive player will feel constrained in the Queen's Gambit.
 
-### A New Learning Paradigm
+## A New Learning Paradigm
 
 The purpose of this article is to offer a reference point for anyone who wants to learn openings without accumulating unnecessary frustration. At The Square Chess Club, we don't try to train robots who repeat variations, but players who understand the ideas behind positions. Each student has different goals and different styles, and standardized teaching cannot serve everyone. The role of a coach is not to give a list of moves, but to develop the student's ability to understand structures and plans.
 
 Next time you want to learn a new opening, don't start by memorizing variations. Start by playing and seeing if you like the type of position you reach. It's exactly like when you're looking for your favorite ice cream flavor. You can taste ten until you find the right one. The same goes for openings. And after you've found one you like, apply a simple deepening process.
 
-### Steps for Correctly Learning an Opening
+## Steps for Correctly Learning an Opening
 
 1. Play 5 games in the chosen opening, ideally rapid chess. Focus on positions where you didn't know what plan to choose.
 2. Note the moments when you felt you lost the thread of the game.
@@ -340,7 +340,7 @@ Next time you want to learn a new opening, don't start by memorizing variations.
 5. Only after you understand the ideas, check the theory in depth to confirm and refine the details.
 6. Repeat the first 5 steps.
 
-### Conclusion
+## Conclusion
 
 An efficient repertoire is not a list of memorized variations, but the result of authentic understanding of the positions you reach. If you apply the process above, any opening becomes clearer, more logical, and much more suited to your style. Start by testing, analyze what you really like, and only then build the theory. Only this way do you transform the opening from a memory exercise into a weapon that will help you in real games.`,
     author: "Vlad Ghiță",
@@ -387,12 +387,12 @@ Sitting hunched over the board for hours leads to back and neck pain, which dist
 
 - **"Superman":** Lying on your stomach, simultaneously raise your arms and legs. Strengthens the erector spinae muscles.
 
-![Superman Exercise](/images/blog/superman-exercise.png)
+![Superman Exercise](/images/blog/superman-exercise.webp)
 
 - **Scapular retractions:** Squeezing the shoulder blades together (as if you wanted to hold a pencil between them). Corrects forward-rounded shoulders.
 - **Plank:** 30-60 seconds. A strong "core" (abdomen and back) allows you to sit straight in a chair without muscular fatigue.
 
-![Plank Exercise](/images/blog/plank-exercise.png)
+![Plank Exercise](/images/blog/plank-exercise.webp)
 
 ### 3. Eye Exercises (Visual Focus)
 

@@ -12,6 +12,7 @@ import { BrowserRouter, StaticRouter, Routes, Route, Link } from "react-router-d
 import { SeoSync } from "./seo/useSeo";
 import { useLanguage } from "./contexts/LanguageContext";
 import { openCalendly } from "./utils/calendly";
+import { localizePath } from "./seo/paths";
 
 // Lazy load pages for better performance
 const PrivacyPolicyPage = lazy(() => import("./pages/PrivacyPolicyPage"));
@@ -23,12 +24,6 @@ const BlogPostPage = lazy(() => import("./pages/BlogPostPage"));
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 
 // Static data moved outside component to prevent recreation
-const BANNER_URLS = [
-  "/images/banner/theSquare.jpg",
-  "/images/banner/1.jpg",
-  "/images/banner/2.jpg",
-];
-
 const GALLERY_URLS = [
   "/images/gallery/kids.jpg",
   "/images/gallery/happy-people.jpg",
@@ -37,6 +32,30 @@ const GALLERY_URLS = [
   "/images/banner/2.jpg",
   "/images/banner/3.jpg",
 ];
+
+// Descriptive alt text (shown to screen readers and used by image search).
+const IMAGE_ALT: Record<"ro" | "en", Record<string, string>> = {
+  ro: {
+    "/images/banner/theSquare.jpg": "Jucători de șah în timpul unei partide la clubul THE SQUARE din București",
+    "/images/banner/1.jpg": "Jucătoare de șah sprijinită lângă piesele negre de pe tablă",
+    "/images/banner/2.jpg": "Tablă de șah cu piese negre în atmosfera clubului THE SQUARE",
+    "/images/banner/3.jpg": "Adulți jucând partide de șah la mesele clubului THE SQUARE",
+    "/images/gallery/kids.jpg": "Copii jucând șah la o grupă pentru copii THE SQUARE",
+    "/images/gallery/happy-people.jpg": "Cursanți adulți zâmbind la mesele de șah ale clubului",
+    "/images/gallery/chess-camp-calin.jpg": "Participanți la tabăra de șah THE SQUARE în timpul unei lecții",
+    "/images/gallery/chess-camp-vlad.jpg": "Lecție de șah cu tabla proiectată pe ecran, la tabăra THE SQUARE",
+  },
+  en: {
+    "/images/banner/theSquare.jpg": "Chess players during a game at THE SQUARE club in Bucharest",
+    "/images/banner/1.jpg": "Chess player resting next to the black pieces on the board",
+    "/images/banner/2.jpg": "Chessboard with black pieces in THE SQUARE club atmosphere",
+    "/images/banner/3.jpg": "Adults playing chess at THE SQUARE club tables",
+    "/images/gallery/kids.jpg": "Kids playing chess in a THE SQUARE kids group class",
+    "/images/gallery/happy-people.jpg": "Adult students smiling at the club's chess tables",
+    "/images/gallery/chess-camp-calin.jpg": "THE SQUARE chess camp participants during a lesson",
+    "/images/gallery/chess-camp-vlad.jpg": "Chess lesson with the board projected on a screen at THE SQUARE camp",
+  },
+};
 
 // MainContent as a separate component to prevent remounting on App state changes
 interface MainContentProps {
@@ -85,7 +104,8 @@ const MainContent: React.FC<MainContentProps> = ({
   nextGalleryImage,
   prevGalleryImage,
 }) => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const alt = (url: string) => IMAGE_ALT[language][url] ?? "THE SQUARE Chess Club";
 
   return (
     <div className="min-h-screen bg-[#001a00]">
@@ -96,7 +116,7 @@ const MainContent: React.FC<MainContentProps> = ({
       >
         <div className="mx-auto px-4 sm:px-6">
           <div className="flex justify-between items-center py-3">
-            <Link to="/" className="flex items-center pl-2 sm:pl-10 group">
+            <Link to={localizePath("/", language)} className="flex items-center pl-2 sm:pl-10 group">
               <img
                 src="/images/logo/Logo-square.svg?v=2"
                 alt="The Square Chess Club"
@@ -186,7 +206,7 @@ const MainContent: React.FC<MainContentProps> = ({
                 {t('nav.services')}
               </button>
               <Link
-                to="/blog"
+                to={localizePath("/blog", language)}
                 className={`px-3 py-2 text-sm rounded-lg transition-all duration-300 font-semibold tracking-wide hover:text-[#badad5] ${
                   isScrolled ? "text-white" : "text-[#a6b6e0]"
                 }`}
@@ -341,7 +361,7 @@ const MainContent: React.FC<MainContentProps> = ({
                   {t('nav.services')}
                 </button>
                 <Link
-                  to="/blog"
+                  to={localizePath("/blog", language)}
                   onClick={() => setMobileMenuOpen(false)}
                   className="block w-full text-left px-5 py-4 rounded-xl text-[#badad5] hover:bg-[#233d36] active:bg-[#233d36] transition-colors font-archivo text-base sm:text-lg font-medium touch-manipulation"
                 >
@@ -397,9 +417,10 @@ const MainContent: React.FC<MainContentProps> = ({
               >
                 <img
                   src={image.url}
-                  alt={`Slide ${index + 1}`}
+                  alt={alt(image.url)}
                   className="w-full h-full object-cover brightness-50 rounded-[24px]"
-                  loading="eager"
+                  loading={index === 0 ? "eager" : "lazy"}
+                  fetchPriority={index === 0 ? "high" : "low"}
                   decoding="async"
                 />
 
@@ -409,9 +430,16 @@ const MainContent: React.FC<MainContentProps> = ({
                   }`}
                 >
                   <div className="max-w-3xl">
-                    <h1 className="text-2xl sm:text-4xl md:text-5xl font-semibold mb-4 tracking-wide text-[#a6b6e0] leading-snug font-archivo">
-                      {image.title}
-                    </h1>
+                    {/* Only the first slide is the page's single <h1>; the others reuse its look. */}
+                    {index === 0 ? (
+                      <h1 className="text-2xl sm:text-4xl md:text-5xl font-semibold mb-4 tracking-wide text-[#a6b6e0] leading-snug font-archivo">
+                        {image.title}
+                      </h1>
+                    ) : (
+                      <p className="text-2xl sm:text-4xl md:text-5xl font-semibold mb-4 tracking-wide text-[#a6b6e0] leading-snug font-archivo">
+                        {image.title}
+                      </p>
+                    )}
                     <p className="text-base sm:text-lg md:text-xl mb-6 tracking-wide text-[#a6b6e0] font-archivo">
                       {image.subtitle}
                     </p>
@@ -436,24 +464,19 @@ const MainContent: React.FC<MainContentProps> = ({
         <div className="w-full relative bg-[#001a00] overflow-hidden" id="about">
           <img
             src="/images/banner/TheLight.png"
+            alt=""
+            aria-hidden="true"
             className="hidden sm:block absolute opacity-50 sm:opacity-100 left-0 top-[44%] sm:top-[80px] max-w-[190px] z-[-1]"
             loading="lazy"
             decoding="async"
           />
           <img
             src="/images/banner/RightLight.png"
+            alt=""
+            aria-hidden="true"
             className="hidden sm:block absolute opacity-100 sm:opacity-100 sm:right-[0px] bottom-[0%] sm:top-[140px] max-w-[190px] z-[-1]"
             loading="lazy"
             decoding="async"
-          />
-
-          <img
-            src="images/landingpage/hourly-booking/Vector 12.png"
-            className="sm:hidden absolute opacity-50 sm:opacity-100 left-0 top-[44%] sm:top-[80px] max-w-[190px] z-[-1]"
-          />
-          <img
-            src="images/landingpage/hourly-booking/Vector 17 (1).png"
-            className="sm:hidden absolute opacity-100 sm:opacity-100 sm:right-[0px] bottom-[0%] sm:top-[140px] max-w-[190px] z-[-1]"
           />
 
           <div className="sm:container mx-auto">
@@ -493,9 +516,8 @@ const MainContent: React.FC<MainContentProps> = ({
                     src="/images/banner/theSquare.jpg"
                     alt="Interior THE SQUARE"
                     className="absolute inset-0 w-full h-full object-cover"
-                    loading="eager"
+                    loading="lazy"
                     decoding="async"
-                    fetchPriority="high"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#001a00]/80 to-[#858585]/0 pointer-events-none"></div>
                 </div>
@@ -510,24 +532,19 @@ const MainContent: React.FC<MainContentProps> = ({
         <div className="w-full relative bg-[#001a00] overflow-hidden" id="about">
           <img
             src="/images/banner/TheLight.png"
+            alt=""
+            aria-hidden="true"
             className="hidden sm:block absolute  left-[30px] top-[80px] max-w-[190px] z-[-1]"
             loading="lazy"
             decoding="async"
           />
           <img
             src="/images/banner/RightLight.png"
+            alt=""
+            aria-hidden="true"
             className="hidden sm:block absolute opacity-100 sm:opacity-100 sm:right-[0px] bottom-[0%] sm:top-[140px] max-w-[190px] z-[-1]"
             loading="lazy"
             decoding="async"
-          />
-
-          <img
-            src="images/landingpage/hourly-booking/Vector 12.png"
-            className="sm:hidden absolute opacity-50 sm:opacity-100 left-0 top-[44%] sm:top-[80px] max-w-[190px] z-[-1]"
-          />
-          <img
-            src="images/landingpage/hourly-booking/Vector 17 (1).png"
-            className="sm:hidden absolute opacity-100 sm:opacity-100 sm:right-[0px] bottom-[0%] sm:top-[140px] max-w-[190px] z-[-1]"
           />
 
           <div className="sm:container mx-auto">
@@ -611,6 +628,8 @@ const MainContent: React.FC<MainContentProps> = ({
               <div className="text-center">
                 <img
                   src="/images/banner/chess-king-purple.svg"
+            alt=""
+            aria-hidden="true"
                   className="w-auto h-[48.43px] sm:h-[64.58px] mx-auto bg-custom-black-900 px-[43px] "
                   loading="lazy"
                   decoding="async"
@@ -630,6 +649,8 @@ const MainContent: React.FC<MainContentProps> = ({
               <div className="text-center">
                 <img
                   src="/images/banner/chess-board-purple.svg"
+            alt=""
+            aria-hidden="true"
                   className="w-auto h-[48.43px] sm:h-[64.58px] mx-auto bg-custom-black-900 px-[43px]"
                   loading="lazy"
                   decoding="async"
@@ -651,6 +672,8 @@ const MainContent: React.FC<MainContentProps> = ({
               <div className="text-center">
                 <img
                   src="/images/banner/chess-queen-purple.svg"
+            alt=""
+            aria-hidden="true"
                   className="w-auto h-[48.43px] sm:h-[64.58px] mx-auto bg-custom-black-900 px-[43px]"
                   loading="lazy"
                   decoding="async"
@@ -687,13 +710,12 @@ const MainContent: React.FC<MainContentProps> = ({
                   <img
                     key={src}
                     src={src}
-                    alt={`Gallery image ${index + 1}`}
+                    alt={alt(src)}
                     className={`absolute inset-0 w-full h-full object-cover rounded-lg transition-opacity duration-700 ease-in-out ${
                       currentGalleryImage === index ? "opacity-100 z-10" : "opacity-0 z-0"
                     }`}
-                    loading="eager"
+                    loading="lazy"
                     decoding="async"
-                    fetchPriority={index === 0 ? "high" : "auto"}
                   />
                 ))}
               </div>
@@ -912,15 +934,6 @@ function App({ ssrLocation }: AppProps = {}) {
 
   // Use static gallery images
   const galleryImages = GALLERY_URLS;
-
-  // Preload all banner and gallery images on mount
-  useEffect(() => {
-    const allImages = [...BANNER_URLS, ...GALLERY_URLS];
-    allImages.forEach((src) => {
-      const img = new Image();
-      img.src = src;
-    });
-  }, []);
 
   // Auto-rotate banner
   useEffect(() => {

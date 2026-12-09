@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { useLanguage } from "../contexts/LanguageContext";
+import { localizePath } from "../seo/paths";
 
 export default function NotFoundPage() {
   const { language } = useLanguage();
@@ -23,13 +24,13 @@ export default function NotFoundPage() {
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
             <Link
-              to="/"
+              to={localizePath("/", language)}
               className="px-6 py-3 rounded-full bg-[#badad5] text-[#001a00] font-semibold hover:bg-white transition-colors"
             >
               {ro ? "Prima pagină" : "Home"}
             </Link>
             <Link
-              to="/blog"
+              to={localizePath("/blog", language)}
               className="px-6 py-3 rounded-full border border-[#badad5] text-[#badad5] font-semibold hover:bg-[#badad5]/10 transition-colors"
             >
               Blog

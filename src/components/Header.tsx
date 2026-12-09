@@ -4,9 +4,10 @@ import { Calendar as CalendarIcon, ChevronDown, Users, Image as ImageIcon, Messa
 import LanguageSwitcher from "./LanguageSwitcher";
 import { useLanguage } from "../contexts/LanguageContext";
 import { openCalendly } from "../utils/calendly";
+import { localizePath } from "../seo/paths";
 
 export default function Header() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const navigate = useNavigate();
   const location = useLocation();
   const [isScrolled, setIsScrolled] = useState(false);
@@ -64,7 +65,7 @@ export default function Header() {
     >
       <div className="mx-auto px-4 sm:px-6">
         <div className="flex justify-between items-center py-3">
-          <Link to="/" className="flex items-center pl-2 sm:pl-10 group">
+          <Link to={localizePath("/", language)} className="flex items-center pl-2 sm:pl-10 group">
             <img
               src="/images/logo/Logo-square.svg?v=2"
               alt="The Square Chess Club"
@@ -142,7 +143,7 @@ export default function Header() {
               {t('nav.services')}
             </button>
             <Link
-              to="/blog"
+              to={localizePath("/blog", language)}
               className={`px-3 py-2 text-sm rounded-lg transition-all duration-300 font-semibold tracking-wide ${
                 isBlogPage
                   ? "text-[#badad5]"
@@ -299,7 +300,7 @@ export default function Header() {
                 {t('nav.services')}
               </button>
               <Link
-                to="/blog"
+                to={localizePath("/blog", language)}
                 onClick={() => setMobileMenuOpen(false)}
                 className={`block w-full text-left px-5 py-4 rounded-xl text-[#badad5] transition-colors font-archivo text-base sm:text-lg font-medium touch-manipulation ${
                   isBlogPage ? "bg-[#233d36]" : "hover:bg-[#233d36] active:bg-[#233d36]"
