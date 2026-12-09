@@ -42,7 +42,7 @@ const urls = PRERENDER_ROUTES.filter((r) => r !== "/thank-you").map((route) => {
   const loc = route === "/" ? `${SITE}/` : `${SITE}${route}`;
   // Home and blog pages exist in both languages: list each pair as hreflang alternates.
   const roPath = route.startsWith("/en") ? route.slice(3) || "/" : route;
-  const bilingual = roPath === "/" || roPath.startsWith("/blog") || roPath === "/programare";
+  const bilingual = roPath === "/" || roPath.startsWith("/blog") || roPath === "/programare" || roPath === "/sponsorizare";
   const roUrl = roPath === "/" ? `${SITE}/` : `${SITE}${roPath}`;
   const enUrl = `${SITE}/en${roPath === "/" ? "" : roPath}`;
   const alternates = bilingual

@@ -1,6 +1,7 @@
 import React from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useLanguage } from '../contexts/LanguageContext';
+import { isBilingualPath } from '../seo/paths';
 
 const RomanianFlag = () => (
   <svg width="16" height="12" viewBox="0 0 30 20" className="rounded-[2px] shrink-0">
@@ -28,14 +29,13 @@ const LanguageSwitcher: React.FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
 
-  // Home and blog have separate /en URLs; keep the address in step with the chosen language.
+  // Bilingual pages have separate /en URLs; keep the address in step with the chosen language.
   const setLanguage = (lang: 'ro' | 'en') => {
     setContextLanguage(lang);
     const path = location.pathname;
     const onEnglish = path === '/en' || path.startsWith('/en/');
     const roPath = onEnglish ? path.slice(3) || '/' : path;
-    const bilingual = roPath === '/' || roPath === '/blog' || roPath.startsWith('/blog/') || roPath === '/programare';
-    if (!bilingual) return;
+    if (!isBilingualPath(roPath)) return;
     const target = lang === 'en' ? `/en${roPath === '/' ? '' : roPath}` : roPath;
     if (target !== path) navigate(target + location.hash, { replace: true });
   };

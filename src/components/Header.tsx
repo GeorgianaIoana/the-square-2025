@@ -6,6 +6,7 @@ import { useLanguage } from "../contexts/LanguageContext";
 import { openBooking } from "../utils/booking";
 import { localizePath } from "../seo/paths";
 import { useTapDropdown } from "../hooks/useTapDropdown";
+import { useMobileMenuClass } from "../hooks/useMobileMenuClass";
 
 export default function Header() {
   const { t, language } = useLanguage();
@@ -27,6 +28,8 @@ export default function Header() {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  useMobileMenuClass(mobileMenuOpen);
 
   const scrollToSection = (id: string) => {
     if (isHomePage) {
@@ -158,7 +161,7 @@ export default function Header() {
               {t('nav.blog')}
             </Link>
             <Link
-              to="/sponsorizare"
+              to={localizePath("/sponsorizare", language)}
               className={`px-2 xl:px-3 py-2 text-sm rounded-lg transition-all duration-300 font-semibold tracking-wide hover:text-[#badad5] ${
                 isScrolled || !isHomePage ? "text-white" : "text-[#a6b6e0]"
               }`}
@@ -314,7 +317,7 @@ export default function Header() {
                 {t('nav.blog')}
               </Link>
               <Link
-                to="/sponsorizare"
+                to={localizePath("/sponsorizare", language)}
                 onClick={() => setMobileMenuOpen(false)}
                 className="block w-full text-left px-5 py-4 rounded-xl text-[#badad5] hover:bg-[#233d36] active:bg-[#233d36] transition-colors font-archivo text-base sm:text-lg font-medium touch-manipulation"
               >

@@ -1,9 +1,10 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "../contexts/LanguageContext";
+import { localizePath } from "../seo/paths";
 
 const Footer: React.FC = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   return (
     <footer className="bg-[#001a00] border-t border-[#233d36]">
       <div className="mx-auto max-w-7xl overflow-hidden px-4 sm:px-6 pt-12 sm:pt-16 pb-6 sm:pb-10 lg:px-8">
@@ -30,7 +31,7 @@ const Footer: React.FC = () => {
             {t('footer.cookies')}
           </Link>
           <Link
-            to="/sponsorizare"
+            to={localizePath("/sponsorizare", language)}
             className="text-[#a6b6e0] hover:text-[#badad5]"
           >
             {t('footer.sponsorship')}

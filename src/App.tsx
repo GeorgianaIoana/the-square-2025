@@ -16,6 +16,7 @@ import { openBooking } from "./utils/booking";
 import BookingDialog from "./components/BookingDialog";
 import SnowEffect from "./components/SnowEffect";
 import { localizePath } from "./seo/paths";
+import { useMobileMenuClass } from "./hooks/useMobileMenuClass";
 import { useTapDropdown } from "./hooks/useTapDropdown";
 
 // Lazy load pages for better performance
@@ -263,7 +264,7 @@ const MainContent: React.FC<MainContentProps> = ({
                 {t('nav.blog')}
               </Link>
               <Link
-                to="/sponsorizare"
+                to={localizePath("/sponsorizare", language)}
                 className={`px-2 xl:px-3 py-2 text-sm rounded-lg transition-all duration-300 font-semibold tracking-wide hover:text-[#badad5] ${
                   isScrolled ? "text-white" : "text-[#a6b6e0]"
                 }`}
@@ -417,7 +418,7 @@ const MainContent: React.FC<MainContentProps> = ({
                   {t('nav.blog')}
                 </Link>
                 <Link
-                  to="/sponsorizare"
+                  to={localizePath("/sponsorizare", language)}
                   onClick={() => setMobileMenuOpen(false)}
                   className="block w-full text-left px-5 py-4 rounded-xl text-[#badad5] hover:bg-[#233d36] active:bg-[#233d36] transition-colors font-archivo text-base sm:text-lg font-medium touch-manipulation"
                 >
@@ -846,7 +847,7 @@ const MainContent: React.FC<MainContentProps> = ({
               {t('footer.cookies')}
             </Link>
             <Link
-              to="/sponsorizare"
+              to={localizePath("/sponsorizare", language)}
               className="text-[#a6b6e0] hover:text-[#badad5]"
             >
               {t('footer.sponsorship')}
@@ -971,6 +972,7 @@ function App({ ssrLocation, initialHtml }: AppProps = {}) {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [currentGalleryImage, setCurrentGalleryImage] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  useMobileMenuClass(mobileMenuOpen);
   const [aboutDropdownOpen, setAboutDropdownOpen] = useState(false);
   const [mobileAboutOpen, setMobileAboutOpen] = useState(false);
   const [teamSlide, setTeamSlide] = useState(0);
@@ -1103,6 +1105,7 @@ function App({ ssrLocation, initialHtml }: AppProps = {}) {
           <Route path="/programare" element={<BookingPage />} />
           <Route path="/en/programare" element={<BookingPage />} />
           <Route path="/sponsorizare" element={<SponsorshipPage />} />
+          <Route path="/en/sponsorizare" element={<SponsorshipPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Suspense>

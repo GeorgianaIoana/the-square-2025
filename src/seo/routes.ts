@@ -218,6 +218,7 @@ export const PRERENDER_ROUTES = [
   "/programare",
   "/en/programare",
   "/sponsorizare",
+  "/en/sponsorizare",
   "/privacy-policy",
   "/cookie-policy",
   "/terms-and-conditions",
@@ -450,15 +451,20 @@ export function getSeo(pathname: string): SeoData {
     };
   }
 
+  if (path === "/sponsorizare") {
+    return {
+      ...base,
+      title: en ? "Sponsorship and Partnerships | THE SQUARE" : "Sponsorizare și parteneriate | THE SQUARE",
+      description: en
+        ? "Support THE SQUARE's educational chess projects in Bucharest. Romanian companies can direct up to 20% of their corporate income tax to them through a donation or sponsorship."
+        : "Vă invităm să fiți alături de noi în această misiune educativă și cu impact social. Proiectele pe care le puteți susține prin donație sau sponsorizare, din până la 20% din impozitul pe profit.",
+    };
+  }
+
   // Policy pages exist only in Romanian.
   if (en) return NOT_FOUND_SEO;
 
   const simple: Record<string, { title: string; description: string; robots?: string }> = {
-    "/sponsorizare": {
-      title: "Sponsorizare și parteneriate | THE SQUARE",
-      description:
-        "Vă invităm să fiți alături de noi în această misiune educativă și cu impact social. Proiectele pe care le puteți susține prin donație sau sponsorizare, din până la 20% din impozitul pe profit.",
-    },
     "/privacy-policy": {
       title: "Politica de confidențialitate | THE SQUARE",
       description: "Cum colectează și protejează THE SQUARE datele personale ale elevilor, părinților și vizitatorilor site-ului.",
