@@ -48,6 +48,9 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/images/logo/square-logo.png" />
 
     <!-- Fonts -->
+    <!-- Preload both Archivo files (latin-ext carries ș ț ă î) so text doesn't reflow when the font swaps in -->
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/archivo-latin.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/archivo-latin-ext.woff2" crossorigin />
     <link href="/fonts/fonts.css" rel="stylesheet" />
 
     <!-- CookieYes Cookie Consent -->
