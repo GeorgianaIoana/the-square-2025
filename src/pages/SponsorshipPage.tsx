@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { MessageCircle } from "lucide-react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { useLanguage } from "../contexts/LanguageContext";
@@ -16,6 +15,9 @@ const WHATSAPP = "40742898793";
 const WA_URL = `https://wa.me/${WHATSAPP}`;
 
 const IMG = "/images/sponsorizare";
+
+/** "Ce putem oferi" section (offer cards + brand and venue logos), hidden at Geo's request. */
+const SHOW_OFFER = false;
 
 const BRANDS = [
   ["freshful", "Freshful"],
@@ -276,8 +278,8 @@ export default function SponsorshipPage() {
           title={c.excelTitle}
           photos={
             <PhotoPair
-              a={{ src: `${IMG}/excel-a.webp`, alt: c.excelAltA }}
-              b={{ src: `${IMG}/excel-b.webp`, alt: c.excelAltB }}
+              a={{ src: `${IMG}/excel-a.webp`, alt: c.excelAltA, position: "35% 100%" }}
+              b={{ src: `${IMG}/excel-b.webp`, alt: c.excelAltB, position: "0% 100%" }}
             />
           }
         >
@@ -373,29 +375,31 @@ export default function SponsorshipPage() {
           </div>
         </ProjectSection>
 
-        {/* Ce putem oferi */}
-        <section className="px-4 py-16 sm:py-24 border-t border-[#233d36]">
-          <div className="mx-auto max-w-6xl">
-            <h2 className="text-2xl sm:text-4xl font-semibold text-[#badad5]">{c.offerTitle}</h2>
-            <div className="mt-8 grid md:grid-cols-3 gap-4">
-              <Card title={c.offerCommunity} large>
-                {c.offerCommunityLines[0]}
-                <br />
-                {c.offerCommunityLines[1]}
-              </Card>
-              <Card title={c.offerMedia} large>
-                {c.offerMediaText}
-              </Card>
-              <Card title={c.offerReport} large>
-                {c.offerReportLines[0]}
-                <br />
-                {c.offerReportLines[1]}
-              </Card>
+        {/* Ce putem oferi (cards + brand/venue logos): hidden for now, set SHOW_OFFER to true to bring it back */}
+        {SHOW_OFFER && (
+          <section className="px-4 py-16 sm:py-24 border-t border-[#233d36]">
+            <div className="mx-auto max-w-6xl">
+              <h2 className="text-2xl sm:text-4xl font-semibold text-[#badad5]">{c.offerTitle}</h2>
+              <div className="mt-8 grid md:grid-cols-3 gap-4">
+                <Card title={c.offerCommunity} large>
+                  {c.offerCommunityLines[0]}
+                  <br />
+                  {c.offerCommunityLines[1]}
+                </Card>
+                <Card title={c.offerMedia} large>
+                  {c.offerMediaText}
+                </Card>
+                <Card title={c.offerReport} large>
+                  {c.offerReportLines[0]}
+                  <br />
+                  {c.offerReportLines[1]}
+                </Card>
+              </div>
+              <LogoGrid title={c.brandsTitle} items={BRANDS} prefix="b" cols="lg:grid-cols-8" />
+              <LogoGrid title={c.venuesTitle} items={VENUES} prefix="v" cols="lg:grid-cols-10" />
             </div>
-            <LogoGrid title={c.brandsTitle} items={BRANDS} prefix="b" cols="lg:grid-cols-8" />
-            <LogoGrid title={c.venuesTitle} items={VENUES} prefix="v" cols="lg:grid-cols-10" />
-          </div>
-        </section>
+          </section>
+        )}
 
         {/* Următorul pas */}
         <section className="px-4 py-16 sm:py-24 border-t border-[#233d36]">
@@ -440,9 +444,8 @@ function WhatsAppButton({ className = "" }: { className?: string }) {
       aria-label={c.ctaAria}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#badad5] to-[#a6b6e0] px-7 font-bold text-[#233d36] shadow-lg transition-all duration-300 hover:shadow-xl hover:scale-105 ${className}`}
+      className={`inline-flex h-12 items-center justify-center rounded-xl bg-gradient-to-r from-[#badad5] to-[#a6b6e0] px-7 font-bold text-[#233d36] shadow-lg transition-all duration-300 hover:shadow-xl hover:scale-105 ${className}`}
     >
-      <MessageCircle className="w-5 h-5" aria-hidden="true" />
       {c.cta}
     </a>
   );
@@ -486,12 +489,18 @@ function Photo({
   ratio,
   className = "",
   eager = false,
+  position,
+  trimTop = false,
 }: {
   src: string;
   alt: string;
   ratio: string;
   className?: string;
   eager?: boolean;
+  /** CSS object-position, to choose which part of the photo the crop keeps. */
+  position?: string;
+  /** Zoom in slightly from the bottom, to hide the white strip on top of the deck photos. */
+  trimTop?: boolean;
 }) {
   return (
     <div className={`relative overflow-hidden rounded-2xl shadow-[-10px_11px_35px_rgba(0,0,0,0.25)] ${ratio} ${className}`}>
@@ -502,16 +511,20 @@ function Photo({
         fetchPriority={eager ? "high" : "auto"}
         decoding="async"
         className="absolute inset-0 w-full h-full object-cover"
+        style={position ? { objectPosition: position, ...(trimTop ? { transform: "scale(1.07)", transformOrigin: "50% 100%" } : {}) } : undefined}
       />
     </div>
   );
 }
 
-function PhotoPair({ a, b }: { a: { src: string; alt: string }; b: { src: string; alt: string } }) {
+type PairPhoto = { src: string; alt: string; position?: string };
+
+/** Two portrait photos side by side, same size, tall enough to sit level with the text next to them. */
+function PhotoPair({ a, b }: { a: PairPhoto; b: PairPhoto }) {
   return (
-    <div className="grid grid-cols-5 gap-3 sm:gap-4 items-end">
-      <Photo src={a.src} alt={a.alt} ratio="aspect-[4/3]" className="col-span-3" />
-      <Photo src={b.src} alt={b.alt} ratio="aspect-[10/9]" className="col-span-2" />
+    <div className="grid grid-cols-2 gap-3 sm:gap-4">
+      <Photo src={a.src} alt={a.alt} ratio="aspect-[4/5]" position={a.position} trimTop />
+      <Photo src={b.src} alt={b.alt} ratio="aspect-[4/5]" position={b.position} trimTop />
     </div>
   );
 }

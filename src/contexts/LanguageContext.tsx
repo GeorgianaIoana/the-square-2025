@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { isBilingualPath } from '../seo/paths';
 
 type Language = 'ro' | 'en';
 
@@ -28,12 +29,17 @@ interface LanguageProviderProps {
 
 const isLanguage = (v: unknown): v is Language => v === 'en' || v === 'ro';
 
-/** An /en path wins, then ?lang=en|ro, then the saved choice, then Romanian. */
+/**
+ * An /en path wins. A page that exists in both languages is Romanian at its Romanian URL
+ * (the URL decides, so /sponsorizare never shows English text). Elsewhere: ?lang=en|ro,
+ * then the saved choice, then Romanian.
+ */
 const detectLanguage = (): Language => {
   if (typeof window === 'undefined') return 'ro';
   try {
     const path = window.location.pathname;
     if (path === '/en' || path.startsWith('/en/')) return 'en';
+    if (isBilingualPath(path.replace(/\/+$/, '') || '/')) return 'ro';
     const fromUrl = new URLSearchParams(window.location.search).get('lang');
     if (isLanguage(fromUrl)) return fromUrl;
     const saved = window.localStorage.getItem('language');
