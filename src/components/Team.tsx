@@ -115,7 +115,6 @@ const Team = ({
                     decoding="async"
                   />
                 ))}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#001a00]/50 to-[#858585]/0 pointer-events-none z-20" />
               </div>
             </div>
             <div className="order-2 lg:order-last w-full lg:w-1/2 max-w-3xl mx-auto px-4 lg:pl-20 lg:pr-12 text-center lg:text-left flex flex-col items-center lg:items-start justify-center">

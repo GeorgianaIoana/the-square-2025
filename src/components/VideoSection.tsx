@@ -27,12 +27,9 @@ export default function VideoSection() {
         <span className="block text-[#badad5] text-xs sm:text-sm uppercase tracking-[0.2em] font-semibold mb-3">
           {t("video.eyebrow")}
         </span>
-        <h2 className="text-[#a6b6e0] text-2xl sm:text-4xl font-medium tracking-[0.05em] leading-[125%] mb-4">
+        <h2 className="text-[#a6b6e0] text-2xl sm:text-4xl font-medium tracking-[0.05em] leading-[125%] mb-8 sm:mb-10">
           {t("video.title")}
         </h2>
-        <p className="text-[#a6b6e0] text-sm sm:text-base tracking-[0.05em] leading-relaxed max-w-3xl mx-auto mb-8 sm:mb-10">
-          {t("video.description")}
-        </p>
 
         <div className="relative w-full aspect-video rounded-[20px] overflow-hidden shadow-[-10px_11px_35px_rgba(0,0,0,0.25)] bg-black">
           {playing ? (

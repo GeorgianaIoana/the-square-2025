@@ -552,7 +552,6 @@ const MainContent: React.FC<MainContentProps> = ({
                     loading="lazy"
                     decoding="async"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#001a00]/80 to-[#858585]/0 pointer-events-none"></div>
                 </div>
               </div>
             </div>
@@ -620,7 +619,6 @@ const MainContent: React.FC<MainContentProps> = ({
                     loading="lazy"
                     decoding="async"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#001a00]/80 to-[#858585]/0 pointer-events-none"></div>
                 </div>
               </div>
             </div>
