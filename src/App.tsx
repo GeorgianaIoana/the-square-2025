@@ -287,7 +287,7 @@ const MainContent: React.FC<MainContentProps> = ({
 
               <button
                 onClick={openBooking}
-                className="ml-1 xl:ml-2 px-4 xl:px-5 py-2 text-sm rounded-lg bg-gradient-to-r from-[#badad5] to-[#a6b6e0] text-[#233d36] font-semibold transition-all duration-300 hover:shadow-lg hover:scale-105"
+                className="ml-1 xl:ml-2 px-4 xl:px-5 py-2 text-sm rounded-lg bg-[#badad5] text-[#001a00] font-semibold ring-1 ring-white/50 shadow-[0_4px_14px_rgba(0,0,0,0.35)] transition-[transform,box-shadow,background-color] duration-150 ease-out hover:bg-white active:scale-[0.96] active:bg-[#9fc4be] active:shadow-[inset_0_2px_6px_rgba(0,26,0,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#001a00]"
               >
                 {t('nav.schedule')}
               </button>
@@ -509,7 +509,7 @@ const MainContent: React.FC<MainContentProps> = ({
                     <div className="flex justify-center w-full mt-8 mb-4 sm:my-0">
                       <button
                         onClick={openBooking}
-                        className="sm:mt-[0px] text-center bg-gradient-to-r from-[#badad5] to-[#a6b6e0] text-[#233d36] px-6 sm:px-8 py-3 rounded-xl font-bold text-sm sm:text-base tracking-wide transition-all duration-300 hover:shadow-xl hover:scale-105 shadow-lg font-archivo inline-flex items-center gap-2"
+                        className="sm:mt-[0px] text-center inline-flex items-center gap-2 rounded-xl bg-[#badad5] text-[#001a00] px-6 sm:px-8 py-3 font-archivo font-bold text-sm sm:text-base tracking-wide ring-1 ring-white/50 shadow-[0_8px_24px_rgba(0,0,0,0.45)] transition-[transform,box-shadow,background-color] duration-150 ease-out hover:bg-white hover:shadow-[0_10px_28px_rgba(0,0,0,0.5)] active:scale-[0.96] active:bg-[#9fc4be] active:shadow-[inset_0_2px_6px_rgba(0,26,0,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#001a00]"
                       >
                         <CalendarIcon className="w-5 h-5" />
                         {t('banner.cta')}

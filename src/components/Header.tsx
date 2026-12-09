@@ -184,7 +184,7 @@ export default function Header() {
 
             <button
               onClick={openBooking}
-              className="ml-1 xl:ml-2 px-4 xl:px-5 py-2 text-sm rounded-lg bg-gradient-to-r from-[#badad5] to-[#a6b6e0] text-[#233d36] font-semibold transition-all duration-300 hover:shadow-lg hover:scale-105"
+              className="ml-1 xl:ml-2 px-4 xl:px-5 py-2 text-sm rounded-lg bg-[#badad5] text-[#001a00] font-semibold ring-1 ring-white/50 shadow-[0_4px_14px_rgba(0,0,0,0.35)] transition-[transform,box-shadow,background-color] duration-150 ease-out hover:bg-white active:scale-[0.96] active:bg-[#9fc4be] active:shadow-[inset_0_2px_6px_rgba(0,26,0,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#001a00]"
             >
               {t('nav.schedule')}
             </button>
