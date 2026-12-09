@@ -204,7 +204,7 @@ export default function BookingDialog() {
 
         {step === 2 && (
           <Question title={t("booking.q3")}>
-            <div className="grid grid-cols-3 sm:grid-cols-4 gap-x-2 gap-y-4">
+            <div className="grid grid-cols-3 sm:grid-cols-5 gap-x-2 gap-y-4">
               {teamMembersData.map((m) => (
                 <CoachTile
                   key={m.avatar}

@@ -58,7 +58,7 @@ Dar dincolo de realizările ei competiționale și academice, Cristiana are un t
  Ca un pion care devine regină, Cristiana știe să se reinventeze și să creadă mereu în "mai bine".
 
 Este pasionată de educație și dezvoltare personală, iar șahul este pentru ea un instrument excelent prin care copiii își pot dezvolta gândirea, răbdarea și încrederea în sine. Cristiana știe cum să facă lucrurile complexe din șah să pară simple și distractive, iar acest dar se reflectă în entuziasmul și progresul copiilor care învață alături de ea – într-un mediu prietenos și creativ.`,
-    image: "images/team/cris-chess.webp",
+    image: "images/team/cristiana.webp",
     avatar: "/images/team/avatars/cristiana.webp",
   },
 
@@ -70,5 +70,27 @@ La clubul de șah, a fost captivat de comunitatea prietenoasă, care l-a încura
 `,
     image: "images/team/mustafa.webp",
     avatar: "/images/team/avatars/mustafa.webp",
+  },
+  // Bios to be added when the club sends them (titles/achievements not invented).
+  {
+    name: "Daniel Marțian",
+    title: "CHESS TRAINER",
+    description: "",
+    image: "images/team/daniel.webp",
+    avatar: "/images/team/avatars/daniel.webp",
+  },
+  {
+    name: "Cosmin Gulie",
+    title: "CHESS TRAINER",
+    description: "",
+    image: "images/team/cosmin.webp",
+    avatar: "/images/team/avatars/cosmin.webp",
+  },
+  {
+    name: "Răzvan Tudoroiu",
+    title: "CHESS TRAINER",
+    description: "",
+    image: "images/team/razvan.webp",
+    avatar: "/images/team/avatars/razvan.webp",
   },
 ];
