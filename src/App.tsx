@@ -512,7 +512,7 @@ const MainContent: React.FC<MainContentProps> = ({
                         className="sm:mt-[0px] text-center bg-gradient-to-r from-[#badad5] to-[#a6b6e0] text-[#233d36] px-6 sm:px-8 py-3 rounded-xl font-bold text-sm sm:text-base tracking-wide transition-all duration-300 hover:shadow-xl hover:scale-105 shadow-lg font-archivo inline-flex items-center gap-2"
                       >
                         <CalendarIcon className="w-5 h-5" />
-                        {t('nav.schedule')}
+                        {t('banner.cta')}
                       </button>
                     </div>
                   </div>

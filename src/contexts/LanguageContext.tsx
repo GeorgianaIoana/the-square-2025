@@ -86,6 +86,7 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children, in
       
       // Banner
       'banner.eyebrow': 'Cursuri și evenimente de șah pentru copii și adulți',
+      'banner.cta': 'Vreau să programez cursul de șah',
       'booking.stepOf': 'Pasul {n} din {total}',
       'booking.inPersonHint': 'La club, pe Str. Corbeni 34',
       'booking.onlineHint': 'Pe Google Meet, de oriunde',
@@ -327,6 +328,7 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children, in
 
       // Banner
       'banner.eyebrow': 'Chess classes and events for kids and adults',
+      'banner.cta': 'I want to book a chess class',
       'booking.stepOf': 'Step {n} of {total}',
       'booking.inPersonHint': 'At the club, Str. Corbeni 34',
       'booking.onlineHint': 'On Google Meet, from anywhere',
