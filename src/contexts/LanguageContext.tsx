@@ -75,6 +75,7 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children, in
       'nav.contact': 'Contact',
       'nav.enroll': 'Înscrie-te la primul tău curs!',
       'nav.tournament': 'Concurs',
+      'nav.sponsorship': 'Sponsorizare',
       'nav.schedule': 'Programează-te',
       
       // Banner
@@ -314,6 +315,7 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children, in
       'nav.contact': 'Contact',
       'nav.enroll': 'Join Your First Course!',
       'nav.tournament': 'Tournament',
+      'nav.sponsorship': 'Sponsorship',
       'nav.schedule': 'Book Now',
 
       // Banner

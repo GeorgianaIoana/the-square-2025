@@ -5,14 +5,14 @@ import Footer from "../components/Footer";
 
 /**
  * /sponsorizare — partners & sponsorship.
- * All copy is taken verbatim from "THE SQUARE – Prezentare parteneri 2026" (projects,
- * what we offer, sponsorship levels, next steps). Photos are cropped from that deck.
+ * Copy is taken from "THE SQUARE – Prezentare parteneri 2026" (projects, what we offer,
+ * next steps); the priced sponsorship packages were removed on purpose. Photos are cropped
+ * from that deck.
  * Every call to action opens WhatsApp.
  */
 
 const WHATSAPP = "40742898793";
-const wa = (topic?: string) =>
-  `https://wa.me/${WHATSAPP}${topic ? `?text=${encodeURIComponent(`Bună! Parteneriat THE SQUARE: ${topic}`)}` : ""}`;
+const WA_URL = `https://wa.me/${WHATSAPP}`;
 
 const IMG = "/images/sponsorizare";
 
@@ -40,47 +40,6 @@ const VENUES = [
   ["geniale", "Geniale Pizzeria"],
 ] as const;
 
-const PACKAGES = [
-  {
-    tag: "Anual · cel mai complet",
-    name: "Partener Principal",
-    price: "10.000 € / an",
-    lead: "Exclusivitate pe categorie de produse",
-    rows: [
-      ["Vizibilitate", "Logo principal la toate evenimentele, în tabăra 2027, pe tricouri și pe site"],
-      ["Conținut", "Trei videoclipuri dedicate brandului, plus prezență în vlogul lunar al clubului"],
-      ["Comunitate", "Un atelier de șah pentru echipa voastră și anunțuri lunare pe WhatsApp"],
-      ["Raport", "Raport complet de impact, cu cifre și povești"],
-    ],
-    featured: true,
-  },
-  {
-    tag: "Sezon · 6 luni",
-    name: "Partener Oficial",
-    price: "3.000 € / sezon",
-    lead: "Prezență constantă în club",
-    rows: [
-      ["Vizibilitate", "Logo la serile sociale, la turneele din sezon și pe site"],
-      ["Conținut", "Prezență în vlogul lunar al clubului"],
-      ["Comunitate", "Anunțuri pe WhatsApp"],
-      ["Raport", "Raport la final de sezon"],
-    ],
-    featured: false,
-  },
-  {
-    tag: "Punctual",
-    name: "Sponsor de Proiect",
-    price: "1.000 € / proiect",
-    lead: "Eveniment, tabără sau proiect social",
-    rows: [
-      ["Vizibilitate", "Numele brandului asociat evenimentului și logo pe site"],
-      ["Conținut", "Un videoclip despre proiect și o postare comună"],
-      ["Raport", "Fotografii și raport final"],
-    ],
-    featured: false,
-  },
-];
-
 export default function SponsorshipPage() {
   return (
     <div className="min-h-screen bg-[#001a00] text-[#a6b6e0] font-archivo">
@@ -93,7 +52,16 @@ export default function SponsorshipPage() {
               <h1 className="text-3xl sm:text-5xl font-semibold leading-tight tracking-[0.02em] text-[#badad5]">
                 Vă invităm să ne fiți alături
               </h1>
-              <p className="mt-6 text-base sm:text-lg leading-relaxed tracking-[0.03em] max-w-xl">
+              <p className="mt-6 text-lg sm:text-xl leading-relaxed tracking-[0.02em] max-w-xl text-[#badad5] font-medium">
+                Prin donație sau sponsorizare, firma dumneavoastră poate direcționa până la 20% din impozitul pe profit
+                către proiectele educaționale ale clubului: Centrul de Excelență pentru copii, cursurile de șah pentru
+                copiii din medii defavorizate, turneul Open THE SQUARE și serile tematice ale comunității.
+              </p>
+              <p className="mt-3 text-base sm:text-lg leading-relaxed tracking-[0.02em] max-w-xl text-[#badad5]">
+                Acest sprijin nu reprezintă un cost în plus pentru firmă: suma ar ajunge oricum la stat, ca impozit, iar
+                astfel merge către un proiect pe care îl alegeți dumneavoastră.
+              </p>
+              <p className="mt-5 text-base sm:text-lg leading-relaxed tracking-[0.03em] max-w-xl">
                 Într-o lume tot mai digitală, care se mișcă în pas alert, clubul THE SQUARE dorește să ofere prin șah
                 un context în care timpul încetinește pentru câteva momente, un loc în care răbdarea și strategia se
                 cultivă mutare cu mutare. Vă invităm să fiți alături de noi în această misiune educativă și cu impact
@@ -284,54 +252,6 @@ export default function SponsorshipPage() {
           </div>
         </section>
 
-        {/* Niveluri de sponsorizare */}
-        <section className="px-4 py-16 sm:py-24 border-t border-[#233d36] scroll-mt-24" id="pachete">
-          <div className="mx-auto max-w-6xl">
-            <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
-              <h2 className="text-2xl sm:text-4xl font-semibold text-[#badad5]">Niveluri de sponsorizare</h2>
-              <p className="max-w-md text-[15px] leading-relaxed lg:text-right">
-                În oricare dintre pachete, produsele voastre pot fi prezentate și oferite participanților la evenimente.
-              </p>
-            </div>
-            <div className="mt-10 grid lg:grid-cols-3 gap-5 items-stretch">
-              {PACKAGES.map((p) => (
-                <article
-                  key={p.name}
-                  className={`flex flex-col rounded-2xl p-6 sm:p-8 ${
-                    p.featured ? "bg-[#B8C5E6] text-[#233d36] ring-2 ring-[#badad5] shadow-2xl" : "bg-[#B8C5E6] text-[#233d36] shadow-lg"
-                  }`}
-                >
-                  <p className="text-sm font-medium text-[#3a5149]">{p.tag}</p>
-                  <h3 className="mt-2 text-xl sm:text-2xl font-semibold">{p.name}</h3>
-                  <p className="mt-3 text-3xl sm:text-4xl font-semibold tracking-tight">{p.price}</p>
-                  <p className="mt-2 text-[15px] font-medium">{p.lead}</p>
-                  <dl className="mt-6 divide-y divide-[#233d36]/15 border-t border-[#233d36]/15 flex-1">
-                    {p.rows.map(([label, text]) => (
-                      <div key={label} className="py-3.5">
-                        <dt className="text-sm font-semibold">{label}</dt>
-                        <dd className="mt-1 text-[15px] leading-relaxed">{text}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                  <a
-                    href={wa(p.name)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`mt-6 inline-flex h-12 items-center justify-center gap-2 rounded-lg px-6 text-[15px] font-semibold transition-all duration-200 ${
-                      p.featured
-                        ? "bg-[#233d36] text-[#badad5] hover:bg-[#1b302a] shadow-md"
-                        : "bg-white text-[#233d36] ring-1 ring-[#233d36]/20 hover:ring-[#233d36]/50 hover:shadow-md"
-                    }`}
-                  >
-                    <MessageCircle className="w-4 h-4" aria-hidden="true" />
-                    {p.name}
-                  </a>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* Următorul pas */}
         <section className="px-4 py-16 sm:py-24 border-t border-[#233d36]">
           <div className="mx-auto max-w-6xl grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
@@ -368,7 +288,7 @@ export default function SponsorshipPage() {
 function WhatsAppButton({ className = "" }: { className?: string }) {
   return (
     <a
-      href={wa()}
+      href={WA_URL}
       target="_blank"
       rel="noopener noreferrer"
       className={`inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#badad5] to-[#a6b6e0] px-7 font-bold text-[#233d36] shadow-lg transition-all duration-300 hover:shadow-xl hover:scale-105 ${className}`}

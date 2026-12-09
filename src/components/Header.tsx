@@ -65,19 +65,19 @@ export default function Header() {
     >
       <div className="mx-auto px-4 sm:px-6">
         <div className="flex justify-between items-center py-3">
-          <Link to={localizePath("/", language)} className="flex items-center pl-2 sm:pl-10 group">
+          <Link to={localizePath("/", language)} className="flex flex-none items-center pl-2 sm:pl-10 lg:pl-4 xl:pl-10 group">
             <img
-              src="/images/logo/Logo-square.svg?v=2"
+              src="/images/logo/Logo-square.svg?v=3"
               width={160}
               height={71}
               alt="The Square Chess Club"
-              className="w-[120px] sm:w-[160px] h-auto drop-shadow-[0_0_8px_rgba(166,182,224,0.3)] group-hover:drop-shadow-[0_0_14px_rgba(186,218,213,0.5)] transition-all duration-500 group-hover:scale-105"
+              className="w-[120px] sm:w-[160px] h-auto bg-transparent transition-transform duration-500 group-hover:scale-105"
               loading="eager"
               decoding="async"
             />
           </Link>
 
-          <div className="hidden lg:flex items-center gap-1 ml-auto font-archivo text-[#badad5] pr-4">
+          <div className="hidden lg:flex items-center gap-0.5 xl:gap-1 ml-auto font-archivo text-[#badad5] pr-0 xl:pr-4 whitespace-nowrap">
             {/* "Despre noi" dropdown */}
             <div
               className="relative"
@@ -91,7 +91,7 @@ export default function Header() {
             >
               <button
                 onClick={() => scrollToSection("about")}
-                className={`px-3 py-2 text-sm rounded-lg transition-all duration-300 font-semibold tracking-wide hover:text-[#badad5] inline-flex items-center gap-1.5 ${
+                className={`px-2 xl:px-3 py-2 text-sm rounded-lg transition-all duration-300 font-semibold tracking-wide hover:text-[#badad5] inline-flex items-center gap-1.5 ${
                   isScrolled || !isHomePage ? "text-white" : "text-[#a6b6e0]"
                 }`}
               >
@@ -138,7 +138,7 @@ export default function Header() {
 
             <button
               onClick={() => scrollToSection("services")}
-              className={`px-3 py-2 text-sm rounded-lg transition-all duration-300 font-semibold tracking-wide hover:text-[#badad5] ${
+              className={`px-2 xl:px-3 py-2 text-sm rounded-lg transition-all duration-300 font-semibold tracking-wide hover:text-[#badad5] ${
                 isScrolled || !isHomePage ? "text-white" : "text-[#a6b6e0]"
               }`}
             >
@@ -146,7 +146,7 @@ export default function Header() {
             </button>
             <Link
               to={localizePath("/blog", language)}
-              className={`px-3 py-2 text-sm rounded-lg transition-all duration-300 font-semibold tracking-wide ${
+              className={`px-2 xl:px-3 py-2 text-sm rounded-lg transition-all duration-300 font-semibold tracking-wide ${
                 isBlogPage
                   ? "text-[#badad5]"
                   : `hover:text-[#badad5] ${isScrolled || !isHomePage ? "text-white" : "text-[#a6b6e0]"}`
@@ -158,28 +158,36 @@ export default function Header() {
               href="https://www.openthesquare.ro/"
               target="_blank"
               rel="noopener noreferrer"
-              className={`px-3 py-2 text-sm rounded-lg transition-all duration-300 font-semibold tracking-wide hover:text-[#badad5] ${
+              className={`px-2 xl:px-3 py-2 text-sm rounded-lg transition-all duration-300 font-semibold tracking-wide hover:text-[#badad5] ${
                 isScrolled || !isHomePage ? "text-white" : "text-[#a6b6e0]"
               }`}
             >
               {t('nav.tournament')}
             </a>
+            <Link
+              to="/sponsorizare"
+              className={`px-2 xl:px-3 py-2 text-sm rounded-lg transition-all duration-300 font-semibold tracking-wide hover:text-[#badad5] ${
+                isScrolled || !isHomePage ? "text-white" : "text-[#a6b6e0]"
+              }`}
+            >
+              {t('nav.sponsorship')}
+            </Link>
             <button
               onClick={() => scrollToSection("contact")}
-              className={`px-3 py-2 text-sm rounded-lg transition-all duration-300 font-semibold tracking-wide hover:text-[#badad5] ${
+              className={`px-2 xl:px-3 py-2 text-sm rounded-lg transition-all duration-300 font-semibold tracking-wide hover:text-[#badad5] ${
                 isScrolled || !isHomePage ? "text-white" : "text-[#a6b6e0]"
               }`}
             >
               {t('nav.contact')}
             </button>
 
-            <div className="w-px h-5 bg-[#badad5]/30 mx-2" />
+            <div className="w-px h-5 bg-[#badad5]/30 mx-1 xl:mx-2" />
 
             <LanguageSwitcher />
 
             <button
               onClick={openBooking}
-              className="ml-2 px-5 py-2 text-sm rounded-lg bg-gradient-to-r from-[#badad5] to-[#a6b6e0] text-[#233d36] font-semibold transition-all duration-300 hover:shadow-lg hover:scale-105"
+              className="ml-1 xl:ml-2 px-4 xl:px-5 py-2 text-sm rounded-lg bg-gradient-to-r from-[#badad5] to-[#a6b6e0] text-[#233d36] font-semibold transition-all duration-300 hover:shadow-lg hover:scale-105"
             >
               {t('nav.schedule')}
             </button>
@@ -225,11 +233,11 @@ export default function Header() {
           {/* Header */}
           <div className="flex justify-between items-center px-4 sm:px-6 py-4 border-b border-[#233d36] bg-[#001a00]">
             <img
-              src="/images/logo/Logo-square.svg?v=2"
+              src="/images/logo/Logo-square.svg?v=3"
               width={160}
               height={71}
               alt="The Square Chess Club"
-              className="w-[100px] sm:w-[120px] drop-shadow-[0_0_8px_rgba(166,182,224,0.3)]"
+              className="w-[100px] sm:w-[120px] h-auto bg-transparent"
             />
             <button
               onClick={() => setMobileMenuOpen(false)}
@@ -321,6 +329,13 @@ export default function Header() {
               >
                 {t('nav.tournament')}
               </a>
+              <Link
+                to="/sponsorizare"
+                onClick={() => setMobileMenuOpen(false)}
+                className="block w-full text-left px-5 py-4 rounded-xl text-[#badad5] hover:bg-[#233d36] active:bg-[#233d36] transition-colors font-archivo text-base sm:text-lg font-medium touch-manipulation"
+              >
+                {t('nav.sponsorship')}
+              </Link>
               <button
                 onClick={() => { scrollToSection("contact"); setMobileMenuOpen(false); }}
                 className="w-full text-left px-5 py-4 rounded-xl text-[#badad5] hover:bg-[#233d36] active:bg-[#233d36] transition-colors font-archivo text-base sm:text-lg font-medium touch-manipulation"

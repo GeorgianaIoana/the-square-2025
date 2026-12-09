@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type FocusEvent, type FormEvent, type ReactNode } from "react";
 import { ArrowLeft, Check, MapPin, Monitor, User, UserRound, Users, X, Backpack, Briefcase } from "lucide-react";
 import { useLanguage } from "../contexts/LanguageContext";
 import { teamMembersData, type Audience, type Format } from "../data/team";
@@ -60,7 +60,12 @@ export default function BookingFlow({ onClose, doneLabel, onDone }: BookingFlowP
       firstRender.current = false;
       if (!onClose) return; // on the page, don't steal focus on load
     }
-    const target = rootRef.current?.querySelector<HTMLElement>("[data-autofocus]") ?? rootRef.current;
+    // On touch screens, focusing a text field pops the keyboard over half the sheet before
+    // the person has even seen the question, so only buttons get autofocus there.
+    const field = rootRef.current?.querySelector<HTMLElement>("[data-autofocus]");
+    const isTextField = field instanceof HTMLInputElement;
+    const touch = typeof window.matchMedia === "function" && window.matchMedia("(pointer: coarse)").matches;
+    const target = field && !(isTextField && touch) ? field : rootRef.current;
     target?.focus({ preventScroll: !onClose });
   }, [step, onClose]);
 
@@ -287,19 +292,44 @@ export default function BookingFlow({ onClose, doneLabel, onDone }: BookingFlowP
       {step === 5 && (
         <form onSubmit={handleSubmit}>
           <Question title={t("booking.q4")}>
-            <div className="space-y-4 sm:space-y-5 text-left">
+            <div className="space-y-4 text-left">
               <div>
                 <label htmlFor="booking-name" className={labelClass}>
                   {t("booking.name")} <span className="text-red-500">*</span>
                 </label>
-                <input id="booking-name" data-autofocus required autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} className={inputClass} />
+                <input
+                  id="booking-name"
+                  data-autofocus
+                  required
+                  autoComplete="name"
+                  autoCapitalize="words"
+                  enterKeyHint="next"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  onFocus={keepInView}
+                  className={inputClass}
+                />
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-3">
                 <div>
                   <label htmlFor="booking-email" className={labelClass}>
                     {t("booking.email")} <span className="text-red-500">*</span>
                   </label>
-                  <input id="booking-email" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className={inputClass} />
+                  <input
+                    id="booking-email"
+                    type="email"
+                    required
+                    autoComplete="email"
+                    inputMode="email"
+                    autoCapitalize="none"
+                    autoCorrect="off"
+                    spellCheck={false}
+                    enterKeyHint="next"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    onFocus={keepInView}
+                    className={inputClass}
+                  />
                 </div>
                 <div>
                   <label htmlFor="booking-phone" className={labelClass}>
@@ -310,9 +340,12 @@ export default function BookingFlow({ onClose, doneLabel, onDone }: BookingFlowP
                     type="tel"
                     required
                     autoComplete="tel"
+                    inputMode="tel"
+                    enterKeyHint="done"
                     pattern="[0-9+()\s.\-]{8,}"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
+                    onFocus={keepInView}
                     className={inputClass}
                   />
                 </div>
@@ -360,11 +393,23 @@ export default function BookingFlow({ onClose, doneLabel, onDone }: BookingFlowP
 
 /* ---------- building blocks ---------- */
 
+/**
+ * Once the on-screen keyboard has slid up (~300ms), bring the focused field to the
+ * middle of what's left of the screen, so it never sits hidden under the keyboard.
+ */
+function keepInView(e: FocusEvent<HTMLInputElement>) {
+  const el = e.currentTarget;
+  if (typeof window.matchMedia !== "function" || !window.matchMedia("(pointer: coarse)").matches) return;
+  window.setTimeout(() => {
+    if (document.activeElement === el) el.scrollIntoView?.({ block: "center", behavior: "smooth" });
+  }, 300);
+}
+
 function Question({ title, subtitle, children }: { title: string; subtitle?: string; children: ReactNode }) {
   return (
     <div>
-      <div className="mb-6 sm:mb-7">
-        <h2 id="booking-question" className="text-[22px] sm:text-[26px] leading-tight font-semibold tracking-[-0.01em]">
+      <div className="mb-5 sm:mb-7">
+        <h2 id="booking-question" className="text-[20px] sm:text-[26px] leading-tight font-semibold tracking-[-0.01em]">
           {title}
         </h2>
         {subtitle && <p className="mt-1.5 text-sm text-[#3a5149]">{subtitle}</p>}
@@ -484,7 +529,7 @@ function PrimaryButton({
   ...props
 }: { children: ReactNode } & React.ButtonHTMLAttributes<HTMLButtonElement> & { "data-autofocus"?: boolean }) {
   return (
-    <div className="pt-7 sm:pt-8">
+    <div className="pt-6 sm:pt-8">
       <button
         {...props}
         className="w-full h-12 inline-flex items-center justify-center gap-2 rounded-lg bg-[#233d36] px-6 text-[15px] font-semibold text-[#badad5] shadow-sm transition-all duration-150 hover:bg-[#1b302a] hover:shadow-md active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#233d36] focus-visible:ring-offset-2 focus-visible:ring-offset-[#B8C5E6] disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:shadow-sm"

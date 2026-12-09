@@ -20,7 +20,7 @@ export function ConsentCheckbox({
   return (
     <label
       htmlFor={id}
-      className="group flex items-start gap-3 sm:gap-3.5 cursor-pointer select-none rounded-lg border-2 border-[#233d36]/15 bg-white/40 px-4 py-3.5 text-left transition-all duration-300 ease-in-out hover:bg-white/80 hover:border-[#233d36]/40 hover:shadow-md focus-within:ring-2 focus-within:ring-[#233d36]/20 focus-within:border-[#233d36]"
+      className="group flex items-start gap-3 sm:gap-3.5 cursor-pointer select-none rounded-lg border sm:border-2 border-[#233d36]/15 bg-white/40 px-3.5 py-3 sm:px-4 sm:py-3.5 text-left transition-all duration-300 ease-in-out hover:bg-white/80 hover:border-[#233d36]/40 hover:shadow-md focus-within:ring-2 focus-within:ring-[#233d36]/20 focus-within:border-[#233d36]"
     >
       <input
         type="checkbox"
@@ -33,7 +33,7 @@ export function ConsentCheckbox({
       />
       <span
         aria-hidden="true"
-        className={`mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded border-2 transition-all duration-200 ${
+        className={`mt-px sm:mt-0.5 flex h-5 w-5 sm:h-[18px] sm:w-[18px] shrink-0 items-center justify-center rounded border-2 transition-all duration-200 ${
           checked ? "border-[#233d36] bg-[#233d36]" : "border-[#233d36]/40 bg-white group-hover:border-[#233d36]/60"
         }`}
       >
@@ -49,7 +49,7 @@ export function ConsentCheckbox({
           <path d="M2 6l3 3 5-5" />
         </svg>
       </span>
-      <span className="text-[13px] sm:text-sm leading-relaxed text-[#233d36]/80 font-archivo tracking-wide">
+      <span className="text-sm leading-[1.45] sm:leading-relaxed text-[#233d36]/80 font-archivo sm:tracking-wide">
         {text}{" "}
         <Link
           to="/privacy-policy"

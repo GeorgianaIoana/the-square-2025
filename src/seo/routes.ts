@@ -457,7 +457,7 @@ export function getSeo(pathname: string): SeoData {
     "/sponsorizare": {
       title: "Sponsorizare și parteneriate | THE SQUARE",
       description:
-        "Vă invităm să fiți alături de noi în această misiune educativă și cu impact social. Proiectele pe care le puteți susține și nivelurile de sponsorizare.",
+        "Vă invităm să fiți alături de noi în această misiune educativă și cu impact social. Proiectele pe care le puteți susține prin donație sau sponsorizare, din până la 20% din impozitul pe profit.",
     },
     "/privacy-policy": {
       title: "Politica de confidențialitate | THE SQUARE",

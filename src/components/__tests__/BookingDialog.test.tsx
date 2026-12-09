@@ -22,14 +22,14 @@ type User = ReturnType<typeof userEvent.setup>;
 /** Click an option and wait for the next question to appear. */
 async function pick(user: User, name: RegExp | string, nextQuestion: string) {
   await user.click(screen.getByRole('button', { name }));
-  await screen.findByText(nextQuestion);
+  await screen.findByText(nextQuestion, undefined, { timeout: 3000 });
 }
 
 async function chooseSchedule(user: User) {
   await user.click(screen.getByRole('button', { name: 'Marți' }));
   await user.click(screen.getByRole('button', { name: '18:00 – 20:00' }));
   await user.click(screen.getByRole('button', { name: 'Continuă' }));
-  await screen.findByText('Cum vă putem contacta?');
+  await screen.findByText('Cum vă putem contacta?', undefined, { timeout: 3000 });
 }
 
 async function fillContact(user: User, name: string, email: string, phone: string) {

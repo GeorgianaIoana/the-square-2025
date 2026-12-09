@@ -51,5 +51,7 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: './src/test/setup.ts',
     css: true,
+    // Full-page renders (header + booking flow) are slow in jsdom.
+    testTimeout: 20000,
   },
 });

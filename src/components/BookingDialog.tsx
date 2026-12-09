@@ -56,7 +56,7 @@ export default function BookingDialog() {
         role="dialog"
         aria-modal="true"
         aria-labelledby="booking-question"
-        className="relative w-full sm:max-w-xl max-h-[100dvh] sm:max-h-[90dvh] overflow-y-auto overscroll-contain bg-[#B8C5E6] rounded-t-2xl sm:rounded-xl shadow-xl px-5 pt-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-10 sm:py-10"
+        className="relative w-full sm:max-w-xl max-h-[calc(100dvh-1.5rem)] sm:max-h-[90dvh] overflow-y-auto overscroll-contain scroll-pb-24 sm:scroll-pb-0 bg-[#B8C5E6] rounded-t-2xl sm:rounded-xl shadow-xl px-5 pt-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-10 sm:py-10"
       >
         <BookingFlow onClose={close} doneLabel={t("booking.close")} onDone={close} />
       </div>
