@@ -278,8 +278,8 @@ export default function SponsorshipPage() {
           title={c.excelTitle}
           photos={
             <PhotoPair
-              a={{ src: `${IMG}/excel-a.webp`, alt: c.excelAltA, position: "35% 100%" }}
-              b={{ src: `${IMG}/excel-b.webp`, alt: c.excelAltB, position: "0% 100%" }}
+              a={{ src: `${IMG}/excel-a.webp`, alt: c.excelAltA, position: "50% 100%", trimTop: true }}
+              b={{ src: `${IMG}/excel-b.webp`, alt: c.excelAltB, position: "50% 60%" }}
             />
           }
         >
@@ -517,14 +517,17 @@ function Photo({
   );
 }
 
-type PairPhoto = { src: string; alt: string; position?: string };
+type PairPhoto = { src: string; alt: string; position?: string; trimTop?: boolean };
 
-/** Two portrait photos side by side, same size, tall enough to sit level with the text next to them. */
+/**
+ * Two photos on a diagonal: `a` top left, `b` bottom right. Same tile size as the
+ * Special events photos (half the column, 5:4).
+ */
 function PhotoPair({ a, b }: { a: PairPhoto; b: PairPhoto }) {
   return (
     <div className="grid grid-cols-2 gap-3 sm:gap-4">
-      <Photo src={a.src} alt={a.alt} ratio="aspect-[4/5]" position={a.position} trimTop />
-      <Photo src={b.src} alt={b.alt} ratio="aspect-[4/5]" position={b.position} trimTop />
+      <Photo src={a.src} alt={a.alt} ratio="aspect-[5/4]" position={a.position} trimTop={a.trimTop} className="col-start-1 row-start-1" />
+      <Photo src={b.src} alt={b.alt} ratio="aspect-[5/4]" position={b.position} trimTop={b.trimTop} className="col-start-2 row-start-2" />
     </div>
   );
 }
