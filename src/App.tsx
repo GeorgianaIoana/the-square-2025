@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useMemo, useRef, lazy, Suspense } from "react";
+import { createPortal } from "react-dom";
 import ServicesSection from "./components/ServicesSection";
 import Calendar from "./components/Calendar";
 import Contact from "./components/Contact";
@@ -327,17 +328,20 @@ const MainContent: React.FC<MainContentProps> = ({
           </div>
         </div>
 
-        {mobileMenuOpen && (
+        {/* Portal to <body>: the header bar uses backdrop-blur, which would trap this fixed overlay inside the bar. */}
+        {mobileMenuOpen && createPortal(
           <div className="lg:hidden fixed inset-0 bg-[#001a00] z-[100] flex flex-col overflow-hidden">
             {/* Header */}
             <div className="flex justify-between items-center px-4 sm:px-6 py-4 border-b border-[#233d36] bg-[#001a00]">
-              <img
-                src="/images/logo/Logo-square.svg?v=3"
-                width={160}
-                height={71}
-                alt="The Square Chess Club"
-                className="w-[100px] sm:w-[120px] h-auto bg-transparent"
-              />
+              <Link to={localizePath("/", language)} onClick={() => setMobileMenuOpen(false)} aria-label="THE SQUARE, home">
+                <img
+                  src="/images/logo/Logo-square.svg?v=3"
+                  width={160}
+                  height={71}
+                  alt="The Square Chess Club"
+                  className="w-[100px] sm:w-[120px] h-auto bg-transparent"
+                />
+              </Link>
               <button
                 onClick={() => setMobileMenuOpen(false)}
                 className="text-[#badad5] p-3 hover:bg-[#233d36] rounded-xl transition-colors touch-manipulation"
@@ -448,7 +452,8 @@ const MainContent: React.FC<MainContentProps> = ({
                 </button>
               </div>
             </div>
-          </div>
+          </div>,
+          document.body,
         )}
       </nav>
 
