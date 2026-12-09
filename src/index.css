@@ -187,6 +187,7 @@ canvas {
 }
 
 /* Hidden while the phone menu is open (class set by useMobileMenuClass). */
-.mobile-menu-open #shop_whatsapp_number {
+.mobile-menu-open #shop_whatsapp_number,
+.mobile-menu-open #back-to-top {
   display: none;
 }

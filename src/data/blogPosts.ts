@@ -94,7 +94,7 @@ Interviul a fost publicat pe [Modern Dads](https://moderndads.ro/sahul-pentru-co
     author: "Georgiana Stanciu",
     authorImage: "/images/team/georgiana-v2.webp",
     date: "10 decembrie 2026",
-    category: "Presă",
+    category: "Educație prin șah",
     readTime: "7 min",
   },
   {
@@ -435,7 +435,7 @@ The interview was published in Romanian on [Modern Dads](https://moderndads.ro/s
     author: "Georgiana Stanciu",
     authorImage: "/images/team/georgiana-v2.webp",
     date: "December 10, 2026",
-    category: "Press",
+    category: "Education through chess",
     readTime: "7 min",
   },
   {

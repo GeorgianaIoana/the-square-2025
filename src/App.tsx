@@ -16,6 +16,7 @@ import { useLanguage } from "./contexts/LanguageContext";
 import { openBooking } from "./utils/booking";
 import BookingDialog from "./components/BookingDialog";
 import SnowEffect from "./components/SnowEffect";
+import BackToTopButton from "./components/BackToTopButton";
 import { localizePath } from "./seo/paths";
 import { useMobileMenuClass } from "./hooks/useMobileMenuClass";
 import { useTapDropdown } from "./hooks/useTapDropdown";
@@ -1094,6 +1095,7 @@ function App({ ssrLocation, initialHtml }: AppProps = {}) {
       <SeoSync />
       <BookingDialog />
       <SnowEffect />
+      <BackToTopButton />
       <Suspense fallback={<RouteFallback html={initialHtml} initialPath={initialPath.current} loader={<PageLoader />} />}>
         <Routes>
           <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
