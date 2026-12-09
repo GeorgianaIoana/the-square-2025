@@ -26,6 +26,13 @@ const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 // Static data moved outside component to prevent recreation
 const GALLERY_URLS = [
   "/images/club/antrenoare-the-square.webp",
+  "/images/gallery/premiere-copii.webp",
+  "/images/gallery/turneu-sala-1.webp",
+  "/images/gallery/jucatori-concentrati.webp",
+  "/images/gallery/simultan.webp",
+  "/images/gallery/echipa-organizatori.webp",
+  "/images/gallery/inscrieri-turneu.webp",
+  "/images/gallery/turneu-sala-2.webp",
   "/images/gallery/kids.webp",
   "/images/gallery/happy-people.webp",
   "/images/gallery/chess-camp-calin.webp",
@@ -37,6 +44,13 @@ const GALLERY_URLS = [
 // Descriptive alt text (shown to screen readers and used by image search).
 const IMAGE_ALT: Record<"ro" | "en", Record<string, string>> = {
   ro: {
+    "/images/gallery/premiere-copii.webp": "Copii premiați la un turneu de șah organizat de THE SQUARE, alături de organizatori",
+    "/images/gallery/turneu-sala-1.webp": "Sala unui turneu de șah THE SQUARE, cu jucători de toate vârstele la mese",
+    "/images/gallery/jucatori-concentrati.webp": "Jucători concentrați la tablă în timpul unui turneu THE SQUARE",
+    "/images/gallery/simultan.webp": "Partidă de simultan la un eveniment THE SQUARE, urmărită de spectatori",
+    "/images/gallery/echipa-organizatori.webp": "Echipa de organizare a unui turneu de șah THE SQUARE",
+    "/images/gallery/inscrieri-turneu.webp": "Înscrieri la un turneu de șah THE SQUARE, la masa organizatorilor",
+    "/images/gallery/turneu-sala-2.webp": "Zeci de jucători la un turneu de șah rapid organizat de THE SQUARE",
     "/images/club/echipa-the-square.webp": "Echipa clubului de șah THE SQUARE, antrenori și sportivi, în tricourile clubului",
     "/images/club/meci-echipe-the-square.webp": "Echipele ACS THE SQUARE 1 și 2 dând mâna înaintea unui meci la un turneu pe echipe",
     "/images/club/antrenoare-the-square.webp": "Două antrenoare THE SQUARE în tricourile clubului",
@@ -51,6 +65,13 @@ const IMAGE_ALT: Record<"ro" | "en", Record<string, string>> = {
     "/images/gallery/chess-camp-vlad.webp": "Lecție de șah cu tabla proiectată pe ecran, la tabăra THE SQUARE",
   },
   en: {
+    "/images/gallery/premiere-copii.webp": "Kids receiving prizes at a THE SQUARE chess tournament, with the organizers",
+    "/images/gallery/turneu-sala-1.webp": "Tournament hall at a THE SQUARE chess event, with players of all ages",
+    "/images/gallery/jucatori-concentrati.webp": "Players concentrating at the board during a THE SQUARE tournament",
+    "/images/gallery/simultan.webp": "Simultaneous exhibition at a THE SQUARE event, watched by spectators",
+    "/images/gallery/echipa-organizatori.webp": "The organizing team of a THE SQUARE chess tournament",
+    "/images/gallery/inscrieri-turneu.webp": "Registration desk at a THE SQUARE chess tournament",
+    "/images/gallery/turneu-sala-2.webp": "Dozens of players at a rapid chess tournament organized by THE SQUARE",
     "/images/club/echipa-the-square.webp": "THE SQUARE chess club team, coaches and players, in club T-shirts",
     "/images/club/meci-echipe-the-square.webp": "ACS THE SQUARE 1 and 2 shaking hands before a match at a team chess tournament",
     "/images/club/antrenoare-the-square.webp": "Two THE SQUARE coaches in club polo shirts",
