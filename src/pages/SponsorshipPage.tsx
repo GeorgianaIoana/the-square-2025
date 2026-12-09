@@ -298,7 +298,7 @@ export default function SponsorshipPage() {
                 <article
                   key={p.name}
                   className={`flex flex-col rounded-2xl p-6 sm:p-8 ${
-                    p.featured ? "bg-[#B8C5E6] text-[#233d36] ring-2 ring-[#badad5] shadow-2xl" : "bg-[#B8C5E6]/90 text-[#233d36] shadow-lg"
+                    p.featured ? "bg-[#B8C5E6] text-[#233d36] ring-2 ring-[#badad5] shadow-2xl" : "bg-[#B8C5E6] text-[#233d36] shadow-lg"
                   }`}
                 >
                   <p className="text-sm font-medium text-[#3a5149]">{p.tag}</p>
@@ -430,6 +430,7 @@ function Photo({
         src={src}
         alt={alt}
         loading={eager ? "eager" : "lazy"}
+        fetchPriority={eager ? "high" : "auto"}
         decoding="async"
         className="absolute inset-0 w-full h-full object-cover"
       />
