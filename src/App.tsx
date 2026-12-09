@@ -12,7 +12,8 @@ import VideoSection from "./components/VideoSection";
 import { BrowserRouter, StaticRouter, Routes, Route, Link } from "react-router-dom";
 import { SeoSync } from "./seo/useSeo";
 import { useLanguage } from "./contexts/LanguageContext";
-import { openCalendly } from "./utils/calendly";
+import { openBooking } from "./utils/booking";
+import BookingDialog from "./components/BookingDialog";
 import { localizePath } from "./seo/paths";
 
 // Lazy load pages for better performance
@@ -268,7 +269,7 @@ const MainContent: React.FC<MainContentProps> = ({
               <LanguageSwitcher />
 
               <button
-                onClick={openCalendly}
+                onClick={openBooking}
                 className="ml-2 px-5 py-2 text-sm rounded-lg bg-gradient-to-r from-[#badad5] to-[#a6b6e0] text-[#233d36] font-semibold transition-all duration-300 hover:shadow-lg hover:scale-105"
               >
                 {t('nav.schedule')}
@@ -421,7 +422,7 @@ const MainContent: React.FC<MainContentProps> = ({
               <div className="max-w-md mx-auto">
                 <button
                   onClick={() => {
-                    openCalendly();
+                    openBooking();
                     setMobileMenuOpen(false);
                   }}
                   className="w-full bg-gradient-to-r from-[#badad5] to-[#a6b6e0] text-[#233d36] py-4 rounded-xl font-archivo font-bold text-base transition-all duration-300 hover:shadow-xl shadow-lg flex items-center justify-center gap-2 touch-manipulation"
@@ -479,7 +480,7 @@ const MainContent: React.FC<MainContentProps> = ({
                     </p>
                     <div className="flex justify-center w-full mt-8 mb-4 sm:my-0">
                       <button
-                        onClick={openCalendly}
+                        onClick={openBooking}
                         className="sm:mt-[0px] text-center bg-gradient-to-r from-[#badad5] to-[#a6b6e0] text-[#233d36] px-6 sm:px-8 py-3 rounded-xl font-bold text-sm sm:text-base tracking-wide transition-all duration-300 hover:shadow-xl hover:scale-105 shadow-lg font-archivo inline-flex items-center gap-2"
                       >
                         <CalendarIcon className="w-5 h-5" />
@@ -1050,6 +1051,7 @@ function App({ ssrLocation }: AppProps = {}) {
   const routes = (
     <>
       <SeoSync />
+      <BookingDialog />
       <Suspense fallback={<PageLoader />}>
         <Routes>
           <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />

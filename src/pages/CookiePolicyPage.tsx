@@ -20,13 +20,6 @@ const COOKIE_GROUPS: { title: string; description: string; rows: CookieRow[] }[]
         purpose: "Reține opțiunile dumneavoastră privind cookie-urile.",
         duration: "1 an",
       },
-      {
-        name: "__cf_bm",
-        provider: "Cloudflare, pentru Calendly (calendly.com)",
-        purpose:
-          "Protecție anti-bot, setat doar când deschideți fereastra de programare Calendly.",
-        duration: "1 oră",
-      },
     ],
   },
   {
@@ -184,19 +177,6 @@ export default function CookiePolicy() {
                 >
                   politica Google
                 </a>
-              </li>
-              <li>
-                <strong>Calendly</strong> (programarea ședințelor) –{" "}
-                <a
-                  href="https://calendly.com/legal/cookie-notice"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline hover:text-white"
-                >
-                  politica Calendly
-                </a>
-                . Scriptul Calendly se încarcă doar când apăsați un buton de
-                programare, iar cookie-urile Calendly se plasează abia atunci.
               </li>
               <li>
                 <strong>CookieYes</strong> (gestionarea consimțământului) –{" "}

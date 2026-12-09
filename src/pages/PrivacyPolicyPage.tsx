@@ -16,8 +16,8 @@ const PROCESSING: Processing[] = [
     retention: "12 luni de la ultimul mesaj, dacă nu urmează o înscriere",
   },
   {
-    purpose: "Programarea ședințelor prin Calendly",
-    data: "Nume, email, telefon, detaliile programării",
+    purpose: "Programarea ședințelor prin formularul „Programează-te” de pe site",
+    data: "Nume, email, telefon, preferințele de curs (fizic/online, grupă/individual, profesor)",
     legalBasis:
       "Demersuri precontractuale / executarea contractului – art. 6 alin. (1) lit. b) GDPR",
     retention: "12 luni de la data ședinței, dacă nu urmează o înscriere",
@@ -61,13 +61,8 @@ const PROCESSORS: { name: string; role: string; location: string }[] = [
   },
   {
     name: "Web3Forms (web3forms.com)",
-    role: "Transmiterea mesajelor trimise prin formularul de contact; găzduire pe Amazon Web Services",
+    role: "Transmiterea mesajelor trimise prin formularul de contact și prin formularul de programare; găzduire pe Amazon Web Services",
     location: "India (operator); transfer pe baza clauzelor contractuale standard",
-  },
-  {
-    name: "Calendly LLC",
-    role: "Programarea ședințelor",
-    location: "SUA",
   },
   {
     name: "Google Ireland Ltd. / Google LLC",

@@ -4,9 +4,9 @@ import { useNavigate, Link } from "react-router-dom";
 import ContactMap from "./ContactMap";
 import type { ContactSubmission } from "../types/contact";
 import { useLanguage } from "../contexts/LanguageContext";
+import { WEB3FORMS_ACCESS_KEY, WEB3FORMS_ENDPOINT } from "../utils/web3forms";
 
 const STORAGE_KEY = "contactFormDraft";
-const ACCESS_KEY = "3a3bc6f4-794b-4588-9dc4-b5ea1eb8be5b";
 
 const initialFormState: ContactSubmission = {
   name: "",
@@ -96,7 +96,7 @@ export default function ContactSection() {
     };
 
     const formData = new FormData();
-    formData.append("access_key", ACCESS_KEY);
+    formData.append("access_key", WEB3FORMS_ACCESS_KEY);
     formData.append("name", submission.name);
     formData.append("phone", submission.phone);
     formData.append("email", submission.email);
@@ -107,7 +107,7 @@ export default function ContactSection() {
     formData.append("botcheck", "");
 
     try {
-      const response = await fetch("https://api.web3forms.com/submit", {
+      const response = await fetch(WEB3FORMS_ENDPOINT, {
         method: "POST",
         body: formData,
       });

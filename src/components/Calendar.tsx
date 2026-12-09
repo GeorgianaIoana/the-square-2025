@@ -1,5 +1,6 @@
 import { useState } from "react";
-import CalendlyButton from "./CalendlyButton";
+import { Calendar as CalendarIcon } from "lucide-react";
+import { openBooking } from "../utils/booking";
 import { useLanguage } from "../contexts/LanguageContext";
 
 const Calendar = () => {
@@ -354,9 +355,16 @@ const Calendar = () => {
               {renderEventsForDay(selectedDate.getDate())}
             </div>
 
-            {/* Calendly CTA */}
+            {/* Booking CTA: opens the in-site booking form */}
             <div className="w-full mt-10 pt-8 border-t border-[#233d36]">
-              <CalendlyButton variant="primary" size="md" />
+              <button
+                type="button"
+                onClick={openBooking}
+                className="inline-flex items-center justify-center gap-2 font-archivo font-bold rounded-xl px-6 py-3 text-base bg-gradient-to-r from-[#badad5] to-[#a6b6e0] text-[#233d36] shadow-lg transition-all duration-300 hover:shadow-xl hover:scale-105"
+              >
+                <CalendarIcon className="w-5 h-5" aria-hidden="true" />
+                <span>{t('nav.schedule')}</span>
+              </button>
             </div>
           </div>
 
