@@ -79,7 +79,7 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children, in
       'nav.schedule': 'Programează-te',
       
       // Banner
-      'banner.eyebrow': 'Club de șah în București · Cursuri pentru copii și adulți',
+      'banner.eyebrow': 'Cursuri și evenimente de șah pentru copii și adulți',
       'booking.stepOf': 'Pasul {n} din {total}',
       'booking.inPersonHint': 'La club, pe Str. Corbeni 34',
       'booking.onlineHint': 'Pe Google Meet, de oriunde',
@@ -319,7 +319,7 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children, in
       'nav.schedule': 'Book Now',
 
       // Banner
-      'banner.eyebrow': 'Chess club in Bucharest · Classes for kids & adults',
+      'banner.eyebrow': 'Chess classes and events for kids and adults',
       'booking.stepOf': 'Step {n} of {total}',
       'booking.inPersonHint': 'At the club, Str. Corbeni 34',
       'booking.onlineHint': 'On Google Meet, from anywhere',
