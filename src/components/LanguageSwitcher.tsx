@@ -34,7 +34,7 @@ const LanguageSwitcher: React.FC = () => {
     const path = location.pathname;
     const onEnglish = path === '/en' || path.startsWith('/en/');
     const roPath = onEnglish ? path.slice(3) || '/' : path;
-    const bilingual = roPath === '/' || roPath === '/blog' || roPath.startsWith('/blog/');
+    const bilingual = roPath === '/' || roPath === '/blog' || roPath.startsWith('/blog/') || roPath === '/programare';
     if (!bilingual) return;
     const target = lang === 'en' ? `/en${roPath === '/' ? '' : roPath}` : roPath;
     if (target !== path) navigate(target + location.hash, { replace: true });

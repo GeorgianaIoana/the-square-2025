@@ -215,6 +215,8 @@ export const PRERENDER_ROUTES = [
   "/en",
   "/en/blog",
   ...BLOG_POST_IDS.map((id) => `/en/blog/${id}`),
+  "/programare",
+  "/en/programare",
   "/privacy-policy",
   "/cookie-policy",
   "/terms-and-conditions",
@@ -434,6 +436,16 @@ export function getSeo(pathname: string): SeoData {
           { name: post.title, item: url },
         ]),
       ],
+    };
+  }
+
+  if (path === "/programare") {
+    return {
+      ...base,
+      title: en ? "Book a Chess Class | THE SQUARE Bucharest" : "Programează-te la un curs de șah | THE SQUARE",
+      description: en
+        ? "Choose in person or online, group or private lessons, kids or adults, and your coach. We will get back to you soon."
+        : "Alege fizic sau online, grupă sau individual, copii sau adulți și antrenorul preferat. Te contactăm în curând.",
     };
   }
 

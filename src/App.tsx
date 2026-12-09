@@ -24,6 +24,7 @@ const ThankYouPage = lazy(() => import("./components/ThankYouPage"));
 const BlogPage = lazy(() => import("./pages/BlogPage"));
 const BlogPostPage = lazy(() => import("./pages/BlogPostPage"));
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
+const BookingPage = lazy(() => import("./pages/BookingPage"));
 
 // Static data moved outside component to prevent recreation
 const GALLERY_URLS = [
@@ -1065,6 +1066,8 @@ function App({ ssrLocation }: AppProps = {}) {
           <Route path="/en" element={renderMainContent()} />
           <Route path="/en/blog" element={<BlogPage />} />
           <Route path="/en/blog/:id" element={<BlogPostPage />} />
+          <Route path="/programare" element={<BookingPage />} />
+          <Route path="/en/programare" element={<BookingPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Suspense>

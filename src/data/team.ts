@@ -76,7 +76,7 @@ La clubul de șah, a fost captivat de comunitatea prietenoasă, care l-a încura
     name: "NM Daniel Marțian",
     title: "CHESS TRAINER",
     description:
-      "Maestru Național (NM). Rating FIDE: 2242 la șah clasic, 2120 la rapid și 2201 la blitz (ratings.fide.com, decembrie 2026).",
+      "Maestru Național (NM). Rating FIDE la șah clasic: 2242.",
     image: "images/team/daniel.webp",
     avatar: "/images/team/avatars/daniel.webp",
   },
@@ -84,7 +84,7 @@ La clubul de șah, a fost captivat de comunitatea prietenoasă, care l-a încura
     name: "Cosmin Gulie",
     title: "CHESS TRAINER",
     description:
-      "Rating FIDE: 1982 la șah clasic, 2011 la rapid și 2040 la blitz (ratings.fide.com, decembrie 2026).",
+      "Rating FIDE la șah clasic: 1982.",
     image: "images/team/cosmin.webp",
     avatar: "/images/team/avatars/cosmin.webp",
   },
@@ -92,7 +92,7 @@ La clubul de șah, a fost captivat de comunitatea prietenoasă, care l-a încura
     name: "Răzvan Tudoroiu",
     title: "CHESS TRAINER",
     description:
-      "Rating FIDE: 2170 la șah clasic, 2028 la rapid și 1815 la blitz (ratings.fide.com, decembrie 2026).",
+      "Rating FIDE la șah clasic: 2170.",
     image: "images/team/razvan.webp",
     avatar: "/images/team/avatars/razvan.webp",
   },

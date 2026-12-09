@@ -1,10 +1,12 @@
 import React, { useMemo, useState } from "react";
 import { Mail, Phone, MapPin } from "lucide-react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import ContactMap from "./ContactMap";
 import type { ContactSubmission } from "../types/contact";
 import { useLanguage } from "../contexts/LanguageContext";
 import { WEB3FORMS_ACCESS_KEY, WEB3FORMS_ENDPOINT } from "../utils/web3forms";
+import { inputClass, labelClass, submitButtonClass } from "./ui/formStyles";
+import { ConsentCheckbox, SendingLabel } from "./ui/FormParts";
 
 const STORAGE_KEY = "contactFormDraft";
 
@@ -199,7 +201,7 @@ export default function ContactSection() {
               <div>
                 <label
                   htmlFor="name"
-                  className="block text-sm sm:text-base font-medium text-[#233d36] mb-2 transition-colors duration-200"
+                  className={labelClass}
                 >
                   {t('contact.name')} <span className="text-red-500">*</span>
                 </label>
@@ -212,14 +214,14 @@ export default function ContactSection() {
                   required
                   maxLength={100}
                   placeholder={t('contact.name')}
-                  className="w-full px-3 sm:px-4 py-3 sm:py-2 border-2 border-[#badad5] rounded-lg bg-white placeholder-[#233d36]/60 focus:outline-none focus:ring-2 focus:ring-[#233d36]/20 focus:border-[#233d36] text-sm sm:text-base text-[#233d36] transition-all duration-300 ease-in-out hover:border-[#233d36]/40"
+                  className={inputClass}
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="phone"
-                  className="block text-sm sm:text-base font-medium text-[#233d36] mb-2 transition-colors duration-200"
+                  className={labelClass}
                 >
                   {t('contact.phone')} <span className="text-red-500">*</span>
                 </label>
@@ -234,14 +236,14 @@ export default function ContactSection() {
                   maxLength={15}
                   placeholder={t('contact.phone')}
                   inputMode="numeric"
-                  className="w-full px-3 sm:px-4 py-3 sm:py-2 border-2 border-[#badad5] rounded-lg bg-white placeholder-[#233d36]/60 focus:outline-none focus:ring-2 focus:ring-[#233d36]/20 focus:border-[#233d36] text-sm sm:text-base text-[#233d36] transition-all duration-300 ease-in-out hover:border-[#233d36]/40"
+                  className={inputClass}
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="email"
-                  className="block text-sm sm:text-base font-medium text-[#233d36] mb-2 transition-colors duration-200"
+                  className={labelClass}
                 >
                   {t('contact.email')} <span className="text-red-500">*</span>
                 </label>
@@ -254,14 +256,14 @@ export default function ContactSection() {
                   required
                   maxLength={254}
                   placeholder={t('contact.email')}
-                  className="w-full px-3 sm:px-4 py-3 sm:py-2 border-2 border-[#badad5] rounded-lg bg-white placeholder-[#233d36]/60 focus:outline-none focus:ring-2 focus:ring-[#233d36]/20 focus:border-[#233d36] text-sm sm:text-base text-[#233d36] transition-all duration-300 ease-in-out hover:border-[#233d36]/40"
+                  className={inputClass}
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="message"
-                  className="block text-sm sm:text-base font-medium text-[#233d36] mb-2 transition-colors duration-200"
+                  className={labelClass}
                 >
                   {t('contact.message')}
                 </label>
@@ -273,78 +275,26 @@ export default function ContactSection() {
                   onChange={handleChange}
                   maxLength={2000}
                   placeholder={t('contact.message')}
-                  className="w-full px-3 sm:px-4 py-3 sm:py-2 border-2 border-[#badad5] rounded-lg bg-white placeholder-[#233d36]/60 focus:outline-none focus:ring-2 focus:ring-[#233d36]/20 focus:border-[#233d36] text-sm sm:text-base text-[#233d36] transition-all duration-300 ease-in-out hover:border-[#233d36]/40 resize-y min-h-[100px]"
+                  className={`${inputClass} resize-y min-h-[100px]`}
                 ></textarea>
               </div>
 
-              <label
-                htmlFor="consent"
-                className="group flex items-start gap-3 sm:gap-3.5 cursor-pointer select-none rounded-lg border-2 border-[#233d36]/15 bg-white/40 px-4 py-3.5 transition-all duration-300 ease-in-out hover:bg-white/80 hover:border-[#233d36]/40 hover:shadow-md focus-within:ring-2 focus-within:ring-[#233d36]/20 focus-within:border-[#233d36]"
-              >
-                {/* Hidden native checkbox */}
-                <input
-                  type="checkbox"
-                  id="consent"
-                  name="consent"
-                  checked={consentChecked}
-                  onChange={(e) => setConsentChecked(e.target.checked)}
-                  className="sr-only peer"
-                />
-
-                {/* Custom checkbox visual */}
-                <span
-                  aria-hidden="true"
-                  className={`
-                    mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center
-                    rounded border-2 transition-all duration-200
-                    ${consentChecked
-                      ? 'border-[#233d36] bg-[#233d36]'
-                      : 'border-[#233d36]/40 bg-white group-hover:border-[#233d36]/60'}
-                  `}
-                >
-                  <svg
-                    className={`h-3 w-3 text-white transition-all duration-200 ${consentChecked ? 'opacity-100 scale-100' : 'opacity-0 scale-75'}`}
-                    viewBox="0 0 12 12"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M2 6l3 3 5-5" />
-                  </svg>
-                </span>
-
-                {/* Label text */}
-                <span className="text-[13px] sm:text-sm leading-relaxed text-[#233d36]/80 font-archivo tracking-wide">
-                  {t('contact.consent')}{' '}
-                  <Link
-                    to="/privacy-policy"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-semibold text-[#233d36] underline decoration-[#233d36]/30 underline-offset-2 transition-all duration-200 hover:decoration-[#233d36]/70"
-                    onClick={(e) => e.stopPropagation()}
-                  >
-                    {t('contact.consentLink')}
-                  </Link>
-                  <span className="text-red-500 ml-0.5">*</span>
-                </span>
-              </label>
+              <ConsentCheckbox
+                id="consent"
+                checked={consentChecked}
+                onChange={setConsentChecked}
+                text={t('contact.consent')}
+                linkText={t('contact.consentLink')}
+              />
 
               <div className="text-center pt-2 sm:pt-4 sm:pb-0 pb-6">
                 <button
                   type="submit"
                   disabled={isSubmitting || !consentChecked}
-                  className="w-full sm:w-auto px-8 py-3.5 bg-[#233d36] text-[#badad5] font-semibold rounded-lg hover:bg-[#a6b6e0] hover:text-[#233d36] hover:scale-105 hover:shadow-lg transition-all duration-300 ease-in-out text-sm sm:text-base touch-manipulation disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 disabled:hover:shadow-none active:scale-95"
+                  className={submitButtonClass}
                 >
                   {isSubmitting ? (
-                    <span className="flex items-center justify-center gap-2">
-                      <svg className="animate-spin h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                      </svg>
-                      {t('contact.submitting')}
-                    </span>
+                    <SendingLabel>{t('contact.submitting')}</SendingLabel>
                   ) : (
                     t('contact.submit')
                   )}

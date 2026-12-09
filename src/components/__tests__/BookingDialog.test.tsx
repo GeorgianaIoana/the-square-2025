@@ -48,9 +48,9 @@ describe('BookingDialog', () => {
     expect(screen.getByText('Aveți vreo preferință de profesor?')).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /Vlad Ghiță/ }));
-    await user.type(screen.getByLabelText('Cum vă numiți?'), 'Test Client');
-    await user.type(screen.getByLabelText('Adresa de e-mail'), 'test@example.com');
-    await user.type(screen.getByLabelText('Numărul de telefon'), '0700 000 000');
+    await user.type(screen.getByLabelText(/Cum vă numiți/), 'Test Client');
+    await user.type(screen.getByLabelText(/Adresa de e-mail/), 'test@example.com');
+    await user.type(screen.getByLabelText(/Numărul de telefon/), '0700 000 000');
     await user.click(screen.getByRole('checkbox'));
     await user.click(screen.getByRole('button', { name: 'Trimite' }));
 
@@ -90,13 +90,13 @@ describe('BookingDialog', () => {
     await user.click(screen.getByRole('button', { name: /Grupă/ }));
     await user.click(screen.getByRole('button', { name: 'Copii' }));
     await user.click(screen.getByRole('button', { name: 'Nu am o preferință' }));
-    await user.type(screen.getByLabelText('Cum vă numiți?'), 'Ana');
-    await user.type(screen.getByLabelText('Adresa de e-mail'), 'ana@example.com');
-    await user.type(screen.getByLabelText('Numărul de telefon'), '0711111111');
+    await user.type(screen.getByLabelText(/Cum vă numiți/), 'Ana');
+    await user.type(screen.getByLabelText(/Adresa de e-mail/), 'ana@example.com');
+    await user.type(screen.getByLabelText(/Numărul de telefon/), '0711111111');
     await user.click(screen.getByRole('checkbox'));
     await user.click(screen.getByRole('button', { name: 'Trimite' }));
     expect(await screen.findByRole('alert')).toHaveTextContent('Nu am putut trimite');
-    expect(screen.getByLabelText('Cum vă numiți?')).toHaveValue('Ana');
+    expect(screen.getByLabelText(/Cum vă numiți/)).toHaveValue('Ana');
   });
 
   it('closes with Escape', async () => {
@@ -105,5 +105,37 @@ describe('BookingDialog', () => {
     open();
     await user.keyboard('{Escape}');
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+});
+
+describe('BookingPage (/programare)', () => {
+  it('shows the same form without a close button and submits it', async () => {
+    const { default: BookingPage } = await import('../../pages/BookingPage');
+    const user = userEvent.setup();
+    const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      new Response(JSON.stringify({ success: true }), { status: 200 })
+    );
+    render(
+      <MemoryRouter initialEntries={['/programare']}>
+        <LanguageProvider initialLanguage="ro">
+          <BookingPage />
+        </LanguageProvider>
+      </MemoryRouter>
+    );
+    expect(screen.getByRole('heading', { level: 1, name: 'Programează-te' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Închide' })).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Fizic' }));
+    await user.click(screen.getByRole('button', { name: /Grupă/ }));
+    await user.click(screen.getByRole('button', { name: 'Copii' }));
+    await user.click(screen.getByRole('button', { name: /Daniel Marțian/ }));
+    await user.type(screen.getByLabelText(/Cum vă numiți/), 'Pagina Test');
+    await user.type(screen.getByLabelText(/Adresa de e-mail/), 'pagina@example.com');
+    await user.type(screen.getByLabelText(/Numărul de telefon/), '0722222222');
+    await user.click(screen.getByRole('checkbox'));
+    await user.click(screen.getByRole('button', { name: 'Trimite' }));
+    expect(await screen.findByRole('button', { name: 'Înapoi la site' })).toBeInTheDocument();
+    const body = fetchMock.mock.calls[0][1]!.body as FormData;
+    expect(body.get('Cursuri pentru')).toBe('Copii');
+    expect(body.get('Profesor preferat')).toBe('NM Daniel Marțian');
   });
 });
