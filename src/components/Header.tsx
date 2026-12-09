@@ -68,8 +68,10 @@ export default function Header() {
           <Link to={localizePath("/", language)} className="flex items-center pl-2 sm:pl-10 group">
             <img
               src="/images/logo/Logo-square.svg?v=2"
+              width={160}
+              height={71}
               alt="The Square Chess Club"
-              className="w-[120px] sm:w-[160px] drop-shadow-[0_0_8px_rgba(166,182,224,0.3)] group-hover:drop-shadow-[0_0_14px_rgba(186,218,213,0.5)] transition-all duration-500 group-hover:scale-105"
+              className="w-[120px] sm:w-[160px] h-auto drop-shadow-[0_0_8px_rgba(166,182,224,0.3)] group-hover:drop-shadow-[0_0_14px_rgba(186,218,213,0.5)] transition-all duration-500 group-hover:scale-105"
               loading="eager"
               decoding="async"
             />
@@ -224,6 +226,8 @@ export default function Header() {
           <div className="flex justify-between items-center px-4 sm:px-6 py-4 border-b border-[#233d36] bg-[#001a00]">
             <img
               src="/images/logo/Logo-square.svg?v=2"
+              width={160}
+              height={71}
               alt="The Square Chess Club"
               className="w-[100px] sm:w-[120px] drop-shadow-[0_0_8px_rgba(166,182,224,0.3)]"
             />

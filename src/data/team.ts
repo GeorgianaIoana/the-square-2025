@@ -31,8 +31,9 @@ Levente este un mentor care crede cu tărie în potențialul noii generații, lu
     title: "CO-FOUNDER & CHESS TRAINER",
     description: `Cele mai importante rezultate internaționale ale ei sunt:  locul 8 la Campionatul Mondial de șah clasic din Rusia 2016, locul 4 la Mondialele școlare din Thailanda 2015 și locul 9 la Campionatul European de șah clasic în Muntenegru 2009. Elo-ul ei fide de vârf a fost 2054, la vârsta de 16 ani, iar titlul său în prezent este de WNM (maestră națională). Are 8 ani experiență de predarea șahului, iar din 2024 lucrează, de asemenea, ca Web Developer și UX/UI Designer. Georgiana a început șahul la vârsta de 6 ani, la clubul copiilor, unde sora ei participa adesea, alături de un antrenor foarte implicat în performanța copiilor. La doar 7 ani, devine campioană națională, iar copilaria ei își schimbă direcția într-o călătorie interesantă la campionatele europene și mondiale, plină de amintiri frumoase din țările străine, alături de colegi care reprezentau Romania. Șahul face parte din identitatea ei, căci a crescut pe cele 64 de pătrățele și îi este profund recunoscătoare acestui sport, care i-a șlefuit personalitatea. Astfel, la inițiativa Cristianei, dorește să îmbrățișeze Bucureștiul cu pasiunea ei și să ofere o platformă de instruire profesionistă pentru jucătorii de șah, la fel cum a beneficiat și ea ca junioară. A ocupat în fiecare an un loc pe podiumul național la șah clasic și rapid individual, însă locul 1 a fost obținut la categoriile fete sub 8 (2006, CN Predeal), fete sub 12 (2011, CN Voineasa), fete sub 18 ani (2016, CN Călimănești) și fete sub 20 ani (2018, CN Călimănești). 
  `,
-    image: "images/team/georgiana.webp",
-    avatar: "/images/team/avatars/georgiana.webp",
+    // "-v2": new photo under a new name, because /images is cached as immutable for a year.
+    image: "images/team/georgiana-v2.webp",
+    avatar: "/images/team/avatars/georgiana-v2.webp",
     audiences: ["copii"],
     formats: ["fizic", "online"],
   },
@@ -62,7 +63,7 @@ Dar dincolo de realizările ei competiționale și academice, Cristiana are un t
 
 Este pasionată de educație și dezvoltare personală, iar șahul este pentru ea un instrument excelent prin care copiii își pot dezvolta gândirea, răbdarea și încrederea în sine. Cristiana știe cum să facă lucrurile complexe din șah să pară simple și distractive, iar acest dar se reflectă în entuziasmul și progresul copiilor care învață alături de ea – într-un mediu prietenos și creativ.`,
     image: "images/team/cristiana.webp",
-    avatar: "/images/team/avatars/cristiana.webp",
+    avatar: "/images/team/avatars/cristiana-v2.webp",
     audiences: ["copii"],
     formats: ["fizic", "online"],
   },

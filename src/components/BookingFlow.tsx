@@ -137,14 +137,14 @@ export default function BookingFlow({ onClose, doneLabel, onDone }: BookingFlowP
                 <button
                   type="button"
                   onClick={back}
-                  className="inline-flex items-center gap-1.5 h-8 pl-1.5 pr-2.5 -ml-1.5 rounded-md text-[13px] font-medium text-[#233d36]/70 transition-colors duration-150 hover:text-[#233d36] hover:bg-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#233d36]/30"
+                  className="inline-flex items-center gap-1.5 h-8 pl-1.5 pr-2.5 -ml-1.5 rounded-md text-[13px] font-medium text-[#3a5149] transition-colors duration-150 hover:text-[#233d36] hover:bg-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#233d36]/30"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
                   {t("booking.back")}
                 </button>
               )}
             </div>
-            <p className="text-[13px] font-medium text-[#233d36]/60 tabular-nums whitespace-nowrap">
+            <p className="text-[13px] font-medium text-[#3a5149] tabular-nums whitespace-nowrap">
               {t("booking.stepOf").replace("{n}", String(step + 1)).replace("{total}", String(TOTAL_QUESTIONS))}
             </p>
             <div className="w-20 sm:w-24 flex justify-end">
@@ -153,7 +153,7 @@ export default function BookingFlow({ onClose, doneLabel, onDone }: BookingFlowP
                   type="button"
                   onClick={onClose}
                   aria-label={t("booking.close")}
-                  className="inline-flex items-center justify-center w-8 h-8 -mr-1.5 rounded-md text-[#233d36]/60 transition-colors duration-150 hover:text-[#233d36] hover:bg-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#233d36]/30"
+                  className="inline-flex items-center justify-center w-8 h-8 -mr-1.5 rounded-md text-[#3a5149] transition-colors duration-150 hover:text-[#233d36] hover:bg-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#233d36]/30"
                 >
                   <X className="w-4 h-4" aria-hidden="true" />
                 </button>
@@ -163,6 +163,7 @@ export default function BookingFlow({ onClose, doneLabel, onDone }: BookingFlowP
           <div
             className="mt-3 h-1 rounded-full bg-[#233d36]/10 overflow-hidden"
             role="progressbar"
+            aria-label={t("booking.stepOf").replace("{n}", String(step + 1)).replace("{total}", String(TOTAL_QUESTIONS))}
             aria-valuemin={1}
             aria-valuemax={TOTAL_QUESTIONS}
             aria-valuenow={step + 1}
@@ -180,7 +181,7 @@ export default function BookingFlow({ onClose, doneLabel, onDone }: BookingFlowP
               type="button"
               onClick={onClose}
               aria-label={t("booking.close")}
-              className="inline-flex items-center justify-center w-8 h-8 rounded-md text-[#233d36]/60 hover:text-[#233d36] hover:bg-white/50"
+              className="inline-flex items-center justify-center w-8 h-8 rounded-md text-[#3a5149] hover:text-[#233d36] hover:bg-white/50"
             >
               <X className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -233,7 +234,7 @@ export default function BookingFlow({ onClose, doneLabel, onDone }: BookingFlowP
               onClick={() => choose(setCoach, NO_PREFERENCE, 4)}
               avatar={
                 <span className="w-14 h-14 rounded-full bg-[#233d36]/[0.06] flex items-center justify-center">
-                  <UserRound className="w-6 h-6 text-[#233d36]/60" aria-hidden="true" />
+                  <UserRound className="w-6 h-6 text-[#3a5149]" aria-hidden="true" />
                 </span>
               }
             />
@@ -366,7 +367,7 @@ function Question({ title, subtitle, children }: { title: string; subtitle?: str
         <h2 id="booking-question" className="text-[22px] sm:text-[26px] leading-tight font-semibold tracking-[-0.01em]">
           {title}
         </h2>
-        {subtitle && <p className="mt-1.5 text-sm text-[#233d36]/65">{subtitle}</p>}
+        {subtitle && <p className="mt-1.5 text-sm text-[#3a5149]">{subtitle}</p>}
       </div>
       {children}
     </div>
@@ -411,7 +412,7 @@ function Option({
       </span>
       <span className="flex-1 min-w-0 pr-6">
         <span className="block text-[15px] sm:text-base font-semibold leading-6">{title}</span>
-        <span className="block mt-0.5 text-[13px] leading-5 text-[#233d36]/65">{hint}</span>
+        <span className="block mt-0.5 text-[13px] leading-5 text-[#3a5149]">{hint}</span>
       </span>
       <span
         aria-hidden="true"
@@ -497,7 +498,7 @@ function PrimaryButton({
 function Recap({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex items-baseline justify-between gap-4 px-4 py-2.5">
-      <dt className="text-[#233d36]/60 shrink-0">{label}</dt>
+      <dt className="text-[#3a5149] shrink-0">{label}</dt>
       <dd className="font-medium text-right">{value}</dd>
     </div>
   );

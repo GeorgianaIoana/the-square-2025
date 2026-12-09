@@ -9,7 +9,7 @@ import TypeWriter from "./components/TypeWriter";
 import { ChevronRight, ChevronLeft, ChevronDown, Calendar as CalendarIcon, Users, Image as ImageIcon, MessageSquareQuote } from "lucide-react";
 import Testimonial from "./components/Testimonial";
 import VideoSection from "./components/VideoSection";
-import { BrowserRouter, StaticRouter, Routes, Route, Link } from "react-router-dom";
+import { BrowserRouter, StaticRouter, Routes, Route, Link, useLocation } from "react-router-dom";
 import { SeoSync } from "./seo/useSeo";
 import { useLanguage } from "./contexts/LanguageContext";
 import { openBooking } from "./utils/booking";
@@ -44,6 +44,15 @@ const GALLERY_URLS = [
   "/images/banner/2.webp",
   "/images/banner/3.webp",
 ];
+
+/** While a lazy page loads: keep showing its prerendered HTML on first load, a spinner afterwards. */
+function RouteFallback({ html, initialPath, loader }: { html?: string; initialPath: string; loader: React.ReactNode }) {
+  const { pathname } = useLocation();
+  if (html && pathname === initialPath) {
+    return <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: html }} />;
+  }
+  return <>{loader}</>;
+}
 
 // Descriptive alt text (shown to screen readers and used by image search).
 const IMAGE_ALT: Record<"ro" | "en", Record<string, string>> = {
@@ -153,8 +162,10 @@ const MainContent: React.FC<MainContentProps> = ({
             <Link to={localizePath("/", language)} className="flex items-center pl-2 sm:pl-10 group">
               <img
                 src="/images/logo/Logo-square.svg?v=2"
+                width={160}
+                height={71}
                 alt="The Square Chess Club"
-                className="w-[120px] sm:w-[160px] drop-shadow-[0_0_8px_rgba(166,182,224,0.3)] group-hover:drop-shadow-[0_0_14px_rgba(186,218,213,0.5)] transition-all duration-500 group-hover:scale-105"
+                className="w-[120px] sm:w-[160px] h-auto drop-shadow-[0_0_8px_rgba(166,182,224,0.3)] group-hover:drop-shadow-[0_0_14px_rgba(186,218,213,0.5)] transition-all duration-500 group-hover:scale-105"
                 loading="eager"
                 decoding="async"
               />
@@ -319,6 +330,8 @@ const MainContent: React.FC<MainContentProps> = ({
             <div className="flex justify-between items-center px-4 sm:px-6 py-4 border-b border-[#233d36] bg-[#001a00]">
               <img
                 src="/images/logo/Logo-square.svg?v=2"
+                width={160}
+                height={71}
                 alt="The Square Chess Club"
                 className="w-[100px] sm:w-[120px] drop-shadow-[0_0_8px_rgba(166,182,224,0.3)]"
               />
@@ -933,9 +946,12 @@ const MainContent: React.FC<MainContentProps> = ({
 interface AppProps {
   /** Set only during build-time prerendering (src/entry-server.tsx). */
   ssrLocation?: string;
+  /** Prerendered HTML of the first page, used as the loading fallback for that page only. */
+  initialHtml?: string;
 }
 
-function App({ ssrLocation }: AppProps = {}) {
+function App({ ssrLocation, initialHtml }: AppProps = {}) {
+  const initialPath = useRef(typeof window !== "undefined" ? window.location.pathname : "");
   const { t } = useLanguage();
   // Header is never in the "scrolled" state (the scroll listener was removed).
   const isScrolled = false;
@@ -1055,7 +1071,7 @@ function App({ ssrLocation }: AppProps = {}) {
       <SeoSync />
       <BookingDialog />
       <SnowEffect />
-      <Suspense fallback={<PageLoader />}>
+      <Suspense fallback={<RouteFallback html={initialHtml} initialPath={initialPath.current} loader={<PageLoader />} />}>
         <Routes>
           <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
           <Route path="/cookie-policy" element={<CookiePolicyPage />} />

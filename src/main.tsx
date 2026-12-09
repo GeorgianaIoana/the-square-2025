@@ -4,10 +4,15 @@ import App from './App.tsx';
 import './index.css';
 import { LanguageProvider } from './contexts/LanguageContext';
 
-createRoot(document.getElementById('root')!).render(
+const container = document.getElementById('root')!;
+// The prerendered page HTML, shown while a lazily loaded page chunk downloads
+// (otherwise React would briefly swap it for a spinner and the layout would jump).
+const initialHtml = container.innerHTML.trim() || undefined;
+
+createRoot(container).render(
   <StrictMode>
     <LanguageProvider>
-      <App />
+      <App initialHtml={initialHtml} />
     </LanguageProvider>
   </StrictMode>
 );
