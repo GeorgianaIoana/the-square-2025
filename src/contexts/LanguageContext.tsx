@@ -80,8 +80,8 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children, in
       // Banner
       'banner.eyebrow': 'Club de șah în București · Cursuri pentru copii și adulți',
       'video.eyebrow': 'Video',
-      'video.title': 'Cum este la un Campionat Național de Șah pe Echipe',
-      'video.play': 'Pornește videoclipul: Cum este la un Campionat Național de Șah pe Echipe',
+      'video.title': 'Cum a fost la Campionatul Național de Șah pe Echipe',
+      'video.play': 'Pornește videoclipul: Cum a fost la Campionatul Național de Șah pe Echipe',
       'video.thumbnailAlt': 'Jucătoare ACS THE SQUARE mutând o piesă la Campionatul Național de Șah pe Echipe',
       'video.consentNote': 'Videoclipul se încarcă de pe YouTube doar când apeși Play.',
       'video.watchOnYoutube': 'Vezi pe YouTube',
@@ -273,8 +273,8 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children, in
       // Banner
       'banner.eyebrow': 'Chess club in Bucharest · Classes for kids & adults',
       'video.eyebrow': 'Video',
-      'video.title': 'What a National Team Chess Championship Is Like',
-      'video.play': 'Play video: What a National Team Chess Championship Is Like',
+      'video.title': 'How It Went at the National Team Chess Championship',
+      'video.play': 'Play video: How It Went at the National Team Chess Championship',
       'video.thumbnailAlt': 'ACS THE SQUARE player making a move at the National Team Chess Championship',
       'video.consentNote': 'The video loads from YouTube only when you press play.',
       'video.watchOnYoutube': 'Watch on YouTube',
