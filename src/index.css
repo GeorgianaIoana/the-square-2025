@@ -177,3 +177,11 @@ canvas {
 .cg-wrap .cg-board square.premove-dest {
   background-color: #1a2a1a !important;
 }
+
+/* CookieYes banner: its default blue (#1578F7) fails WCAG contrast with white text
+   (PageSpeed accessibility audit). Darker blue = 6:1. Inline styles need !important. */
+.cky-btn-accept,
+.cky-btn-reject {
+  background-color: #0b5fcc !important;
+  border-color: #0b5fcc !important;
+}
