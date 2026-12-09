@@ -26,8 +26,8 @@ const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 
 // Static data moved outside component to prevent recreation
 const GALLERY_URLS = [
-  "/images/club/antrenoare-the-square.webp",
   "/images/gallery/premiere-copii.webp",
+  "/images/club/antrenoare-the-square.webp",
   "/images/gallery/turneu-sala-1.webp",
   "/images/gallery/jucatori-concentrati.webp",
   "/images/gallery/simultan.webp",
