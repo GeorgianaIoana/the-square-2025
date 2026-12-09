@@ -46,17 +46,18 @@ const Calendar = () => {
     days.push(i);
   }
 
-  const previousMonth = () => {
-    setCurrentDate(
-      new Date(currentDate.getFullYear(), currentDate.getMonth() - 1)
-    );
+  // Changing the month also moves the schedule on the right: today when we're back
+  // on the current month, otherwise the 1st of the month being shown.
+  const goToMonth = (offset: number) => {
+    const month = new Date(currentDate.getFullYear(), currentDate.getMonth() + offset);
+    const today = new Date();
+    const isCurrentMonth =
+      month.getMonth() === today.getMonth() && month.getFullYear() === today.getFullYear();
+    setCurrentDate(month);
+    setSelectedDate(isCurrentMonth ? today : month);
   };
-
-  const nextMonth = () => {
-    setCurrentDate(
-      new Date(currentDate.getFullYear(), currentDate.getMonth() + 1)
-    );
-  };
+  const previousMonth = () => goToMonth(-1);
+  const nextMonth = () => goToMonth(1);
 
   const isToday = (day: number) => {
     const today = new Date();

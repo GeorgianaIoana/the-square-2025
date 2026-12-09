@@ -31,6 +31,7 @@ const Team = ({
   };
 
   const currentMember = teamMembers[currentSlide];
+  const bio = language === "en" ? currentMember.descriptionEn ?? currentMember.description : currentMember.description;
 
   return (
     <section
@@ -64,15 +65,14 @@ const Team = ({
                 {currentMember.name}
               </h2>
               <p className="text-xs sm:text-[15px] sm:py-[10px] font-bold uppercase tracking-wider text-[#a6b6e0] mb-4 font-archivo tracking-[0.1em] text-center lg:text-left">
-                {currentMember.title}
+                {language === "en" ? currentMember.titleEn ?? currentMember.title : currentMember.title}
               </p>
               <div className="text-[#a6b6e0] mb-4 leading-relaxed text-sm sm:text-base font-archivo tracking-[0.1em] text-center lg:text-left">
                 {expandedDescriptions[currentMember.name]
-                  ? currentMember.description
-                  : currentMember.description.slice(0, 650) +
-                    (currentMember.description.length > 650 ? "..." : "")}
+                  ? bio
+                  : bio.slice(0, 650) + (bio.length > 650 ? "..." : "")}
               </div>
-              {currentMember.description.length > 650 && (
+              {bio.length > 650 && (
                 <div className="flex justify-center lg:justify-start pb-5 sm:pb-0">
                   <button
                     onClick={() => toggleDescription(currentMember.name)}

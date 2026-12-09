@@ -173,7 +173,7 @@ const Footer: React.FC = () => {
           </a>
         </div>
         <p className="text-[#a6b6e0] tracking-[0.1em] font-archivo text-xs hover:text-[#badad5] mt-10 text-center sm:text-sm/6">
-          {t('footer.copyright')}
+          {t('footer.copyright').replace('{year}', String(new Date().getFullYear()))}
         </p>
       </div>
     </footer>

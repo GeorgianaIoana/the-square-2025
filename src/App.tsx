@@ -16,6 +16,7 @@ import { openBooking } from "./utils/booking";
 import BookingDialog from "./components/BookingDialog";
 import SnowEffect from "./components/SnowEffect";
 import { localizePath } from "./seo/paths";
+import { useTapDropdown } from "./hooks/useTapDropdown";
 
 // Lazy load pages for better performance
 const PrivacyPolicyPage = lazy(() => import("./pages/PrivacyPolicyPage"));
@@ -119,7 +120,7 @@ interface MainContentProps {
   dropdownTimeoutRef: React.MutableRefObject<ReturnType<typeof setTimeout> | null>;
   teamSlide: number;
   setTeamSlide: (n: number) => void;
-  bannerImages: Array<{ url: string; title: string; subtitle?: string; srcSet?: string }>;
+  bannerImages: Array<{ url: string; title: string; subtitle?: string; srcSet?: string; textAtBottom?: boolean; objectPosition?: string }>;
   galleryImages: string[];
   scrollToSection: (id: string) => void;
   nextGalleryImage: () => void;
@@ -149,6 +150,7 @@ const MainContent: React.FC<MainContentProps> = ({
   prevGalleryImage,
 }) => {
   const { t, language } = useLanguage();
+  const { containerRef: aboutRef, handleTriggerTap: aboutTap } = useTapDropdown(aboutDropdownOpen, setAboutDropdownOpen);
   const alt = (url: string) => IMAGE_ALT[language][url] ?? "THE SQUARE Chess Club";
 
   return (
@@ -175,6 +177,7 @@ const MainContent: React.FC<MainContentProps> = ({
             <div className="hidden lg:flex items-center gap-0.5 xl:gap-1 ml-auto font-archivo text-[#badad5] pr-0 xl:pr-4 whitespace-nowrap">
               {/* "Despre noi" dropdown */}
               <div
+                ref={aboutRef}
                 className="relative"
                 onMouseEnter={() => {
                   if (dropdownTimeoutRef.current) clearTimeout(dropdownTimeoutRef.current);
@@ -185,7 +188,7 @@ const MainContent: React.FC<MainContentProps> = ({
                 }}
               >
                 <button
-                  onClick={() => scrollToSection("about")}
+                  onClick={() => { if (!aboutTap()) scrollToSection("about"); }}
                   className={`px-2 xl:px-3 py-2 text-sm rounded-lg transition-all duration-300 font-semibold tracking-wide hover:text-[#badad5] inline-flex items-center gap-1.5 ${
                     isScrolled ? "text-white" : "text-[#a6b6e0]"
                   }`}
@@ -259,16 +262,6 @@ const MainContent: React.FC<MainContentProps> = ({
               >
                 {t('nav.blog')}
               </Link>
-              <a
-                href="https://www.openthesquare.ro/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`px-2 xl:px-3 py-2 text-sm rounded-lg transition-all duration-300 font-semibold tracking-wide hover:text-[#badad5] ${
-                  isScrolled ? "text-white" : "text-[#a6b6e0]"
-                }`}
-              >
-                {t('nav.tournament')}
-              </a>
               <Link
                 to="/sponsorizare"
                 className={`px-2 xl:px-3 py-2 text-sm rounded-lg transition-all duration-300 font-semibold tracking-wide hover:text-[#badad5] ${
@@ -423,15 +416,6 @@ const MainContent: React.FC<MainContentProps> = ({
                 >
                   {t('nav.blog')}
                 </Link>
-                <a
-                  href="https://www.openthesquare.ro/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block w-full text-left px-5 py-4 rounded-xl text-[#badad5] hover:bg-[#233d36] active:bg-[#233d36] transition-colors font-archivo text-base sm:text-lg font-medium touch-manipulation"
-                >
-                  {t('nav.tournament')}
-                </a>
                 <Link
                   to="/sponsorizare"
                   onClick={() => setMobileMenuOpen(false)}
@@ -485,16 +469,23 @@ const MainContent: React.FC<MainContentProps> = ({
                   alt={alt(image.url)}
                   width={1440}
                   height={960}
-                  className="w-full h-full object-cover brightness-50 rounded-[24px]"
+                  className={`w-full h-full object-cover rounded-[24px] ${image.textAtBottom ? "brightness-95" : "brightness-50"}`}
+                  style={image.objectPosition ? { objectPosition: image.objectPosition } : undefined}
                   loading={index === 0 ? "eager" : "lazy"}
                   fetchPriority={index === 0 ? "high" : "low"}
                   decoding="async"
                 />
 
+                {image.textAtBottom && (
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-x-0 bottom-0 h-3/5 rounded-b-[24px] bg-gradient-to-t from-[#001a00]/95 via-[#001a00]/70 to-transparent z-[25]"
+                  />
+                )}
                 <div
-                  className={`absolute inset-0 flex items-center justify-center text-center px-4 sm:px-8 z-30 transition-opacity duration-500 ${
-                    currentSlide === index ? "opacity-100" : "opacity-0"
-                  }`}
+                  className={`absolute inset-0 flex justify-center text-center px-4 sm:px-8 z-30 transition-opacity duration-500 ${
+                    image.textAtBottom ? "items-end pb-8 sm:pb-12 [text-shadow:0_2px_12px_rgba(0,26,0,0.8)]" : "items-center"
+                  } ${currentSlide === index ? "opacity-100" : "opacity-0"}`}
                 >
                   <div className="max-w-3xl">
                     {/* The page's single <h1> says what the site is; the slogans keep their look as <p>. */}
@@ -788,7 +779,7 @@ const MainContent: React.FC<MainContentProps> = ({
                 <button
                   onClick={prevGalleryImage}
                   aria-label={language === "ro" ? "Imaginea anterioară" : "Previous image"}
-                  className="text-[#a6b6e0] hover:text-[#badad5] transition-colors duration-300 z-10 sm:relative sm:-left-14"
+                  className="text-[#a6b6e0] hover:text-[#badad5] transition-colors duration-300 z-20 sm:relative sm:left-0 xl:-left-14 sm:p-2 sm:rounded-full sm:bg-[#001a00]/60 sm:backdrop-blur-sm xl:p-0 xl:bg-transparent xl:backdrop-blur-none"
                 >
                   <ChevronLeft className="w-6 h-6 sm:w-8 sm:h-8 stroke-[1.5]" />
                 </button>
@@ -796,14 +787,14 @@ const MainContent: React.FC<MainContentProps> = ({
                 <button
                   onClick={nextGalleryImage}
                   aria-label={language === "ro" ? "Imaginea următoare" : "Next image"}
-                  className="text-[#a6b6e0] hover:text-[#badad5] transition-colors duration-300 z-10 sm:relative sm:-right-14"
+                  className="text-[#a6b6e0] hover:text-[#badad5] transition-colors duration-300 z-20 sm:relative sm:right-0 xl:-right-14 sm:p-2 sm:rounded-full sm:bg-[#001a00]/60 sm:backdrop-blur-sm xl:p-0 xl:bg-transparent xl:backdrop-blur-none"
                 >
                   <ChevronRight className="w-6 h-6 sm:w-8 sm:h-8 stroke-[1.5]" />
                 </button>
               </div>
             </div>
 
-            <div className="flex flex-wrap justify-center gap-1 mt-6 max-w-sm mx-auto">
+            <div className="flex flex-wrap justify-center gap-0 sm:gap-1 mt-6 max-w-lg mx-auto">
               {galleryImages.map((_, index) => (
                 <button
                   key={index}
@@ -956,7 +947,7 @@ const MainContent: React.FC<MainContentProps> = ({
             </a>
           </div>
           <p className="text-[#a6b6e0] tracking-[0.1em] font-archivo text-xs hover:text-[#badad5] mt-10 text-center sm:text-sm/6">
-            {t('footer.copyright')}
+            {t('footer.copyright').replace('{year}', String(new Date().getFullYear()))}
           </p>
         </div>
       </footer>
@@ -1010,8 +1001,11 @@ function App({ ssrLocation, initialHtml }: AppProps = {}) {
       subtitle: t('banner.subtitle2'),
     },
     {
-      url: "/images/banner/2.webp",
+      // Georgiana & Cristiana: kept bright, with the text below their faces.
+      url: "/images/club/antrenoare-the-square.webp",
       title: t('banner.title3'),
+      textAtBottom: true,
+      objectPosition: "center 30%",
     },
   ], [t]);
 

@@ -5,6 +5,7 @@ import LanguageSwitcher from "./LanguageSwitcher";
 import { useLanguage } from "../contexts/LanguageContext";
 import { openBooking } from "../utils/booking";
 import { localizePath } from "../seo/paths";
+import { useTapDropdown } from "../hooks/useTapDropdown";
 
 export default function Header() {
   const { t, language } = useLanguage();
@@ -15,6 +16,7 @@ export default function Header() {
   const [aboutDropdownOpen, setAboutDropdownOpen] = useState(false);
   const [mobileAboutOpen, setMobileAboutOpen] = useState(false);
   const dropdownTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const { containerRef: aboutRef, handleTriggerTap: aboutTap } = useTapDropdown(aboutDropdownOpen, setAboutDropdownOpen);
 
   const isHomePage = location.pathname === "/";
 
@@ -80,6 +82,7 @@ export default function Header() {
           <div className="hidden lg:flex items-center gap-0.5 xl:gap-1 ml-auto font-archivo text-[#badad5] pr-0 xl:pr-4 whitespace-nowrap">
             {/* "Despre noi" dropdown */}
             <div
+              ref={aboutRef}
               className="relative"
               onMouseEnter={() => {
                 if (dropdownTimeoutRef.current) clearTimeout(dropdownTimeoutRef.current);
@@ -90,7 +93,7 @@ export default function Header() {
               }}
             >
               <button
-                onClick={() => scrollToSection("about")}
+                onClick={() => { if (!aboutTap()) scrollToSection("about"); }}
                 className={`px-2 xl:px-3 py-2 text-sm rounded-lg transition-all duration-300 font-semibold tracking-wide hover:text-[#badad5] inline-flex items-center gap-1.5 ${
                   isScrolled || !isHomePage ? "text-white" : "text-[#a6b6e0]"
                 }`}
@@ -154,16 +157,6 @@ export default function Header() {
             >
               {t('nav.blog')}
             </Link>
-            <a
-              href="https://www.openthesquare.ro/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`px-2 xl:px-3 py-2 text-sm rounded-lg transition-all duration-300 font-semibold tracking-wide hover:text-[#badad5] ${
-                isScrolled || !isHomePage ? "text-white" : "text-[#a6b6e0]"
-              }`}
-            >
-              {t('nav.tournament')}
-            </a>
             <Link
               to="/sponsorizare"
               className={`px-2 xl:px-3 py-2 text-sm rounded-lg transition-all duration-300 font-semibold tracking-wide hover:text-[#badad5] ${
@@ -320,15 +313,6 @@ export default function Header() {
               >
                 {t('nav.blog')}
               </Link>
-              <a
-                href="https://www.openthesquare.ro/"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setMobileMenuOpen(false)}
-                className="block w-full text-left px-5 py-4 rounded-xl text-[#badad5] hover:bg-[#233d36] active:bg-[#233d36] transition-colors font-archivo text-base sm:text-lg font-medium touch-manipulation"
-              >
-                {t('nav.tournament')}
-              </a>
               <Link
                 to="/sponsorizare"
                 onClick={() => setMobileMenuOpen(false)}
