@@ -79,6 +79,13 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children, in
       
       // Banner
       'banner.eyebrow': 'Club de șah în București · Cursuri pentru copii și adulți',
+      'video.eyebrow': 'Video',
+      'video.title': 'Cum este la un Campionat Național de Șah pe Echipe',
+      'video.description': 'Am participat în premieră cu echipa ACS THE SQUARE la Campionatul Național pe Echipe. În acest video îți arătăm cum arată un astfel de turneu din interior.',
+      'video.play': 'Pornește videoclipul: Cum este la un Campionat Național de Șah pe Echipe',
+      'video.thumbnailAlt': 'Jucătoare ACS THE SQUARE mutând o piesă la Campionatul Național de Șah pe Echipe',
+      'video.consentNote': 'Videoclipul se încarcă de pe YouTube doar când apeși Play.',
+      'video.watchOnYoutube': 'Vezi pe YouTube',
       'banner.title1': 'Antrenează-te cu profesioniști',
       'banner.subtitle1': 'Șahul este viața în miniatură. - Garry Kasparov',
       'banner.title2': 'Depășește-ți limitele',
@@ -266,6 +273,13 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children, in
 
       // Banner
       'banner.eyebrow': 'Chess club in Bucharest · Classes for kids & adults',
+      'video.eyebrow': 'Video',
+      'video.title': 'What a National Team Chess Championship Is Like',
+      'video.description': 'Our ACS THE SQUARE team took part in the National Team Championship for the first time. In this video we show you what such a tournament looks like from the inside.',
+      'video.play': 'Play video: What a National Team Chess Championship Is Like',
+      'video.thumbnailAlt': 'ACS THE SQUARE player making a move at the National Team Chess Championship',
+      'video.consentNote': 'The video loads from YouTube only when you press play.',
+      'video.watchOnYoutube': 'Watch on YouTube',
       'banner.title1': 'Train with Professional Coaches',
       'banner.subtitle1': 'Chess is life in miniature. — Garry Kasparov',
       'banner.title2': 'Exceed Your Limits',

@@ -8,6 +8,7 @@ import LanguageSwitcher from "./components/LanguageSwitcher";
 import TypeWriter from "./components/TypeWriter";
 import { ChevronRight, ChevronLeft, ChevronDown, Calendar as CalendarIcon, Users, Image as ImageIcon, MessageSquareQuote } from "lucide-react";
 import Testimonial from "./components/Testimonial";
+import VideoSection from "./components/VideoSection";
 import { BrowserRouter, StaticRouter, Routes, Route, Link } from "react-router-dom";
 import { SeoSync } from "./seo/useSeo";
 import { useLanguage } from "./contexts/LanguageContext";
@@ -558,10 +559,11 @@ const MainContent: React.FC<MainContentProps> = ({
           </div>
         </div>
       </section>
+      <VideoSection />
       <Calendar />
 
       <section className="py-10 sm:py-20 px-4 border-[#233d36] border-t-[1px] font-archivo overflow-hidden">
-        <div className="w-full relative bg-[#001a00] overflow-hidden" id="about">
+        <div className="w-full relative bg-[#001a00] overflow-hidden" id="why-chess">
           <img
             src="/images/banner/TheLight.webp"
             alt=""

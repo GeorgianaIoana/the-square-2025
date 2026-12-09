@@ -71,6 +71,11 @@ const PROCESSORS: { name: string; role: string; location: string }[] = [
   },
   {
     name: "Google Ireland Ltd. / Google LLC",
+    role: "YouTube: videoclipul de pe prima pagină se încarcă de pe youtube-nocookie.com doar dacă apăsați Play",
+    location: "UE / SUA",
+  },
+  {
+    name: "Google Ireland Ltd. / Google LLC",
     role: "Google Maps (doar dacă alegeți să afișați harta)",
     location: "UE / SUA",
   },

@@ -36,7 +36,26 @@ const NOINDEX_ROBOTS = "noindex, follow";
 
 const ORG_REF = { "@type": "Organization", name: "THE SQUARE Chess Club", url: SITE_URL };
 
+const clubVideo = (en: boolean): JsonLd => ({
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  name: en
+    ? "What a National Team Chess Championship Is Like | THE SQUARE"
+    : "Cum este la un Campionat Național de Șah pe Echipe | THE SQUARE",
+  description: en
+    ? "ACS THE SQUARE took part in the Romanian National Team Chess Championship for the first time. A look inside the tournament."
+    : "Echipa ACS THE SQUARE a participat în premieră la Campionatul Național de Șah pe Echipe. Experiența noastră din interiorul turneului.",
+  thumbnailUrl: [`${SITE_URL}/images/club/video-campionat-echipe.webp`, "https://i.ytimg.com/vi/U2gGtYwXNZ4/maxresdefault.jpg"],
+  uploadDate: "2026-11-23T13:37:41-08:00",
+  duration: "PT9M21S",
+  contentUrl: "https://www.youtube.com/watch?v=U2gGtYwXNZ4",
+  embedUrl: "https://www.youtube-nocookie.com/embed/U2gGtYwXNZ4",
+  inLanguage: "ro",
+  publisher: { "@type": "Organization", name: "THE SQUARE Chess Club", url: SITE_URL },
+});
+
 const homeJsonLd: JsonLd[] = [
+  clubVideo(false),
   {
     "@context": "https://schema.org",
     "@type": "SportsClub",
@@ -217,8 +236,9 @@ export const NOT_FOUND_SEO: SeoData = {
 };
 
 const homeJsonLdEn: JsonLd[] = [
+  clubVideo(true),
   {
-    ...homeJsonLd[0],
+    ...homeJsonLd.find((j) => j["@type"] === "SportsClub"),
     description:
       "Chess club in Bucharest (Sector 2) offering group classes and private lessons for kids and adults, at the club and online.",
   },

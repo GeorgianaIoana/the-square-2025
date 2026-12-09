@@ -174,6 +174,18 @@ export default function CookiePolicy() {
                 </a>
               </li>
               <li>
+                <strong>YouTube</strong> (videoclipul de pe prima pagină, încărcat
+                de pe youtube-nocookie.com doar după ce apăsați Play) –{" "}
+                <a
+                  href="https://policies.google.com/technologies/cookies"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline hover:text-white"
+                >
+                  politica Google
+                </a>
+              </li>
+              <li>
                 <strong>Calendly</strong> (programarea ședințelor) –{" "}
                 <a
                   href="https://calendly.com/legal/cookie-notice"
