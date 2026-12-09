@@ -303,6 +303,10 @@ const POST_SEO: Record<"ro" | "en", Record<number, { title: string; description:
       title: "Cum să înveți deschiderile la șah fără memorare oarbă",
       description: "Vlad Ghiță, Instructor FIDE, arată cum să-ți construiești un repertoriu de deschideri pe care îl înțelegi, nu doar îl memorezi. Pași concreți.",
     },
+    5: {
+      title: "Interviu Modern Dads: ce îi învață șahul pe copii",
+      description: "Georgiana Stanciu, la Modern Dads: de la ce vârstă pot începe copiii șahul, cum învață să piardă și cum îi pot sprijini părinții.",
+    },
     4: {
       title: "Redescoperirea șahului într-o lume digitală | THE SQUARE",
       description: "Cum e să revii la șah după ani de pauză, în epoca aplicațiilor și a partidelor online. O poveste personală despre întoarcerea la tablă.",
@@ -320,6 +324,10 @@ const POST_SEO: Record<"ro" | "en", Record<number, { title: string; description:
     3: {
       title: "How to Learn Chess Openings Without Blind Memorizing",
       description: "FIDE instructor Vlad Ghiță shows how to build an opening repertoire you understand instead of memorize, with concrete steps for every player.",
+    },
+    5: {
+      title: "Modern Dads interview: what chess teaches children",
+      description: "Georgiana Stanciu talks to Modern Dads about when children can start chess, how they learn to lose and how parents can support them.",
     },
     4: {
       title: "The Rediscovery of Chess in a Digital World | THE SQUARE",

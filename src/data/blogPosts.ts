@@ -14,6 +14,60 @@ export interface BlogPost {
 export const blogPosts: Record<'ro' | 'en', BlogPost[]> = {
   ro: [
   {
+    id: 5,
+    title: "Interviu Modern Dads: ce îi învață șahul pe copii",
+    excerpt: "La începutul lunii decembrie, Modern Dads a publicat un interviu cu mine despre șahul pentru copii: ce le oferă, de la ce vârstă pot începe și cum îi pot sprijini părinții. Am adunat aici, pe scurt, ideile principale.",
+    image: "images/gallery/kids.webp",
+    content: `# Interviu Modern Dads: ce îi învață șahul pe copii
+
+Pe 2 decembrie 2026, Modern Dads a publicat un interviu cu mine despre șahul pentru copii: ce le oferă, de la ce vârstă pot începe și cum îi pot sprijini părinții. Am adunat aici, pe scurt, ideile principale.
+
+## De la ce vârstă
+
+Din experiența noastră, un copil poate începe șahul de la 4 ani. Antrenorii adaptează lecțiile nivelului fiecărui copil, iar deschiderile și ideile tactice le prezentăm ca pe niște povești despre curtea regală, în care piesele devin personaje.
+
+## Ce dezvoltă șahul
+
+Șahul îl învață pe copil să se gândească înainte de a face o mutare: să își facă un plan, să se întrebe ce urmează după fiecare decizie și să caute o altă cale atunci când planul nu funcționează. De obicei, primul lucru pe care îl observăm este concentrarea. Cu timpul, copiii învață să nu mute din impuls și să rămână calmi după o greșeală, iar o partidă câștigată prin propriul efort le dă încredere.
+
+În interviu am amintit și câteva cercetări pe această temă, printre care analiza realizată de Giovanni Sala și Fernand Gobet, de la Universitatea din Liverpool, studii din Spania și din India și un program pentru adolescenți cu ADHD derulat la un spital din Madrid. Am vorbit și despre Demis Hassabis, fondatorul Google DeepMind și laureat al Premiului Nobel în 2024, care spune că șahul l-a ajutat să își dezvolte gândirea încă din copilărie.
+
+## Când pierd
+
+La început, copiii pierd des și uneori plâng. Îi ascultăm, îi lăsăm să se liniștească, apoi analizăm partida împreună. De multe ori, din partidele pierdute învață mai mult decât din cele câștigate.
+
+## Despre răbdare
+
+Răbdarea se formează în timp. Copiii au multă energie, de aceea încercăm să facem lecțiile cât mai plăcute, astfel încât să își dorească să stea la tablă și să se concentreze.
+
+## Prima lecție la club
+
+Prima întâlnire este pentru cunoaștere. Vorbim despre ce înseamnă șahul, iar antrenorul vede ce știe copilul și cum învață cel mai ușor: printr-o partidă demonstrativă, prin exerciții sau printr-o discuție. Pe baza acestei întâlniri, alcătuiește un plan personalizat pentru o lună, adică pentru următoarele 4 ședințe.
+
+## La concursuri
+
+La un concurs, copilul își notează singur mutările, își gestionează timpul pe ceas și ia singur fiecare decizie. Înainte de concursuri, antrenorii îi învață obiceiuri simple: să nu se grăbească și să rămână atenți la partidă. După fiecare partidă, jucătorii își strâng mâna; cine câștigă nu se laudă, iar cine pierde merge mai departe, la runda următoare. Concursurile aduc și prietenii noi, drumuri alături de colegii de club și sentimentul că fac parte dintr-o echipă.
+
+## Rolul părinților
+
+Faptul că un părinte nu joacă șah nu este o piedică. Mulți copii talentați au părinți care nu știu să joace, iar sprijinul moral contează mai mult. Acasă, cel mai util este ca părintele să verifice dacă cel mic a rezolvat exercițiile primite de la antrenor. Nu este important ca toate să fie corecte, ci ca le-a făcut singur. La concursuri, părintele îl încurajează, iar pregătirea sportivă rămâne în grija antrenorului.
+
+## Ce înseamnă șahul pentru mine
+
+Pentru mine, șahul este viața în miniatură. Gândirea strategică pe care mi-a format-o mă ajută astăzi în conducerea clubului și în proiectele mele. Multe dintre amintirile frumoase din copilărie sunt legate de competițiile internaționale, de antrenamente, de premii și de prietenii din lumea șahului. Prețuiesc la șah faptul că răsplătește munca în mod corect. Prin Clubul de Șah THE SQUARE ne dorim să le oferim copiilor și adulților un loc în care să își atingă obiectivele și să descopere cât de departe pot ajunge.
+
+## Interviul complet
+
+Interviul complet îl găsiți pe [Modern Dads](https://moderndads.ro/sahul-pentru-copii-beneficii-si-lectii-pentru-viata/).
+
+Dacă doriți ca cel mic să încerce șahul, prima ședință la club este gratuită și ne puteți scrie oricând.`,
+    author: "Georgiana Stanciu",
+    authorImage: "/images/team/georgiana-v2.webp",
+    date: "10 decembrie 2026",
+    category: "Presă",
+    readTime: "4 min",
+  },
+  {
     id: 4,
     title: "Redescoperirea șahului într-o lume digitală",
     excerpt: "Să redescoperi șahul după mulți ani de pauză este asemenea mersului pe bicicletă: încă stăpânești bazele, dar nu poți spune că ai cel mai lin drum. Odată cu anul 2026, am descoperit TheSquare și serile sociale de șah organizate de aceștia.",
@@ -275,6 +329,60 @@ Pentru mai multe detalii, cartea „The Rating Revolution" explorează soluții 
   },
   ],
   en: [
+  {
+    id: 5,
+    title: "Modern Dads interview: what chess teaches children",
+    excerpt: "In early December, Modern Dads published an interview with me about chess for children: what it gives them, when they can start and how parents can support them. Here are the main ideas, in short.",
+    image: "images/gallery/kids.webp",
+    content: `# Modern Dads interview: what chess teaches children
+
+On 2 December 2026, Modern Dads published an interview with me about chess for children: what it gives them, when they can start and how parents can support them. Here are the main ideas, in short.
+
+## When to start
+
+In our experience, a child can start chess at the age of 4. Our coaches adapt each lesson to the child's level, and we present openings and tactical ideas as stories about the royal court, with the pieces as characters.
+
+## What chess develops
+
+Chess teaches a child to think before making a move: to make a plan, to ask what follows each decision and to look for another way when the plan does not work. Usually, the first thing we notice is better concentration. Over time, children learn not to move on impulse and to stay calm after a mistake, and a game won through their own effort gives them confidence.
+
+In the interview I also mentioned some research on the subject, including the analysis by Giovanni Sala and Fernand Gobet of the University of Liverpool, studies from Spain and India, and a programme for teenagers with ADHD run at a hospital in Madrid. I also spoke about Demis Hassabis, founder of Google DeepMind and 2024 Nobel laureate, who says chess helped shape his thinking from childhood.
+
+## When they lose
+
+At first, children lose often and sometimes cry. We listen to them, let them calm down, and then analyse the game together. Very often, they learn more from the games they lose than from the ones they win.
+
+## About patience
+
+Patience grows over time. Children have a lot of energy, so we try to make lessons as enjoyable as possible, so that they want to sit at the board and focus.
+
+## The first lesson at the club
+
+The first meeting is for getting to know each other. We talk about what chess means, and the coach sees what the child already knows and how they learn best: through a demonstration game, exercises or a conversation. Based on this meeting, the coach puts together a personalised plan for one month, that is, the next 4 sessions.
+
+## At tournaments
+
+At a tournament, children write down their own moves, manage their time on the clock and make every decision themselves. Before tournaments, coaches teach them simple habits: not to rush and to stay focused on the game. After every game, the players shake hands; the winner does not boast, and the one who lost moves on to the next round. Tournaments also bring new friendships, trips with club-mates and the feeling of being part of a team.
+
+## The role of parents
+
+A parent who does not play chess is not at a disadvantage. Many talented children have parents who do not know how to play, and moral support matters more. At home, the most useful thing a parent can do is check that the child has done the exercises the coach gave them. It does not matter whether every answer is right, only that they did them on their own. At tournaments, the parent's role is to encourage, while sporting preparation stays with the coach.
+
+## What chess means to me
+
+For me, chess is life in miniature. The strategic thinking it gave me helps me today in running the club and in my other projects. Many of my fond childhood memories are of international competitions, training, awards and friends from the chess world. What I value most is that chess rewards effort fairly. Through THE SQUARE Chess Club, we want to give children and adults a place where they can reach their goals and discover how far they can go.
+
+## The full interview
+
+You can read the full interview (in Romanian) on [Modern Dads](https://moderndads.ro/sahul-pentru-copii-beneficii-si-lectii-pentru-viata/).
+
+If you would like your child to try chess, the first session at the club is free, and you are welcome to message us at any time.`,
+    author: "Georgiana Stanciu",
+    authorImage: "/images/team/georgiana-v2.webp",
+    date: "December 10, 2026",
+    category: "Press",
+    readTime: "4 min",
+  },
   {
     id: 4,
     title: "The Rediscovery of Chess in a Digital World",
