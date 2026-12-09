@@ -10,7 +10,7 @@ import { blogPosts } from "../data/blogPosts";
  */
 
 export const SITE_URL = "https://www.thesquarechessclub.com";
-const DEFAULT_IMAGE = `${SITE_URL}/images/banner/theSquare.jpg`;
+const DEFAULT_IMAGE = `${SITE_URL}/images/club/echipa-the-square-og.jpg`;
 
 type JsonLd = Record<string, unknown>;
 
@@ -23,6 +23,10 @@ export interface SeoData {
   robots: string;
   jsonLd: JsonLd[];
   lang: "ro" | "en";
+  /** Alt text for the share image (og:image:alt). */
+  imageAlt?: string;
+  /** Blog posts: Open Graph article metadata. */
+  article?: { publishedTime?: string; author: string };
   /** Romanian/English versions of the same page, for hreflang links. */
   alternates?: { ro: string; en: string };
 }
@@ -257,6 +261,49 @@ const breadcrumb = (items: { name: string; item: string }[]): JsonLd => ({
   itemListElement: items.map((it, idx) => ({ "@type": "ListItem", position: idx + 1, ...it })),
 });
 
+/**
+ * Hand-written search titles (≤60 chars) and descriptions (≤155 chars) for blog posts,
+ * so Google doesn't truncate them or cut the excerpt mid-word.
+ */
+const POST_SEO: Record<"ro" | "en", Record<number, { title: string; description: string }>> = {
+  ro: {
+    1: {
+      title: "The Rating Revolution: cartea lui Vlad Ghiță despre FIDE",
+      description: "O analiză a datelor FIDE 2021–2025 care arată de ce ratingul nu mai înseamnă același lucru peste tot. Cartea are o prefață de GM Levon Aronian.",
+    },
+    2: {
+      title: "Șahul și medicina sportivă: pregătirea fizică a șahistului",
+      description: "Dr. Irina Tecioiu explică de ce șahul solicită corpul ca un sport de anduranță și ce exerciții ajută: cardio, postură, ochi și respirație.",
+    },
+    3: {
+      title: "Cum să înveți deschiderile la șah fără memorare oarbă",
+      description: "Vlad Ghiță, Instructor FIDE, arată cum să-ți construiești un repertoriu de deschideri pe care îl înțelegi, nu doar îl memorezi. Pași concreți.",
+    },
+    4: {
+      title: "Redescoperirea șahului într-o lume digitală | THE SQUARE",
+      description: "Cum e să revii la șah după ani de pauză, în epoca aplicațiilor și a partidelor online. O poveste personală despre întoarcerea la tablă.",
+    },
+  },
+  en: {
+    1: {
+      title: "Why Chess Ratings Don't Mean What They Used To",
+      description: "\"The Rating Revolution\" analyses FIDE data from 2021–2025 and shows why a rating no longer means the same everywhere. Foreword by GM Levon Aronian.",
+    },
+    2: {
+      title: "Chess and Sports Medicine: Physical Training for Chess",
+      description: "Dr. Irina Tecioiu explains why chess strains the body like an endurance sport and which exercises help: cardio, posture, eye focus and breathing.",
+    },
+    3: {
+      title: "How to Learn Chess Openings Without Blind Memorizing",
+      description: "FIDE instructor Vlad Ghiță shows how to build an opening repertoire you understand instead of memorize, with concrete steps for every player.",
+    },
+    4: {
+      title: "The Rediscovery of Chess in a Digital World | THE SQUARE",
+      description: "What it is like to return to chess after years away, in the age of apps and online games. A personal story about coming back to the board.",
+    },
+  },
+};
+
 export function getSeo(pathname: string): SeoData {
   const full = pathname.replace(/\/+$/, "") || "/";
   const en = isEnglishPath(full);
@@ -272,6 +319,7 @@ export function getSeo(pathname: string): SeoData {
     robots: INDEX_ROBOTS,
     jsonLd: [] as JsonLd[],
     lang,
+    imageAlt: en ? "THE SQUARE chess club team in Bucharest" : "Echipa clubului de șah THE SQUARE din București",
     canonical: self,
     alternates: { ro: roUrl, en: enUrl },
   };
@@ -283,14 +331,14 @@ export function getSeo(pathname: string): SeoData {
     return en
       ? {
           ...base,
-          title: "THE SQUARE - Chess Classes in Bucharest | Chess Club for Kids & Adults",
+          title: "Chess Classes in Bucharest for Kids & Adults | THE SQUARE",
           description:
             "Chess club in Bucharest, Sector 2: kids groups (260 RON/month), adult groups (380 RON/month) and private lessons, at the club or online. First session free.",
           jsonLd: homeJsonLdEn,
         }
       : {
           ...base,
-          title: "THE SQUARE - Cursuri de Șah București | Club Șah Copii și Adulți",
+          title: "Cursuri de Șah București pentru Copii și Adulți | THE SQUARE",
           description:
             "Club de șah în București, Sector 2: grupe pentru copii (260 lei/lună) și adulți (380 lei/lună), lecții individuale, la club sau online. Prima ședință gratuită.",
           jsonLd: homeJsonLd,
@@ -301,8 +349,8 @@ export function getSeo(pathname: string): SeoData {
     return {
       ...base,
       title: en
-        ? "Chess Blog - Articles, Strategies & Tips | THE SQUARE Bucharest"
-        : "Blog Șah - Articole, Strategii și Sfaturi | THE SQUARE București",
+        ? "Chess Blog: Strategies & Tips | THE SQUARE Bucharest"
+        : "Blog de Șah: Strategii și Sfaturi | THE SQUARE București",
       description: en
         ? "Chess articles, game strategies and tips for beginners and advanced players, written by THE SQUARE Bucharest coaches."
         : "Articole despre șah, strategii de joc și sfaturi pentru începători și avansați, scrise de antrenorii THE SQUARE București.",
@@ -331,14 +379,19 @@ export function getSeo(pathname: string): SeoData {
     const post = posts.find((p) => p.id === Number(blogMatch[1]));
     if (!post) return NOT_FOUND_SEO;
     const url = `${blogUrl}/${post.id}`;
-    const description = post.excerpt.length > 160 ? `${post.excerpt.slice(0, 157).trimEnd()}...` : post.excerpt;
+    const custom = POST_SEO[lang][post.id];
+    const description =
+      custom?.description ??
+      (post.excerpt.length > 155 ? `${post.excerpt.slice(0, 152).replace(/\s+\S*$/, "")}…` : post.excerpt);
     return {
       ...base,
       // Keep titles short enough not to be cut off in search results.
-      title: post.title.length > 45 ? post.title : `${post.title} | THE SQUARE Blog`,
+      title: custom?.title ?? (post.title.length > 45 ? post.title : `${post.title} | THE SQUARE Blog`),
       description,
       image: absImage(post.image),
+      imageAlt: post.title,
       ogType: "article",
+      article: { publishedTime: withTime(en ? enToIsoDate(post.date) : toIsoDate(post.date)), author: post.author },
       jsonLd: [
         {
           "@context": "https://schema.org",
@@ -427,7 +480,11 @@ export function renderHeadTags(seo: SeoData): string {
     `<meta property="og:title" content="${esc(seo.title)}" />`,
     `<meta property="og:description" content="${esc(seo.description)}" />`,
     `<meta property="og:image" content="${seo.image}" />`,
+    ...(seo.imageAlt ? [`<meta property="og:image:alt" content="${esc(seo.imageAlt)}" />`] : []),
+    ...(seo.article?.publishedTime ? [`<meta property="article:published_time" content="${seo.article.publishedTime}" />`] : []),
+    ...(seo.article ? [`<meta property="article:author" content="${esc(seo.article.author)}" />`] : []),
     `<meta property="og:locale" content="${seo.lang === "en" ? "en_US" : "ro_RO"}" />`,
+    ...(seo.alternates ? [`<meta property="og:locale:alternate" content="${seo.lang === "en" ? "ro_RO" : "en_US"}" />`] : []),
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${esc(seo.title)}" />`,
     `<meta name="twitter:description" content="${esc(seo.description)}" />`,

@@ -177,7 +177,7 @@ Oboseala oculară este una dintre principalele cauze ale pierderii concentrării
     excerpt: "O analiză a datelor FIDE din 2021-2025 dezvăluie o fragmentare profund încorporată în sistemul de rating. Un 1900 din Hanoi are o forță competitivă pe care un 1900 din Viena nu o are. Același număr, abilități diferite.",
     image: "images/blog/rating-revolution-cover.webp",
     content: `# Vlad a scris o carte despre ratingul în șah!
-### The Rating Revolution
+## The Rating Revolution
 
 **De Vlad Ghiță, Instructor FIDE**
 
@@ -434,7 +434,7 @@ Performance chess requires holistic preparation that includes both mental and ph
     excerpt: "An analysis of FIDE rating data from 2021-2025 reveals a deeply embedded fragmentation in the rating system. A 1900 in Hanoi carries competitive strength a 1900 in Vienna does not. Same number, different skill.",
     image: "images/blog/rating-revolution-cover.webp",
     content: `# Why Chess Ratings Don't Mean What They Used To
-### The Rating Revolution
+## The Rating Revolution
 
 **By Vlad Ghiță, FIDE Instructor**
 

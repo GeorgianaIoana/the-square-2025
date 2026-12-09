@@ -61,9 +61,9 @@ const ThankYouPage = () => {
           </p>
 
           <div className="bg-white/60 rounded-xl p-6 mb-8">
-            <h3 className="text-xl font-semibold text-[#233d36] font-archivo tracking-[0.1em] mb-4">
+            <h2 className="text-xl font-semibold text-[#233d36] font-archivo tracking-[0.1em] mb-4">
               {t('thankYou.contactDirectly')}
-            </h3>
+            </h2>
             <div className="space-y-3 text-[#233d36]">
               <div className="flex items-center justify-center">
                 <Mail className="w-5 h-5 mr-3" />
@@ -87,9 +87,9 @@ const ThankYouPage = () => {
           </div>
 
           <div className="bg-[#233d36] rounded-xl p-6 mb-8">
-            <h4 className="text-lg font-semibold text-[#badad5] font-archivo tracking-[0.1em] mb-2">
+            <h3 className="text-lg font-semibold text-[#badad5] font-archivo tracking-[0.1em] mb-2">
               {t('thankYou.whatNext')}
-            </h4>
+            </h3>
             <p className="text-[#badad5] font-archivo tracking-[0.05em] text-sm leading-relaxed">
               {t('thankYou.whatNextDescription')}
             </p>

@@ -25,6 +25,7 @@ const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 
 // Static data moved outside component to prevent recreation
 const GALLERY_URLS = [
+  "/images/club/antrenoare-the-square.webp",
   "/images/gallery/kids.webp",
   "/images/gallery/happy-people.webp",
   "/images/gallery/chess-camp-calin.webp",
@@ -36,6 +37,10 @@ const GALLERY_URLS = [
 // Descriptive alt text (shown to screen readers and used by image search).
 const IMAGE_ALT: Record<"ro" | "en", Record<string, string>> = {
   ro: {
+    "/images/club/echipa-the-square.webp": "Echipa clubului de șah THE SQUARE, antrenori și sportivi, în tricourile clubului",
+    "/images/club/meci-echipe-the-square.webp": "Echipele ACS THE SQUARE 1 și 2 dând mâna înaintea unui meci la un turneu pe echipe",
+    "/images/club/antrenoare-the-square.webp": "Două antrenoare THE SQUARE în tricourile clubului",
+    "/images/club/copil-turneu-the-square.webp": "Copil de la THE SQUARE concentrat la tabla de șah într-un turneu",
     "/images/banner/theSquare.webp": "Jucători de șah în timpul unei partide la clubul THE SQUARE din București",
     "/images/banner/1.webp": "Jucătoare de șah sprijinită lângă piesele negre de pe tablă",
     "/images/banner/2.webp": "Tablă de șah cu piese negre în atmosfera clubului THE SQUARE",
@@ -46,6 +51,10 @@ const IMAGE_ALT: Record<"ro" | "en", Record<string, string>> = {
     "/images/gallery/chess-camp-vlad.webp": "Lecție de șah cu tabla proiectată pe ecran, la tabăra THE SQUARE",
   },
   en: {
+    "/images/club/echipa-the-square.webp": "THE SQUARE chess club team, coaches and players, in club T-shirts",
+    "/images/club/meci-echipe-the-square.webp": "ACS THE SQUARE 1 and 2 shaking hands before a match at a team chess tournament",
+    "/images/club/antrenoare-the-square.webp": "Two THE SQUARE coaches in club polo shirts",
+    "/images/club/copil-turneu-the-square.webp": "Young THE SQUARE player focused at the chessboard during a tournament",
     "/images/banner/theSquare.webp": "Chess players during a game at THE SQUARE club in Bucharest",
     "/images/banner/1.webp": "Chess player resting next to the black pieces on the board",
     "/images/banner/2.webp": "Chessboard with black pieces in THE SQUARE club atmosphere",
@@ -419,7 +428,7 @@ const MainContent: React.FC<MainContentProps> = ({
                   src={image.url}
                   alt={alt(image.url)}
                   width={1600}
-                  height={1067}
+                  height={1066}
                   className="w-full h-full object-cover brightness-50 rounded-[24px]"
                   loading={index === 0 ? "eager" : "lazy"}
                   fetchPriority={index === 0 ? "high" : "low"}
@@ -432,16 +441,15 @@ const MainContent: React.FC<MainContentProps> = ({
                   }`}
                 >
                   <div className="max-w-3xl">
-                    {/* Only the first slide is the page's single <h1>; the others reuse its look. */}
-                    {index === 0 ? (
-                      <h1 className="text-2xl sm:text-4xl md:text-5xl font-semibold mb-4 tracking-wide text-[#a6b6e0] leading-snug font-archivo">
-                        {image.title}
+                    {/* The page's single <h1> says what the site is; the slogans keep their look as <p>. */}
+                    {index === 0 && (
+                      <h1 className="text-xs sm:text-sm uppercase tracking-[0.2em] text-[#badad5] font-semibold font-archivo mb-3">
+                        {t('banner.eyebrow')}
                       </h1>
-                    ) : (
-                      <p className="text-2xl sm:text-4xl md:text-5xl font-semibold mb-4 tracking-wide text-[#a6b6e0] leading-snug font-archivo">
-                        {image.title}
-                      </p>
                     )}
+                    <p className="text-2xl sm:text-4xl md:text-5xl font-semibold mb-4 tracking-wide text-[#a6b6e0] leading-snug font-archivo">
+                      {image.title}
+                    </p>
                     <p className="text-base sm:text-lg md:text-xl mb-6 tracking-wide text-[#a6b6e0] font-archivo">
                       {image.subtitle}
                     </p>
@@ -486,10 +494,8 @@ const MainContent: React.FC<MainContentProps> = ({
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 px-2 sm:px-0 mt-12 sm:mt-[75px] items-center">
               <div className="order-2 lg:order-1 lg:col-span-7 w-full">
                 <div className="relative w-full max-w-[680px] mx-auto lg:mx-0 text-center lg:text-left px-2 sm:px-0">
-                  <span className="font-archivo text-[#a6b6e0] text-[24px] sm:text-[35px] font-medium tracking-[0.1em] leading-[125%]">
-                    {t('about.title')}
-                  </span>
-                  <h2 className="font-archivo text-[#a6b6e0] text-[28px] sm:text-[45px] font-medium tracking-[0.1em] mt-2 mb-6 sm:mb-10 leading-[125%] min-h-[1.5em]">
+                  <h2 className="font-archivo text-[#a6b6e0] text-[28px] sm:text-[45px] font-medium tracking-[0.1em] mb-6 sm:mb-10 leading-[125%] min-h-[1.5em]">
+                    <span className="block text-[24px] sm:text-[35px] mb-2">{t('about.title')}</span>
                     <TypeWriter
                       texts={[t('about.subtitle')]}
                       speed={50}
@@ -516,8 +522,8 @@ const MainContent: React.FC<MainContentProps> = ({
                   style={{ aspectRatio: "4 / 4.4" }}
                 >
                   <img
-                    src="/images/banner/theSquare.webp"
-                    alt="Interior THE SQUARE"
+                    src="/images/club/meci-echipe-the-square.webp"
+                    alt={alt("/images/club/meci-echipe-the-square.webp")}
                     className="absolute inset-0 w-full h-full object-cover"
                     loading="lazy"
                     decoding="async"
@@ -583,8 +589,8 @@ const MainContent: React.FC<MainContentProps> = ({
                   style={{ aspectRatio: "4 / 4.4" }}
                 >
                   <img
-                    src="/images/banner/chess-board.webp"
-                    alt="Tabla de șah la THE SQUARE"
+                    src="/images/club/copil-turneu-the-square.webp"
+                    alt={alt("/images/club/copil-turneu-the-square.webp")}
                     className="absolute inset-0 w-full h-full object-cover"
                     loading="lazy"
                     decoding="async"
@@ -928,7 +934,7 @@ function App({ ssrLocation }: AppProps = {}) {
   // Memoize banner images to prevent recreation on every render
   const bannerImages = useMemo(() => [
     {
-      url: "/images/banner/theSquare.webp",
+      url: "/images/club/echipa-the-square.webp",
       title: t('banner.title1'),
       subtitle: t('banner.subtitle1'),
     },

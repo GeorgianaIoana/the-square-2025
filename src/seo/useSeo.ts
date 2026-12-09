@@ -25,6 +25,7 @@ export function applySeo(seo: SeoData) {
   setMeta('meta[property="og:title"]', "property", "og:title", seo.title);
   setMeta('meta[property="og:description"]', "property", "og:description", seo.description);
   setMeta('meta[property="og:image"]', "property", "og:image", seo.image);
+  setMeta('meta[property="og:image:alt"]', "property", "og:image:alt", seo.imageAlt ?? seo.title);
   setMeta('meta[name="twitter:title"]', "name", "twitter:title", seo.title);
   setMeta('meta[name="twitter:description"]', "name", "twitter:description", seo.description);
   setMeta('meta[name="twitter:image"]', "name", "twitter:image", seo.image);

@@ -3,7 +3,7 @@ import CalendlyButton from "./CalendlyButton";
 import { useLanguage } from "../contexts/LanguageContext";
 
 const Calendar = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [currentDate, setCurrentDate] = useState(new Date());
   const [selectedDate, setSelectedDate] = useState(new Date());
 
@@ -340,16 +340,16 @@ const Calendar = () => {
       <div className="sm:container mx-auto">
         <div className="grid grid-cols-12 gap-6 px-4 sm:px-0 mt-[90px] mb-[90px] sm:mt-[75px] sm:mb-[75px]">
           <div className="col-span-12 lg:col-span-4 flex flex-col items-start lg:items-center relative mb-10 lg:mb-0 order-first lg:order-last">
-            <h2 className="px-4 max-w-[270px] sm:max-w-[500px] sm:px-0 text-2xl font-semibold text-[#a6b6e0] mb-6 sm:mb-10 font-archivo">
+            <h3 className="px-4 max-w-[270px] sm:max-w-[500px] sm:px-0 text-2xl font-semibold text-[#a6b6e0] mb-6 sm:mb-10 font-archivo">
               {t('calendar.scheduleFor')}{" "}
               <time dateTime={selectedDate.toISOString()}>
-                {selectedDate.toLocaleDateString("en-US", {
+                {selectedDate.toLocaleDateString(language === "ro" ? "ro-RO" : "en-US", {
                   month: "long",
                   day: "numeric",
                   year: "numeric",
                 })}
               </time>
-            </h2>
+            </h3>
             <div className="w-full">
               {renderEventsForDay(selectedDate.getDate())}
             </div>
@@ -362,9 +362,9 @@ const Calendar = () => {
 
           <div className="col-span-12 lg:col-span-8 flex flex-col items-start relative lg:pl-6">
             <div className="flex items-center justify-between mb-8">
-              <h2 className="text-2xl font-semibold text-[#a6b6e0] font-archivo tracking-wide">
+              <h3 className="text-2xl font-semibold text-[#a6b6e0] font-archivo tracking-wide">
                 {monthNames[currentDate.getMonth()]} {currentDate.getFullYear()}
-              </h2>
+              </h3>
               <div className="flex space-x-2">
                 <button
                   type="button"

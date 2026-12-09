@@ -78,6 +78,7 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children, in
       'nav.schedule': 'Programează-te',
       
       // Banner
+      'banner.eyebrow': 'Club de șah în București · Cursuri pentru copii și adulți',
       'banner.title1': 'Antrenează-te cu profesioniști',
       'banner.subtitle1': 'Șahul este viața în miniatură. - Garry Kasparov',
       'banner.title2': 'Depășește-ți limitele',
@@ -264,6 +265,7 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children, in
       'nav.schedule': 'Book Now',
 
       // Banner
+      'banner.eyebrow': 'Chess club in Bucharest · Classes for kids & adults',
       'banner.title1': 'Train with Professional Coaches',
       'banner.subtitle1': 'Chess is life in miniature. — Garry Kasparov',
       'banner.title2': 'Exceed Your Limits',
