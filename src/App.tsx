@@ -771,7 +771,7 @@ const MainContent: React.FC<MainContentProps> = ({
               </div>
             </div>
 
-            <div className="flex justify-center mt-6 space-x-2">
+            <div className="flex flex-wrap justify-center gap-1 mt-6 max-w-sm mx-auto">
               {galleryImages.map((_, index) => (
                 <button
                   key={index}
