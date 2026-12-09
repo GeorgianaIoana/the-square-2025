@@ -241,7 +241,7 @@ export default function BlogPostPage() {
         formatted.push(
           <h3
             key={`h3-${index}`}
-            className={interview ? "text-lg sm:text-xl font-semibold leading-snug text-[#badad5] font-archivo mb-3 mt-10 first:mt-0" : "text-xl sm:text-2xl font-bold text-[#badad5] font-archivo mb-5 mt-12"}
+            className={interview ? "text-lg sm:text-xl font-semibold leading-snug text-white font-archivo mb-3 mt-10 first:mt-0" : "text-xl sm:text-2xl font-bold text-[#badad5] font-archivo mb-5 mt-12"}
           >
             {trimmedLine.replace(/^### /, "")}
           </h3>
