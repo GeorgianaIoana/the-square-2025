@@ -84,7 +84,7 @@ interface MainContentProps {
   dropdownTimeoutRef: React.MutableRefObject<ReturnType<typeof setTimeout> | null>;
   teamSlide: number;
   setTeamSlide: (n: number) => void;
-  bannerImages: Array<{ url: string; title: string; subtitle?: string }>;
+  bannerImages: Array<{ url: string; title: string; subtitle?: string; srcSet?: string }>;
   galleryImages: string[];
   scrollToSection: (id: string) => void;
   nextGalleryImage: () => void;
@@ -426,9 +426,11 @@ const MainContent: React.FC<MainContentProps> = ({
               >
                 <img
                   src={image.url}
+                  srcSet={image.srcSet}
+                  sizes={image.srcSet ? "(max-width: 1100px) 100vw, 1100px" : undefined}
                   alt={alt(image.url)}
-                  width={1600}
-                  height={1066}
+                  width={1440}
+                  height={960}
                   className="w-full h-full object-cover brightness-50 rounded-[24px]"
                   loading={index === 0 ? "eager" : "lazy"}
                   fetchPriority={index === 0 ? "high" : "low"}
@@ -935,6 +937,8 @@ function App({ ssrLocation }: AppProps = {}) {
   const bannerImages = useMemo(() => [
     {
       url: "/images/club/echipa-the-square.webp",
+      // Phones download the 800px version (48 KB) instead of 1440px (148 KB): faster first paint.
+      srcSet: "/images/club/echipa-the-square-800.webp 800w, /images/club/echipa-the-square.webp 1440w",
       title: t('banner.title1'),
       subtitle: t('banner.subtitle1'),
     },
