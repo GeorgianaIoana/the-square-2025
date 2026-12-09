@@ -245,6 +245,7 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children, in
       
       // Blog
       'blog.readArticle': 'Citește articolul',
+      'blog.readMore': 'Citește mai mult',
       'blog.backToBlog': 'Înapoi la toate articolele',
       'blog.backToBlogShort': 'Înapoi la blog',
       'blog.newsletter.title': 'Abonează-te la newsletter',
@@ -485,6 +486,7 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children, in
 
       // Blog
       'blog.readArticle': 'Read Article',
+      'blog.readMore': 'Read more',
       'blog.backToBlog': 'Back to All Articles',
       'blog.backToBlogShort': 'Back to Blog',
       'blog.newsletter.title': 'Subscribe to Our Newsletter',

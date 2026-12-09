@@ -14,6 +14,7 @@ export default function BlogPostPage() {
   const { id } = useParams<{ id: string }>();
   const [copied, setCopied] = useState(false);
   const [showShareMenu, setShowShareMenu] = useState(false);
+  const [expanded, setExpanded] = useState(false);
   const currentBlogPosts = blogPosts[language] || blogPosts.ro;
   const post = currentBlogPosts.find((p) => p.id === parseInt(id || "0"));
 
@@ -110,9 +111,11 @@ export default function BlogPostPage() {
     return result.length > 0 ? result : [text];
   };
 
-  const formatContent = (content: string) => {
+  const formatContent = (content: string, interview = false) => {
     const lines = content.split("\n");
     const formatted: JSX.Element[] = [];
+    // Index in `formatted` where the "<!-- more -->" marker sits (interview posts).
+    let moreAt: number | undefined;
     let currentParagraph: string[] = [];
     let listItems: string[] = [];
     let bulletItems: string[] = [];
@@ -122,7 +125,10 @@ export default function BlogPostPage() {
     const flushParagraph = (index: number | string) => {
       if (currentParagraph.length > 0) {
         formatted.push(
-          <p key={`p-${index}`} className="mb-8 text-[#c5d8d5] font-archivo leading-[1.9] text-lg">
+          <p
+            key={`p-${index}`}
+            className={interview ? "mb-5 text-[#c5d8d5] font-archivo leading-[1.8] text-base sm:text-[17px]" : "mb-8 text-[#c5d8d5] font-archivo leading-[1.9] text-lg"}
+          >
             {processInlineMarkdown(currentParagraph.join(" "))}
           </p>
         );
@@ -168,6 +174,15 @@ export default function BlogPostPage() {
 
     lines.forEach((line, index) => {
       const trimmedLine = line.trim();
+
+      // "Read more" marker
+      if (trimmedLine === "<!-- more -->") {
+        flushParagraph(index);
+        flushList(index);
+        flushBulletList(index);
+        moreAt = formatted.length;
+        return;
+      }
 
       // Handle markdown images ![alt](src)
       const imageMatch = trimmedLine.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
@@ -224,7 +239,10 @@ export default function BlogPostPage() {
         flushList(index);
         flushBulletList(index);
         formatted.push(
-          <h3 key={`h3-${index}`} className="text-xl sm:text-2xl font-bold text-[#badad5] font-archivo mb-5 mt-12">
+          <h3
+            key={`h3-${index}`}
+            className={interview ? "text-lg sm:text-xl font-semibold leading-snug text-[#badad5] font-archivo mb-3 mt-10 first:mt-0" : "text-xl sm:text-2xl font-bold text-[#badad5] font-archivo mb-5 mt-12"}
+          >
             {trimmedLine.replace(/^### /, "")}
           </h3>
         );
@@ -302,7 +320,30 @@ export default function BlogPostPage() {
     flushList("final");
     flushBulletList("final");
 
-    return formatted;
+    return { formatted, moreAt };
+  };
+
+  const renderContent = (content: string, interview: boolean) => {
+    const { formatted, moreAt } = formatContent(content, interview);
+    if (moreAt === undefined) return formatted;
+    // The rest stays in the HTML (prerendered for search engines), only hidden until opened.
+    return (
+      <>
+        {formatted.slice(0, moreAt)}
+        <div className={expanded ? "" : "hidden"}>{formatted.slice(moreAt)}</div>
+        {!expanded && (
+          <div className="mt-2 mb-6">
+            <button
+              type="button"
+              onClick={() => setExpanded(true)}
+              className="inline-flex h-11 items-center justify-center rounded-xl bg-gradient-to-r from-[#badad5] to-[#a6b6e0] px-6 font-semibold text-[#233d36] text-base shadow-lg transition-all duration-300 hover:shadow-xl hover:scale-105"
+            >
+              {t('blog.readMore')}
+            </button>
+          </div>
+        )}
+      </>
+    );
   };
 
   return (
@@ -535,7 +576,7 @@ export default function BlogPostPage() {
                 className="max-w-none prose-custom"
               >
                 <div className="text-[#a6b6e0] font-archivo leading-relaxed text-base sm:text-lg lg:text-xl">
-                  {formatContent(post.content)}
+                  {renderContent(post.content, post.format === "interview")}
                 </div>
               </motion.div>
 
