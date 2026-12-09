@@ -152,13 +152,14 @@ export default function ContactSection() {
           {t('contact.title')}
         </h2>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-start">
-          <div className="flex flex-col gap-10">
+        {/* Columns stretch to the same height so the map lines up with the bottom of the form. */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-stretch">
+          <div className="flex flex-col gap-8">
             <div>
               <h3 className="text-xl font-semibold mb-4 text-[#a6b6e0] font-archivo tracking-[0.1em] ">
                 {t('contact.subtitle')}
               </h3>
-              <div className="space-y-4 text-sm sm:text-base sm:mb-28">
+              <div className="space-y-4 text-sm sm:text-base">
                 <p className="flex items-center text-[#a6b6e0] font-archivo tracking-[0.1em] ">
                   <Mail className="w-5 h-5 mr-2" />
                   contact@thesquarechessclub.com
@@ -174,10 +175,10 @@ export default function ContactSection() {
               </div>
             </div>
 
-            {memoizedMap}
+            <div className="flex-1 flex flex-col">{memoizedMap}</div>
           </div>
 
-          <div className="w-full max-w-lg lg:max-w-xl bg-[#a6b6e0] rounded-xl shadow-xl px-4 sm:px-6 lg:px-10 py-6 sm:py-8 lg:py-16 mx-auto mb-10 sm:mb-28">
+          <div className="w-full max-w-lg lg:max-w-xl bg-[#a6b6e0] rounded-xl shadow-xl px-4 sm:px-6 lg:px-10 py-6 sm:py-8 lg:py-16 mx-auto">
             <form className="space-y-4 sm:space-y-6" onSubmit={handleSubmit}>
               {/* Honeypot field for spam protection - hidden from users */}
               <input

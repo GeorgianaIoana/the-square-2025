@@ -33,7 +33,7 @@ const ContactMap = React.memo(function ContactMap() {
   const copy = COPY[language];
 
   return (
-    <div className="w-full h-[260px] sm:h-[320px] lg:h-[420px] rounded-xl overflow-hidden shadow-lg font-archivo tracking-[0.1em] relative bg-[#233d36]">
+    <div className="w-full h-[300px] sm:h-[360px] lg:h-auto lg:flex-1 lg:min-h-[420px] rounded-xl overflow-hidden shadow-lg font-archivo tracking-[0.1em] relative bg-[#233d36]">
       {hasConsent || clickedToLoad ? (
         <iframe
           title="Locație THE SQUARE Chess Club - Str. Corbeni 34, Sector 2, București"
