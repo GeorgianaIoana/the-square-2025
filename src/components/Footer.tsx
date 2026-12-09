@@ -29,6 +29,12 @@ const Footer: React.FC = () => {
           >
             {t('footer.cookies')}
           </Link>
+          <Link
+            to="/sponsorizare"
+            className="text-[#a6b6e0] hover:text-[#badad5]"
+          >
+            {t('footer.sponsorship')}
+          </Link>
           <a href="#contact" className="text-[#a6b6e0] hover:text-[#badad5]">
             Contact
           </a>

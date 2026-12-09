@@ -234,6 +234,7 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children, in
       'footer.privacy': 'Politica de Confidențialitate',
       'footer.terms': 'Termeni și Condiții',
       'footer.cookies': 'Politica Cookie',
+      'footer.sponsorship': 'Sponsorizare',
       
       // Blog
       'blog.readArticle': 'Citește articolul',
@@ -472,6 +473,7 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children, in
       'footer.privacy': 'Privacy Policy',
       'footer.terms': 'Terms & Conditions',
       'footer.cookies': 'Cookie Policy',
+      'footer.sponsorship': 'Sponsorship',
 
       // Blog
       'blog.readArticle': 'Read Article',

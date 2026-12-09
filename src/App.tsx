@@ -26,6 +26,7 @@ const BlogPage = lazy(() => import("./pages/BlogPage"));
 const BlogPostPage = lazy(() => import("./pages/BlogPostPage"));
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 const BookingPage = lazy(() => import("./pages/BookingPage"));
+const SponsorshipPage = lazy(() => import("./pages/SponsorshipPage"));
 
 // Static data moved outside component to prevent recreation
 const GALLERY_URLS = [
@@ -838,6 +839,12 @@ const MainContent: React.FC<MainContentProps> = ({
             >
               {t('footer.cookies')}
             </Link>
+            <Link
+              to="/sponsorizare"
+              className="text-[#a6b6e0] hover:text-[#badad5]"
+            >
+              {t('footer.sponsorship')}
+            </Link>
             <a href="#contact" className="text-[#a6b6e0] hover:text-[#badad5]">
               {t('nav.contact')}
             </a>
@@ -1086,6 +1093,7 @@ function App({ ssrLocation, initialHtml }: AppProps = {}) {
           <Route path="/en/blog/:id" element={<BlogPostPage />} />
           <Route path="/programare" element={<BookingPage />} />
           <Route path="/en/programare" element={<BookingPage />} />
+          <Route path="/sponsorizare" element={<SponsorshipPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Suspense>

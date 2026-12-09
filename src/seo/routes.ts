@@ -217,6 +217,7 @@ export const PRERENDER_ROUTES = [
   ...BLOG_POST_IDS.map((id) => `/en/blog/${id}`),
   "/programare",
   "/en/programare",
+  "/sponsorizare",
   "/privacy-policy",
   "/cookie-policy",
   "/terms-and-conditions",
@@ -453,6 +454,11 @@ export function getSeo(pathname: string): SeoData {
   if (en) return NOT_FOUND_SEO;
 
   const simple: Record<string, { title: string; description: string; robots?: string }> = {
+    "/sponsorizare": {
+      title: "Sponsorizare și parteneriate | THE SQUARE",
+      description:
+        "Vă invităm să fiți alături de noi în această misiune educativă și cu impact social. Proiectele pe care le puteți susține și nivelurile de sponsorizare.",
+    },
     "/privacy-policy": {
       title: "Politica de confidențialitate | THE SQUARE",
       description: "Cum colectează și protejează THE SQUARE datele personale ale elevilor, părinților și vizitatorilor site-ului.",

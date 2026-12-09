@@ -46,6 +46,7 @@
 - [Prima pagină](https://www.thesquarechessclub.com/): cursuri, prețuri, echipă, program, contact
 - [Blog](https://www.thesquarechessclub.com/blog): articole despre șah scrise de antrenori
 - [English version](https://www.thesquarechessclub.com/en): the same information in English
+- [Sponsorizare și parteneriate](https://www.thesquarechessclub.com/sponsorizare): proiectele pe care le puteți susține și nivelurile de sponsorizare
 - [Politica de confidențialitate](https://www.thesquarechessclub.com/privacy-policy)
 
 ## Articole
