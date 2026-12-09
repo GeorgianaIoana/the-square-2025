@@ -43,13 +43,13 @@ const VENUES = [
 
 const COPY = {
   ro: {
-    heroTitle: "Vă invităm să ne fiți alături",
+    heroTitle: "Vă invităm să faceți parte din povestea clubului de șah THE SQUARE",
+    cta: "Doresc să contribui",
+    ctaAria: "Doresc să contribui: scrieți-ne pe WhatsApp la 0742 898 793",
     heroLead:
       "Prin donație sau sponsorizare, firma dumneavoastră poate direcționa până la 20% din impozitul pe profit către proiectele educaționale ale clubului: Centrul de Excelență pentru copii, cursurile de șah pentru copiii din medii defavorizate, turneul Open THE SQUARE și serile tematice ale comunității.",
     heroCost:
       "Acest sprijin nu reprezintă un cost în plus pentru firmă: suma ar ajunge oricum la stat, ca impozit, iar astfel merge către un proiect pe care îl alegeți dumneavoastră.",
-    heroMission:
-      "Într-o lume tot mai digitală, care se mișcă în pas alert, clubul THE SQUARE dorește să ofere prin șah un context în care timpul încetinește pentru câteva momente, un loc în care răbdarea și strategia se cultivă mutare cu mutare. Vă invităm să fiți alături de noi în această misiune educativă și cu impact social.",
     projectsTitle: "Proiectele pe care le puteți susține",
     projectLinks: [
       "Centrul de Excelență pentru copii",
@@ -133,13 +133,13 @@ const COPY = {
     contactAlt: "Sala clubului THE SQUARE din Str. Corbeni 34",
   },
   en: {
-    heroTitle: "We invite you to stand with us",
+    heroTitle: "We invite you to become part of the story of THE SQUARE chess club",
+    cta: "I want to contribute",
+    ctaAria: "I want to contribute: message us on WhatsApp at 0742 898 793",
     heroLead:
       "Under Romanian law, companies can direct up to 20% of their corporate income tax to non-profit projects through a donation or sponsorship. Yours can support the club's educational projects: the Centre of Excellence for children, chess classes for children from disadvantaged backgrounds, the Open THE SQUARE tournament and our community's themed evenings.",
     heroCost:
       "This support is not an extra cost for your company: the money would go to the state as tax anyway, and this way it goes to a project you choose.",
-    heroMission:
-      "In an increasingly digital, fast-moving world, THE SQUARE wants to use chess to offer a place where time slows down for a few moments, where patience and strategy are built one move at a time. We invite you to join us in this educational mission with real social impact.",
     projectsTitle: "Projects you can support",
     projectLinks: [
       "Centre of Excellence for children",
@@ -247,7 +247,6 @@ export default function SponsorshipPage() {
               <p className="mt-3 text-base sm:text-lg leading-relaxed tracking-[0.02em] max-w-xl text-[#badad5]">
                 {c.heroCost}
               </p>
-              <p className="mt-5 text-base sm:text-lg leading-relaxed tracking-[0.03em] max-w-xl">{c.heroMission}</p>
               <h2 className="mt-10 text-lg font-semibold text-[#badad5]">{c.projectsTitle}</h2>
               <ol className="mt-4 grid sm:grid-cols-2 gap-3">
                 {PROJECT_ANCHORS.map((href, i) => (
@@ -431,16 +430,20 @@ export default function SponsorshipPage() {
 
 /* ---------- building blocks ---------- */
 
+/** Opens WhatsApp; the label is a call to action, the number is listed in the contact section. */
 function WhatsAppButton({ className = "" }: { className?: string }) {
+  const { language } = useLanguage();
+  const c = COPY[language];
   return (
     <a
       href={WA_URL}
+      aria-label={c.ctaAria}
       target="_blank"
       rel="noopener noreferrer"
       className={`inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#badad5] to-[#a6b6e0] px-7 font-bold text-[#233d36] shadow-lg transition-all duration-300 hover:shadow-xl hover:scale-105 ${className}`}
     >
       <MessageCircle className="w-5 h-5" aria-hidden="true" />
-      WhatsApp · 0742 898 793
+      {c.cta}
     </a>
   );
 }
