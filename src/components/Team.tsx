@@ -16,7 +16,7 @@ const Team = ({
   toggleDescription,
 }: TeamProps) => {
   const { t, language } = useLanguage();
-  const teamMembers = teamMembersData;
+  const teamMembers = teamMembersData.filter((m) => m.showInTeam !== false);
 
   const goPrev = () => {
     setCurrentSlide(currentSlide - 1 >= 0 ? currentSlide - 1 : 0);

@@ -13,6 +13,8 @@ export interface TeamMember {
   /** Who and how they teach; the booking form only offers coaches matching the client's answers. */
   audiences: Audience[];
   formats: Format[];
+  /** false: offered in the booking form only, not shown in the Team section (e.g. no bio yet). */
+  showInTeam?: boolean;
 }
 
 export type Audience = "copii" | "adulti";
@@ -122,5 +124,16 @@ La clubul de șah, a fost captivat de comunitatea prietenoasă, care l-a încura
     avatar: "/images/team/avatars/razvan.webp",
     audiences: ["adulti"],
     formats: ["fizic", "online"],
+  },
+  // Booking form only until there is a bio for the Team section.
+  {
+    name: "Laurențiu Preda",
+    title: "CHESS TRAINER",
+    description: "",
+    image: "/images/team/avatars/laurentiu.webp",
+    avatar: "/images/team/avatars/laurentiu.webp",
+    audiences: ["adulti"],
+    formats: ["fizic", "online"],
+    showInTeam: false,
   },
 ];
