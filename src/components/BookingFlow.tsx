@@ -17,7 +17,7 @@ const DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"] as const;
 type Day = (typeof DAYS)[number];
 const DAY_RO: Record<Day, string> = { mon: "Luni", tue: "Marți", wed: "Miercuri", thu: "Joi", fri: "Vineri", sat: "Sâmbătă", sun: "Duminică" };
 /** Two-hour ranges from 08:00 to 22:00. */
-const SLOTS = ["08–10", "10–12", "12–14", "14–16", "16–18", "18–20", "20–22"] as const;
+const SLOTS = ["08–09", "09–10", "10–11", "11–12", "12–13", "13–14", "14–15", "15–16", "16–17", "17–18", "18–19", "19–20", "20–21", "21–22"] as const;
 type Slot = (typeof SLOTS)[number];
 
 interface BookingFlowProps {
@@ -268,7 +268,7 @@ export default function BookingFlow({ onClose, doneLabel, onDone }: BookingFlowP
             </fieldset>
             <fieldset>
               <legend className="text-sm font-medium mb-2.5">{t("booking.hours")}</legend>
-              <div className="grid grid-cols-3 sm:grid-cols-4 gap-1.5 sm:gap-2">
+              <div className="grid grid-cols-4 sm:grid-cols-7 gap-1.5 sm:gap-2">
                 {SLOTS.map((s) => (
                   <Toggle
                     key={s}

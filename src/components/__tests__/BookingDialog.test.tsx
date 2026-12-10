@@ -27,7 +27,7 @@ async function pick(user: User, name: RegExp | string, nextQuestion: string) {
 
 async function chooseSchedule(user: User) {
   await user.click(screen.getByRole('button', { name: 'Marți' }));
-  await user.click(screen.getByRole('button', { name: '18:00 – 20:00' }));
+  await user.click(screen.getByRole('button', { name: '18:00 – 19:00' }));
   await user.click(screen.getByRole('button', { name: 'Continuă' }));
   await screen.findByText('Cum vă putem contacta?', undefined, { timeout: 3000 });
 }
@@ -76,7 +76,7 @@ describe('BookingDialog', () => {
     expect(body.get('Cursuri pentru')).toBe('Adulți');
     expect(body.get('Profesor preferat')).toBe('Vlad Ghiță');
     expect(body.get('Zile preferate')).toBe('Marți');
-    expect(body.get('Interval orar')).toBe('18–20');
+    expect(body.get('Interval orar')).toBe('18–19');
     expect(body.get('Nume')).toBe('Test Client');
     expect(body.get('email')).toBe('test@example.com');
     expect(body.get('Telefon')).toBe('0700 000 000');
@@ -110,7 +110,7 @@ describe('BookingDialog', () => {
     expect(next).toBeDisabled();
     await user.click(screen.getByRole('button', { name: 'Sâmbătă' }));
     expect(next).toBeDisabled();
-    await user.click(screen.getByRole('button', { name: '08:00 – 10:00' }));
+    await user.click(screen.getByRole('button', { name: '08:00 – 09:00' }));
     expect(next).toBeEnabled();
   });
 
