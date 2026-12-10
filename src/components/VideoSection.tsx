@@ -5,7 +5,6 @@ import { useLanguage } from "../contexts/LanguageContext";
 const CLUB_VIDEO = {
   id: "U2gGtYwXNZ4",
   thumbnail: "/images/club/video-campionat-echipe.webp",
-  watchUrl: "https://www.youtube.com/watch?v=U2gGtYwXNZ4",
 };
 
 /**
@@ -64,18 +63,6 @@ export default function VideoSection() {
             </button>
           )}
         </div>
-
-        <p className="mt-4 text-xs text-[#a6b6e0]/70">
-          {t("video.consentNote")}{" "}
-          <a
-            href={CLUB_VIDEO.watchUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline hover:text-[#badad5]"
-          >
-            {t("video.watchOnYoutube")}
-          </a>
-        </p>
       </div>
     </section>
   );
