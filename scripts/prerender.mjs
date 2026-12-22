@@ -11,6 +11,10 @@ const ssrDir = join(root, "dist-ssr");
 const template = readFileSync(join(dist, "index.html"), "utf8");
 const SEO_BLOCK = /<!--seo-start-->[\s\S]*?<!--seo-end-->/;
 const ROOT_DIV = '<div id="root"></div>';
+const HERO_PRELOAD = /<link rel="preload" as="image"[^>]*echipa-the-square\.webp[^>]*>\s*/;
+if (!HERO_PRELOAD.test(template)) {
+  throw new Error("dist/index.html: home hero preload not found (update HERO_PRELOAD in prerender.mjs)");
+}
 if (!SEO_BLOCK.test(template) || !template.includes(ROOT_DIV)) {
   throw new Error("dist/index.html is missing the <!--seo-start-->…<!--seo-end--> block or the empty #root div");
 }
@@ -25,7 +29,10 @@ for (const { route, file } of pages) {
   if (route !== "/404" && html.length < 500) {
     throw new Error(`Prerender of ${route} produced almost no HTML (${html.length} chars)`);
   }
-  const out = template
+  // The home hero image is preloaded in index.html; on other pages that preload only
+  // competes with their own LCP image, so drop it there.
+  const isHome = route === "/" || route === "/en";
+  const out = (isHome ? template : template.replace(HERO_PRELOAD, ""))
     .replace(SEO_BLOCK, `<!--seo-start-->\n    ${head}\n    <!--seo-end-->`)
     .replace(ROOT_DIV, `<div id="root">${html}</div>`)
     .replace('<html lang="ro">', `<html lang="${lang}">`);

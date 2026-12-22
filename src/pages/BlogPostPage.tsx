@@ -372,10 +372,9 @@ export default function BlogPostPage() {
               </Link>
             </motion.div>
 
+            {/* No entrance animation: the cover image and title are the LCP element and must be
+                visible in the prerendered HTML, not hidden until JavaScript loads. */}
             <motion.article
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.1 }}
               className="bg-gradient-to-br from-[#1a2d28] via-[#233d36]/80 to-[#001a00] backdrop-blur-sm rounded-3xl overflow-hidden shadow-2xl border border-[#233d36]/50"
             >
               {post.image ? (
@@ -383,9 +382,11 @@ export default function BlogPostPage() {
                   <img
                     src={`/${post.image}`}
                     alt={post.title}
+                    width={880}
+                    height={550}
                     className="w-full h-full object-cover"
                     loading="eager"
-                    decoding="async"
+                    fetchPriority="high"
                     onError={(e) => {
                       console.error("Image failed to load:", post.image);
                       e.currentTarget.style.display = "none";
@@ -426,9 +427,6 @@ export default function BlogPostPage() {
               </motion.div>
 
               <motion.h1
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.4 }}
                 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-[#badad5] font-archivo mb-8 leading-tight"
               >
                 {post.title}
@@ -445,6 +443,8 @@ export default function BlogPostPage() {
                     <img
                       src={post.authorImage}
                       alt={post.author}
+                      width={56}
+                      height={56}
                       className="w-14 h-14 rounded-full object-cover ring-3 ring-[#badad5]/30 shadow-xl"
                     />
                   ) : (
