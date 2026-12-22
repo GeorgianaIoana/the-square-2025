@@ -15,31 +15,68 @@
     <meta name="author" content="THE SQUARE Chess Club" />
     <meta property="og:site_name" content="THE SQUARE Chess Club" />
 
-    <!-- Structured Data - Organization -->
+    <!-- Structured Data: who the club is (Organization) and the site name Google shows (WebSite).
+         alternateName lists every name people and the press use, so all of them point to this site. -->
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "THE SQUARE Chess Club",
-      "alternateName": "THE SQUARE",
-      "url": "https://www.thesquarechessclub.com",
-      "logo": "https://www.thesquarechessclub.com/images/logo/square-logo.png",
-      "description": "Club de șah în București cu cursuri pentru copii și adulți, lecții individuale și de grup, la club (Str. Corbeni 34, Sector 2) și online.",
-      "foundingDate": "2024",
-      "sameAs": [
-        "https://www.facebook.com/profile.php?id=61556605701740",
-        "https://www.instagram.com/thesquare_chess/",
-        "https://www.linkedin.com/company/105457314",
-        "https://www.tiktok.com/@thesquarechessstudio",
-        "https://www.youtube.com/@ACSTHESQUARE"
-      ],
-      "contactPoint": {
-        "@type": "ContactPoint",
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "@id": "https://www.thesquarechessclub.com/#organization",
+        "name": "THE SQUARE Chess Club",
+        "alternateName": [
+          "Clubul de Șah THE SQUARE",
+          "THE SQUARE",
+          "ACS THE SQUARE",
+          "The Square Chess Studio",
+          "The Square Chess",
+          "Club de șah THE SQUARE București"
+        ],
+        "legalName": "Asociația Club Sportiv THE SQUARE",
+        "url": "https://www.thesquarechessclub.com/",
+        "logo": "https://www.thesquarechessclub.com/images/logo/square-logo.png",
+        "image": "https://www.thesquarechessclub.com/images/club/echipa-the-square-og.jpg",
+        "description": "Club de șah în București cu cursuri pentru copii și adulți, lecții individuale și de grup, la club (Str. Corbeni 34, Sector 2) și online.",
+        "foundingDate": "2024",
+        "founder": [
+          { "@type": "Person", "name": "Georgiana Stanciu" },
+          { "@type": "Person", "name": "Cristiana Stanciu" }
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Str. Corbeni 34",
+          "postalCode": "020784",
+          "addressLocality": "București",
+          "addressRegion": "Sector 2",
+          "addressCountry": "RO"
+        },
+        "email": "contact@thesquarechessclub.com",
         "telephone": "+40742898793",
-        "contactType": "customer service",
-        "availableLanguage": ["Romanian", "English"]
+        "sameAs": [
+          "https://www.facebook.com/profile.php?id=61556605701740",
+          "https://www.instagram.com/thesquare_chess/",
+          "https://www.linkedin.com/company/the-square-chess/",
+          "https://www.tiktok.com/@thesquarechessstudio",
+          "https://www.youtube.com/@ACSTHESQUARE"
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+40742898793",
+          "contactType": "customer service",
+          "availableLanguage": ["Romanian", "English"]
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": "https://www.thesquarechessclub.com/#website",
+        "name": "THE SQUARE Chess Club",
+        "alternateName": ["Clubul de Șah THE SQUARE", "THE SQUARE"],
+        "url": "https://www.thesquarechessclub.com/",
+        "inLanguage": ["ro", "en"],
+        "publisher": { "@id": "https://www.thesquarechessclub.com/#organization" }
       }
-    }
+    ]
     </script>
 
     <!-- Favicon -->

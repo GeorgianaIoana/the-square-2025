@@ -85,7 +85,7 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children, in
       'nav.schedule': 'Programează-te',
       
       // Banner
-      'banner.eyebrow': 'Cursuri și evenimente de șah pentru copii și adulți',
+      'banner.eyebrow': 'Club de șah în București · cursuri pentru copii și adulți',
       'banner.cta': 'Vreau să programez cursul de șah',
       'booking.stepOf': 'Pasul {n} din {total}',
       'booking.inPersonHint': 'La club, pe Str. Corbeni 34',
@@ -162,12 +162,12 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children, in
       'mission.community.description': 'Comunitatea THE SQUARE reunește pasionații de șah în evenimente unde jocul, socializarea și momentele plăcute sunt adesea însoțite de ceai. Suntem deschiși să primim voluntari pasionați, dornici să contribuie la inițiative caritabile sau să susțină workshop-uri educative. Astfel, prin educație strategică, contribuim împreună la o lume mai bună.',
       
       // Team Section
-      'team.title': 'Echipa noastră',
+      'team.title': 'Antrenorii noștri',
       'team.readMore': 'Citește mai mult',
       'team.back': 'Înapoi',
       
       // Services Section
-      'services.title': 'Abonamente și servicii',
+      'services.title': 'Cursuri de șah: abonamente și prețuri',
       'services.more': 'Mai mult',
       'services.enroll': 'Înscrie-te acum!',
       'services.adults.title': 'Grupă adulți',
@@ -325,7 +325,7 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children, in
       'nav.schedule': 'Book Now',
 
       // Banner
-      'banner.eyebrow': 'Chess classes and events for kids and adults',
+      'banner.eyebrow': 'Chess club in Bucharest · classes for kids and adults',
       'banner.cta': 'I want to book a chess class',
       'booking.stepOf': 'Step {n} of {total}',
       'booking.inPersonHint': 'At the club, Str. Corbeni 34',
@@ -402,12 +402,12 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children, in
       'mission.community.description': 'THE SQUARE community brings chess enthusiasts together at events where play, connection, and meaningful moments are often shared over tea. We welcome passionate volunteers eager to contribute to charitable initiatives or support educational workshops. Through strategic education, we work together to build a better world.',
 
       // Team Section
-      'team.title': 'Our Team',
+      'team.title': 'Our Coaches',
       'team.readMore': 'Read More',
       'team.back': 'Back',
 
       // Services Section
-      'services.title': 'Programs & Pricing',
+      'services.title': 'Chess Classes: Programs & Pricing',
       'services.more': 'Learn More',
       'services.enroll': 'Enroll Now!',
       'services.adults.title': 'Adult Group Classes',

@@ -917,7 +917,7 @@ const MainContent: React.FC<MainContentProps> = ({
             </a>
 
             <a
-              href="https://www.linkedin.com/company/105457314/admin/dashboard/"
+              href="https://www.linkedin.com/company/the-square-chess/"
               className="text-[#a6b6e0] hover:text-[#badad5]"
             >
               <span className="sr-only">Linkedin</span>

@@ -34,7 +34,27 @@ export interface SeoData {
 const INDEX_ROBOTS = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
 const NOINDEX_ROBOTS = "noindex, follow";
 
-const ORG_REF = { "@type": "Organization", name: "THE SQUARE Chess Club", url: SITE_URL };
+/** Points to the Organization defined in index.html, so every page describes the same club. */
+const ORG_REF = { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: "THE SQUARE Chess Club", url: SITE_URL };
+
+/** Coaches as shown in the Team section, so searches for their names lead to the club. */
+const coach = (name: string, jobTitle: string, honorificPrefix?: string): JsonLd => ({
+  "@type": "Person",
+  name,
+  jobTitle,
+  ...(honorificPrefix ? { honorificPrefix } : {}),
+  worksFor: { "@id": `${SITE_URL}/#organization` },
+});
+const COACHES: JsonLd[] = [
+  coach("Levente Vajda", "Antrenor de șah, mentor pentru performanță", "GM"),
+  coach("Georgiana Stanciu", "Co-fondatoare și antrenoare de șah", "WNM"),
+  coach("Cristiana Stanciu", "Co-fondatoare și antrenoare de șah"),
+  coach("Vlad Ghiță", "Antrenor de șah, Instructor Național FIDE"),
+  coach("Mustafa Hamdan", "Antrenor de șah"),
+  coach("Daniel Marțian", "Antrenor de șah", "NM"),
+  coach("Cosmin Gulie", "Antrenor de șah"),
+  coach("Răzvan Tudoroiu", "Antrenor de șah"),
+];
 
 const clubVideo = (en: boolean): JsonLd => ({
   "@context": "https://schema.org",
@@ -61,7 +81,11 @@ const homeJsonLd: JsonLd[] = [
     "@type": "SportsClub",
     "@id": `${SITE_URL}/#club`,
     name: "THE SQUARE Chess Club",
-    alternateName: "Clubul de Șah THE SQUARE",
+    alternateName: ["Clubul de Șah THE SQUARE", "Club de șah THE SQUARE București", "ACS THE SQUARE", "The Square Chess Studio"],
+    parentOrganization: { "@id": `${SITE_URL}/#organization` },
+    keywords: "club de șah București, cursuri de șah copii, cursuri de șah adulți, lecții de șah, școală de șah Sector 2, șah online",
+    areaServed: { "@type": "City", name: "București" },
+    employee: COACHES,
     image: DEFAULT_IMAGE,
     description:
       "Club de șah în București (Sector 2) cu cursuri de grup și lecții individuale pentru copii și adulți, la club și online.",
@@ -370,7 +394,7 @@ export function getSeo(pathname: string): SeoData {
         }
       : {
           ...base,
-          title: "Cursuri de Șah București pentru Copii și Adulți | THE SQUARE",
+          title: "Club de Șah București · Cursuri Copii și Adulți | THE SQUARE",
           description:
             "Club de șah în București, Sector 2: grupe pentru copii (260 lei/lună) și adulți (380 lei/lună), lecții individuale, la club sau online. Prima ședință gratuită.",
           jsonLd: homeJsonLd,
