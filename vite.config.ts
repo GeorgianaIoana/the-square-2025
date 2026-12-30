@@ -1,9 +1,20 @@
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
+import type { Connect } from 'vite';
+
+// Platforma instructorilor (public/admin) este o pagină separată de aplicația React.
+// Local, Vite ar trimite /admin la site; aici îl trimitem la pagina ei. Pe Vercel merge direct.
+const serveAdmin = (server: { middlewares: Connect.Server }) => {
+  server.middlewares.use((req, _res, next) => {
+    if (req.url) req.url = req.url.replace(/^\/admin\/?(?=\?|$)/, '/admin/index.html');
+    next();
+  });
+};
 
 export default defineConfig({
   plugins: [
     react(),
+    { name: 'serve-admin', configureServer: serveAdmin, configurePreviewServer: serveAdmin },
   ],
   optimizeDeps: {
     exclude: ["lucide-react"],
