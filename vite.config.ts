@@ -48,11 +48,11 @@ export default defineConfig({
     sourcemap: false,
   },
   server: {
-    host: true,
+    // Only this computer: with `host: true` anyone on the same Wi-Fi can reach the dev server.
+    host: 'localhost',
     port: 5173,
     strictPort: false,
     open: true,
-    cors: true,
     headers: {
       'Cache-Control': 'no-store',
     },
